@@ -60,7 +60,7 @@ sup{top:-.55em}sub{bottom:-.2em}
 kbd{display:inline-grid;place-items:center;min-width:1.9em;height:1.7em;padding:0 .35em;border:var(--line) solid var(--ink);border-bottom-width:.32rem;border-radius:.45em;background:var(--card);font:800 .9em/1 var(--font-body);color:var(--ink);vertical-align:middle}
 :focus-visible{outline:.25rem solid var(--brand);outline-offset:.2rem;border-radius:.4rem}
 
-#app{position:fixed;inset:0;overflow:hidden;
+#app{position:fixed;inset:0;overflow:hidden;overflow:clip;
   background-color:var(--paper);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:2.2rem 2.2rem;background-position:-1px -1px}
@@ -645,16 +645,16 @@ kbd{display:inline-grid;place-items:center;min-width:1.9em;height:1.7em;padding:
 
 /* ---------- 19 · quiz ---------- */
 .quiz{flex:1;min-height:0;display:grid;place-items:center}
-.qbox{width:min(100%,66rem);padding:1.6rem 2rem 1.7rem;display:flex;flex-direction:column;gap:1.1rem}
+.qbox{width:min(100%,70rem);padding:1.2rem 1.8rem 1.3rem;display:flex;flex-direction:column;gap:.8rem}
 .q-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .q-dots{display:flex;gap:.4rem;flex-wrap:wrap}
 .q-dots i{width:1.15rem;height:1.15rem;border-radius:50%;border:.16rem solid var(--ink);background:var(--card)}
 .q-dots i.cur{background:var(--brand);transform:scale(1.2)}
 .q-dots i.ok{background:var(--good)}.q-dots i.no{background:var(--bad)}
 .q-score{font:700 1.15rem/1 var(--font-display);color:var(--ink-2)}
-.q-text{margin:0;font:700 2rem/1.25 var(--font-display);text-wrap:balance}
-.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-.q-opt{display:grid;grid-template-columns:2.8rem 1fr;gap:.9rem;align-items:center;text-align:left;padding:.9rem 1.1rem;border-radius:1.1rem;border:var(--line) solid var(--ink);background:var(--card);box-shadow:var(--shadow-sm);font:800 1.45rem/1.2 var(--font-body);cursor:pointer;transition:transform .2s var(--spring),background .3s,box-shadow .2s}
+.q-text{margin:0;font:800 1.8rem/1.22 var(--font-display);text-wrap:balance}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.q-opt{display:grid;grid-template-columns:2.8rem 1fr;gap:.9rem;align-items:center;text-align:left;padding:.65rem 1rem;border-radius:1.1rem;border:var(--line) solid var(--ink);background:var(--card);box-shadow:var(--shadow-sm);font:800 1.45rem/1.2 var(--font-body);cursor:pointer;transition:transform .2s var(--spring),background .3s,box-shadow .2s}
 .q-opt:hover:not(:disabled){transform:translate(-.1rem,-.1rem);box-shadow:.3rem .3rem 0 var(--ink);background:var(--brand-2)}
 .q-opt .ltr{width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;border:.16rem solid var(--ink);font:800 1.2rem/1 var(--font-display);background:var(--paper)}
 .q-opt:disabled{cursor:default}
@@ -664,7 +664,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.9em;height:1.7em;padding:
 .q-opt.no .ltr{background:var(--bad);color:#fff}
 .q-opt.dim{opacity:.5}
 .slide.in .q-opt,.qbox.fresh .q-opt{animation:aRise .55s var(--ease-out) both;animation-delay:calc(var(--i) * 80ms + 120ms)}
-.q-exp{display:flex;gap:1rem;align-items:center;padding:.8rem 1.1rem;border-radius:1rem;background:var(--paper);border:.16rem dashed var(--ink-3);font-size:1.25rem;line-height:1.4;min-height:3.8rem}
+.q-exp{display:flex;gap:1rem;align-items:center;padding:.55rem 1rem;border-radius:1rem;background:var(--paper);border:.16rem dashed var(--ink-3);font-size:1.25rem;line-height:1.4;min-height:0}
 .q-exp .chr{width:3.2rem;height:3.2rem;flex:none}
 .q-foot{display:flex;justify-content:flex-end}
 .q-start,.q-result{display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center;padding:.4rem}
@@ -1879,7 +1879,18 @@ kbd{display:inline-grid;place-items:center;min-width:1.9em;height:1.7em;padding:
   </div>
 </section>
 
-<!-- 22 · THANKS -->
+<!-- 22 · BONUS QUIZ: isotopes & electrons -->
+<section class="slide" data-id="quiz2" data-sec="7" data-title="Изотоптар мен электрондар: 5 сұрақ|Изотопы и электроны: 5 вопросов|Isotopes &amp; electrons: 5 questions">
+  <header class="s-head">
+    <div class="eyebrow" data-i="Қосымша сұрақтар|Дополнительные вопросы|Bonus questions"></div>
+    <h2 class="s-title" data-i="Изотоптар мен электрондар: 5 сұрақ|Изотопы и электроны: 5 вопросов|Isotopes and electrons: 5 questions"></h2>
+  </header>
+  <div class="quiz">
+    <div class="qbox card ani a-pop" style="--d:200" id="quizBox2"></div>
+  </div>
+</section>
+
+<!-- 23 · THANKS -->
 <section class="slide" data-id="thanks" data-sec="7" data-title="Рахмет!|Спасибо!|Thank you!">
   <div class="thx">
     <div class="thx-row ani a-rise" style="--d:100">
@@ -2989,35 +3000,42 @@ reg('title', { enter() { avTitle.set(0, 0, 0, { instant: true }); avTitle.set(6,
       o: [['2', '2', '2'], ['1', '1', '1'], ['3', '3', '3'], ['0', '0', '0']],
       x: ['n⁰ = 3 − 1 = 2.', 'n⁰ = 3 − 1 = 2.', 'n⁰ = 3 − 1 = 2.'] }
   ];
-  const box = $('#quizBox');
+  makeQuiz('quiz', '#quizBox', Q, ['10 сұрақ — 10 ұпай!', '10 вопросов — 10 баллов!', '10 questions, 10 points!']);
+})();
+
+/* reusable quiz: start screen -> questions with shuffled options -> result with stars */
+function makeQuiz(id, sel, Q, head, intro) {
+  const box = $(sel);
   const S = { phase: 'start', i: 0, perms: [], picked: [], score: 0 };
+  const N = Q.length;
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const starSVG = (on, i) => '<svg viewBox="0 0 24 24" class="' + (on ? 'on' : '') + '" style="--i:' + i + '"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>';
   const chars = '<div class="chr-row">' + ['proton', 'neutron', 'electron'].map((t, i) => '<span class="chr bob" style="animation-delay:-' + (i * 0.7) + 's">' + chrSVG(t) + '</span>').join('') + '</div>';
+  const introTxt = intro || ['Бір жауапты таңда. 1–4 пернелері де жұмыс істейді.', 'Выбери один ответ. Работают и клавиши 1–4.', 'Pick one answer. Keys 1–4 work too.'];
   function start() { S.phase = 'q'; S.i = 0; S.score = 0; S.picked = []; S.perms = Q.map(() => shuffle([0, 1, 2, 3])); render(true); sfx.whoosh(); }
   function render(anim) {
     if (S.phase === 'start') {
-      box.innerHTML = '<div class="q-start">' + chars + '<h3>' + tr(['10 сұрақ — 10 ұпай!', '10 вопросов — 10 баллов!', '10 questions, 10 points!']) + '</h3><p>' + tr(['Бір жауапты таңда. 1–4 пернелері де жұмыс істейді.', 'Выбери один ответ. Работают и клавиши 1–4.', 'Pick one answer. Keys 1–4 work too.']) + '</p><button class="btn" type="button" id="qStart">' + tr(['Бастау', 'Начать', 'Start']) + ' →</button></div>';
-      $('#qStart').addEventListener('click', start);
+      box.innerHTML = '<div class="q-start">' + chars + '<h3>' + tr(head) + '</h3><p>' + tr(introTxt) + '</p><button class="btn" type="button" data-q="start">' + tr(['Бастау', 'Начать', 'Start']) + ' →</button></div>';
+      $('[data-q="start"]', box).addEventListener('click', start);
     } else if (S.phase === 'q') {
       const q = Q[S.i], perm = S.perms[S.i], picked = S.picked[S.i];
       const answered = picked != null;
       const dots = Q.map((_, i) => '<i class="' + (i === S.i ? 'cur' : S.picked[i] == null ? '' : S.picked[i] === 0 ? 'ok' : 'no') + '"></i>').join('');
-      box.innerHTML = '<div class="q-top"><div class="q-dots">' + dots + '</div><div class="q-score">' + tr(['Ұпай', 'Очки', 'Score']) + ': ' + S.score + ' / ' + Q.length + '</div></div>' +
+      box.innerHTML = '<div class="q-top"><div class="q-dots">' + dots + '</div><div class="q-score">' + tr(['Ұпай', 'Очки', 'Score']) + ': ' + S.score + ' / ' + N + '</div></div>' +
         '<p class="q-text">' + (S.i + 1) + '. ' + tr(q.q) + '</p>' +
         '<div class="q-opts">' + perm.map((oi, k) => {
           let cls = 'q-opt'; if (answered) { if (oi === 0) cls += ' ok'; else if (oi === picked) cls += ' no'; else cls += ' dim'; }
           return '<button type="button" class="' + cls + '" data-oi="' + oi + '" style="--i:' + k + '"' + (answered ? ' disabled' : '') + '><span class="ltr">' + 'ABCD'[k] + '</span><span>' + tr(q.o[oi]) + '</span></button>';
         }).join('') + '</div>' +
         (answered ? '<div class="q-exp"><span class="chr">' + chrSVG(picked === 0 ? 'proton' : 'electron') + '</span><span><b>' + (picked === 0 ? tr(['Дұрыс!', 'Верно!', 'Correct!']) : tr(['Қате.', 'Неверно.', 'Not quite.'])) + '</b> ' + tr(q.x) + '</span></div>' +
-          '<div class="q-foot"><button class="btn" type="button" id="qNext">' + (S.i < Q.length - 1 ? tr(['Келесі сұрақ', 'Следующий вопрос', 'Next question']) : tr(['Нәтижені көру', 'Посмотреть результат', 'See my result'])) + ' →</button></div>' : '');
+          '<div class="q-foot"><button class="btn" type="button" data-q="next">' + (S.i < N - 1 ? tr(['Келесі сұрақ', 'Следующий вопрос', 'Next question']) : tr(['Нәтижені көру', 'Посмотреть результат', 'See my result'])) + ' →</button></div>' : '');
       $$('.q-opt', box).forEach(b => b.addEventListener('click', () => pick(+b.dataset.oi)));
-      const nb = $('#qNext'); if (nb) nb.addEventListener('click', advance);
+      const nb = $('[data-q="next"]', box); if (nb) nb.addEventListener('click', advance);
     } else {
-      const s = S.score, stars = s >= 9 ? 3 : s >= 6 ? 2 : 1;
-      const msg = s >= 9 ? ['Керемет! Сен — нағыз химиксің!', 'Великолепно! Ты настоящий химик!', 'Amazing! You are a real chemist!'] : s >= 6 ? ['Жақсы! Аздап қайталасаң — мінсіз.', 'Хорошо! Чуть повтори — и будет идеально.', 'Good! A bit more practice and it\'s perfect.'] : ['Тақырыпты қайтала — сен үлгересің!', 'Повтори тему — у тебя получится!', 'Review the topic, you can do it!'];
-      box.innerHTML = '<div class="q-result">' + chars + '<div class="big-score">' + s + ' / ' + Q.length + '</div><div class="big-stars">' + [0, 1, 2].map(i => starSVG(i < stars, i)).join('') + '</div><h3>' + tr(msg) + '</h3><button class="btn yellow" type="button" id="qAgain">' + tr(['Қайта бастау', 'Пройти заново', 'Try again']) + '</button></div>';
-      $('#qAgain').addEventListener('click', start);
+      const s = S.score, f = s / N, stars = f >= 0.9 ? 3 : f >= 0.6 ? 2 : 1;
+      const msg = f >= 0.9 ? ['Керемет! Сен — нағыз химиксің!', 'Великолепно! Ты настоящий химик!', 'Amazing! You are a real chemist!'] : f >= 0.6 ? ['Жақсы! Аздап қайталасаң — мінсіз.', 'Хорошо! Чуть повтори — и будет идеально.', 'Good! A bit more practice and it is perfect.'] : ['Тақырыпты қайтала — сен үлгересің!', 'Повтори тему — у тебя получится!', 'Review the topic, you can do it!'];
+      box.innerHTML = '<div class="q-result">' + chars + '<div class="big-score">' + s + ' / ' + N + '</div><div class="big-stars">' + [0, 1, 2].map(i => starSVG(i < stars, i)).join('') + '</div><h3>' + tr(msg) + '</h3><button class="btn yellow" type="button" data-q="again">' + tr(['Қайта бастау', 'Пройти заново', 'Try again']) + '</button></div>';
+      $('[data-q="again"]', box).addEventListener('click', start);
     }
     if (anim) { box.classList.remove('fresh'); void box.offsetWidth; box.classList.add('fresh'); }
     else box.classList.remove('fresh');
@@ -3030,10 +3048,10 @@ reg('title', { enter() { avTitle.set(0, 0, 0, { instant: true }); avTitle.set(6,
     render(false);
   }
   function advance() {
-    if (S.i < Q.length - 1) { S.i++; render(true); sfx.whoosh(); }
-    else { S.phase = 'end'; render(true); if (S.score >= 6) { sfx.fanfare(); confetti.burst({ count: 200, power: 1.2 }); } else sfx.pop(); }
+    if (S.i < N - 1) { S.i++; render(true); sfx.whoosh(); }
+    else { S.phase = 'end'; render(true); if (S.score / N >= 0.6) { sfx.fanfare(); confetti.burst({ count: 200, power: 1.2 }); } else sfx.pop(); }
   }
-  reg('quiz', {
+  reg(id, {
     key(e) {
       if (S.phase !== 'q') return;
       const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }, k = map[e.key.toLowerCase()];
@@ -3043,7 +3061,27 @@ reg('title', { enter() { avTitle.set(0, 0, 0, { instant: true }); avTitle.set(6,
   });
   onLang(() => render(false));
   render(false);
-})();
+}
+
+/* ================= 22 · bonus quiz: isotopes (3) + electron (1) + mixed (1) ================= */
+makeQuiz('quiz2', '#quizBox2', [
+  { q: ['Хлор-37 (³⁷₁₇Cl) ядросында неше нейтрон бар?', 'Сколько нейтронов в ядре хлора-37 (³⁷₁₇Cl)?', 'How many neutrons are in a chlorine-37 (³⁷₁₇Cl) nucleus?'],
+    o: [['20', '20', '20'], ['17', '17', '17'], ['37', '37', '37'], ['54', '54', '54']],
+    x: ['n⁰ = 37 − 17 = 20.', 'n⁰ = 37 − 17 = 20.', 'n⁰ = 37 − 17 = 20.'] },
+  { q: ['Қай жұп — бір элементтің изотоптары?', 'Какая пара — изотопы одного элемента?', 'Which pair are isotopes of the same element?'],
+    o: [['¹²C және ¹⁴C', '¹²C и ¹⁴C', '¹²C and ¹⁴C'], ['¹⁴C және ¹⁴N', '¹⁴C и ¹⁴N', '¹⁴C and ¹⁴N'], ['⁴⁰K және ⁴⁰Ca', '⁴⁰K и ⁴⁰Ca', '⁴⁰K and ⁴⁰Ca'], ['¹H және ⁴He', '¹H и ⁴He', '¹H and ⁴He']],
+    x: ['Екеуі де — көміртегі (6p⁺), тек нейтрон саны әртүрлі.', 'Оба — углерод (6p⁺), различается только число нейтронов.', 'Both are carbon (6p⁺); only the neutrons differ.'] },
+  { q: ['Неліктен хлордың Ar-ы бүтін сан емес (35,5)?', 'Почему Ar хлора — не целое число (35,5)?', 'Why is the Ar of chlorine not a whole number (35.5)?'],
+    o: [['Хлордың изотоптары бар, Ar — орташа масса', 'У хлора есть изотопы, Ar — средняя масса', 'Chlorine has isotopes; Ar is an average'], ['Хлор атомы екіге бөлінген', 'Атом хлора разделён пополам', 'The chlorine atom is split in half'], ['Электрондардың массасы қосылған', 'Добавлена масса электронов', 'The mass of the electrons was added'], ['Кестеде қате бар', 'В таблице ошибка', 'The table has a mistake']],
+    x: ['³⁵Cl мен ³⁷Cl-дың орташа массасы ≈ 35,5.', 'Средняя масса ³⁵Cl и ³⁷Cl ≈ 35,5.', 'The average mass of ³⁵Cl and ³⁷Cl ≈ 35.5.'] },
+  { q: ['Электронның заряды қандай және ол қайда орналасқан?', 'Какой заряд у электрона и где он находится?', 'What is the charge of an electron, and where is it?'],
+    o: [['−1, ядроның айналасында', '−1, вокруг ядра', '−1, around the nucleus'], ['+1, ядрода', '+1, в ядре', '+1, in the nucleus'], ['0, ядрода', '0, в ядре', '0, in the nucleus'], ['−1, ядроның ішінде', '−1, внутри ядра', '−1, inside the nucleus']],
+    x: ['e⁻: заряды −1, ядроны айналып жүреді.', 'e⁻: заряд −1, движется вокруг ядра.', 'e⁻: charge −1, moves around the nucleus.'] },
+  { q: ['Магний: № 12, Ar = 24. Атом құрылысы қандай?', 'Магний: № 12, Ar = 24. Каково строение атома?', 'Magnesium: № 12, Ar = 24. What is its atomic structure?'],
+    o: [['12p⁺, 12n⁰, 12e⁻', '12p⁺, 12n⁰, 12e⁻', '12p⁺, 12n⁰, 12e⁻'], ['12p⁺, 24n⁰, 12e⁻', '12p⁺, 24n⁰, 12e⁻', '12p⁺, 24n⁰, 12e⁻'], ['24p⁺, 12n⁰, 24e⁻', '24p⁺, 12n⁰, 24e⁻', '24p⁺, 12n⁰, 24e⁻'], ['12p⁺, 12n⁰, 24e⁻', '12p⁺, 12n⁰, 24e⁻', '12p⁺, 12n⁰, 24e⁻']],
+    x: ['p⁺ = e⁻ = 12, n⁰ = 24 − 12 = 12.', 'p⁺ = e⁻ = 12, n⁰ = 24 − 12 = 12.', 'p⁺ = e⁻ = 12, n⁰ = 24 − 12 = 12.'] }
+], ['5 сұрақ — 5 ұпай!', '5 вопросов — 5 баллов!', '5 questions, 5 points!'],
+['Изотоптар (3), электрон (1) және бір аралас сұрақ.', 'Изотопы (3), электрон (1) и один смешанный вопрос.', 'Isotopes (3), the electron (1) and one mixed question.']);
 
 /* ================= 20 · homework ================= */
 (() => {

@@ -60,7 +60,7 @@ sup{top:-.55em}sub{bottom:-.2em}
 kbd{display:inline-grid;place-items:center;min-width:1.9em;height:1.7em;padding:0 .35em;border:var(--line) solid var(--ink);border-bottom-width:.32rem;border-radius:.45em;background:var(--card);font:800 .9em/1 var(--font-body);color:var(--ink);vertical-align:middle}
 :focus-visible{outline:.25rem solid var(--brand);outline-offset:.2rem;border-radius:.4rem}
 
-#app{position:fixed;inset:0;overflow:hidden;
+#app{position:fixed;inset:0;overflow:hidden;overflow:clip;
   background-color:var(--paper);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:2.2rem 2.2rem;background-position:-1px -1px}
@@ -645,16 +645,16 @@ kbd{display:inline-grid;place-items:center;min-width:1.9em;height:1.7em;padding:
 
 /* ---------- 19 · quiz ---------- */
 .quiz{flex:1;min-height:0;display:grid;place-items:center}
-.qbox{width:min(100%,66rem);padding:1.6rem 2rem 1.7rem;display:flex;flex-direction:column;gap:1.1rem}
+.qbox{width:min(100%,70rem);padding:1.2rem 1.8rem 1.3rem;display:flex;flex-direction:column;gap:.8rem}
 .q-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .q-dots{display:flex;gap:.4rem;flex-wrap:wrap}
 .q-dots i{width:1.15rem;height:1.15rem;border-radius:50%;border:.16rem solid var(--ink);background:var(--card)}
 .q-dots i.cur{background:var(--brand);transform:scale(1.2)}
 .q-dots i.ok{background:var(--good)}.q-dots i.no{background:var(--bad)}
 .q-score{font:700 1.15rem/1 var(--font-display);color:var(--ink-2)}
-.q-text{margin:0;font:700 2rem/1.25 var(--font-display);text-wrap:balance}
-.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-.q-opt{display:grid;grid-template-columns:2.8rem 1fr;gap:.9rem;align-items:center;text-align:left;padding:.9rem 1.1rem;border-radius:1.1rem;border:var(--line) solid var(--ink);background:var(--card);box-shadow:var(--shadow-sm);font:800 1.45rem/1.2 var(--font-body);cursor:pointer;transition:transform .2s var(--spring),background .3s,box-shadow .2s}
+.q-text{margin:0;font:800 1.8rem/1.22 var(--font-display);text-wrap:balance}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.q-opt{display:grid;grid-template-columns:2.8rem 1fr;gap:.9rem;align-items:center;text-align:left;padding:.65rem 1rem;border-radius:1.1rem;border:var(--line) solid var(--ink);background:var(--card);box-shadow:var(--shadow-sm);font:800 1.45rem/1.2 var(--font-body);cursor:pointer;transition:transform .2s var(--spring),background .3s,box-shadow .2s}
 .q-opt:hover:not(:disabled){transform:translate(-.1rem,-.1rem);box-shadow:.3rem .3rem 0 var(--ink);background:var(--brand-2)}
 .q-opt .ltr{width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;border:.16rem solid var(--ink);font:800 1.2rem/1 var(--font-display);background:var(--paper)}
 .q-opt:disabled{cursor:default}
@@ -664,7 +664,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.9em;height:1.7em;padding:
 .q-opt.no .ltr{background:var(--bad);color:#fff}
 .q-opt.dim{opacity:.5}
 .slide.in .q-opt,.qbox.fresh .q-opt{animation:aRise .55s var(--ease-out) both;animation-delay:calc(var(--i) * 80ms + 120ms)}
-.q-exp{display:flex;gap:1rem;align-items:center;padding:.8rem 1.1rem;border-radius:1rem;background:var(--paper);border:.16rem dashed var(--ink-3);font-size:1.25rem;line-height:1.4;min-height:3.8rem}
+.q-exp{display:flex;gap:1rem;align-items:center;padding:.55rem 1rem;border-radius:1rem;background:var(--paper);border:.16rem dashed var(--ink-3);font-size:1.25rem;line-height:1.4;min-height:0}
 .q-exp .chr{width:3.2rem;height:3.2rem;flex:none}
 .q-foot{display:flex;justify-content:flex-end}
 .q-start,.q-result{display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center;padding:.4rem}
