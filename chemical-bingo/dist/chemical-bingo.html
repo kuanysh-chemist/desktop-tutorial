@@ -158,11 +158,14 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   width: 40px; height: 40px; flex: none; border-radius: 50%; border: var(--line); background: var(--paper);
   display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 20px;
 }
-.round-tab .rt-text { display: flex; flex-direction: column; min-width: 0; }
+.round-tab .rt-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .round-tab .rt-label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 800; }
 .round-tab[aria-selected="true"] .rt-label { color: var(--ink); }
 .round-tab .rt-name { font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 1.1; }
-.round-tab .rt-prog { margin-left: auto; font-size: 13px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+.round-tab .rt-label { display: flex; align-items: center; gap: 6px; }
+.round-tab .rt-bolt { display: inline-flex; color: #E8A400; }
+.round-tab .rt-bolt .ui-ico { width: 15px; height: 15px; }
+.round-tab .rt-count { margin-left: auto; padding-left: 6px; letter-spacing: 0; font-variant-numeric: tabular-nums; text-transform: none; }
 .round-tab .pattern-ico { flex: none; }
 
 .round-meta { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -225,6 +228,13 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   font-size: clamp(28px, 3.3vw, 64px); max-width: 22ch; text-wrap: balance;
 }
 .q-text.is-long { font-size: clamp(24px, 2.6vw, 50px); max-width: 26ch; }
+.stage.is-prop .ball-zone { width: clamp(120px, min(14vw, 21vh), 240px); margin-block: 4%; }
+.q-text.is-prop { font-size: clamp(21px, 2.05vw, 40px); max-width: 30ch; line-height: 1.18; }
+.q-labelrow { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.q-period {
+  display: inline-block; font-family: var(--font-display); font-weight: 900; font-size: clamp(16px, 1.3vw, 22px);
+  padding: 4px 14px; border-radius: 12px; border: var(--line); background: var(--sky); transform: rotate(-1.5deg);
+}
 .q-hint { font-size: clamp(14px, 1.1vw, 18px); color: var(--ink-soft); font-weight: 700; }
 .stage-row { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.4vw, 40px); width: 100%; }
 .ball-zone { position: relative; width: clamp(150px, 15vw, 250px); aspect-ratio: 1; flex: none; max-width: 100%; }
@@ -272,6 +282,10 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--paper); font-weight: 800; font-size: clamp(13px, 1vw, 17px); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chip--star { background: var(--sun); }
 .chip--calc { background: #EDE7FF; }
+.chip--type { text-transform: uppercase; letter-spacing: .06em; font-family: var(--font-display); font-weight: 900; }
+.chip--type.is-metal { background: linear-gradient(135deg, #FFE9A8, #FFC94D 55%, #FFE9A8); }
+.chip--type.is-nonmetal { background: linear-gradient(135deg, #D8FBEF, #8EE6CB); }
+.answer-card .chip--type.is-stamp { font-size: clamp(16px, 1.35vw, 24px); padding: 5px 14px; box-shadow: var(--pop-sm); animation: stamp .45s cubic-bezier(.2, 1.4, .4, 1) .55s both; }
 .answer-card .ac-fact { font-weight: 700; font-size: clamp(13px, .95vw, 16px); color: var(--ink-soft); max-width: 46ch; }
 .stage-foot { padding: 0 18px 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .btn-reveal { font-size: clamp(18px, 1.5vw, 24px); padding: 12px 26px; border-radius: 18px; }
@@ -500,7 +514,7 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .win-card span { font-size: 13px; color: var(--ink-soft); }
 .win-anim .pattern-ico rect[fill="var(--coral)"] { animation: cellPulse 1.6s ease-in-out infinite; }
 .timeline { display: flex; border: var(--line); border-radius: 18px; overflow: hidden; background: var(--paper); box-shadow: var(--pop); }
-.tl-seg { flex: var(--w); min-width: 0; padding: 12px 10px; border-right: 2.5px solid var(--ink); background: var(--tc); display: flex; flex-direction: column; gap: 6px; }
+.tl-seg { flex: var(--w) 1 0; min-width: 108px; hyphens: auto; overflow-wrap: break-word; padding: 12px 10px; border-right: 2.5px solid var(--ink); background: var(--tc); display: flex; flex-direction: column; gap: 6px; }
 .tl-seg:last-child { border-right: 0; }
 .tl-seg .tl-min { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
 .tl-seg b { font-family: var(--font-display); font-size: 16px; }
@@ -527,6 +541,27 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .cat-filter button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--paper); font-weight: 800; font-size: 14px; }
 .cat-filter button i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--bc); }
 .cat-filter button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.cat-filter .f-type.is-metal { background: #FFE39A; }
+.cat-filter .f-type.is-nonmetal { background: #C4F4E3; }
+.cat-filter .f-type[aria-pressed="true"] { background: var(--ink); }
+.cat-filter .f-sep { width: 2.5px; align-self: stretch; background: var(--ink); opacity: .25; border-radius: 2px; margin-inline: 2px; }
+
+/* Металдар мен бейметалдар */
+.mn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.mn-col { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.mn-col.is-metal { background: linear-gradient(160deg, #FFF6D6, var(--paper) 60%); }
+.mn-col.is-nonmetal { background: linear-gradient(160deg, #E2FBF2, var(--paper) 60%); }
+.mn-col h3 .chip--type { font-size: 20px; padding: 6px 16px; }
+.mn-col ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; font-weight: 700; }
+.mn-ours { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 2.5px dashed var(--ink-soft); }
+.mn-cap { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 800; }
+.mn-els { display: flex; flex-wrap: wrap; gap: 6px; }
+.mn-el {
+  width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--bc);
+  font-family: var(--font-display); font-weight: 900; font-size: 18px; display: grid; place-items: center;
+  transition: transform .15s;
+}
+.mn-el:hover { transform: translateY(-3px) rotate(-6deg); }
 .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; }
 .el-tile { padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; cursor: pointer; background: var(--paper); border: var(--line); border-radius: 20px; box-shadow: var(--pop-sm); transition: transform .15s, box-shadow .15s; position: relative; }
 .el-tile:hover { transform: translateY(-4px) rotate(-1.5deg); box-shadow: var(--pop); }
@@ -563,9 +598,8 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .ed-fact { font-size: 18px; line-height: 1.45; font-weight: 600; padding: 12px 14px; border-radius: 14px; background: #FFFBEB; border: 2.5px dashed var(--ink); }
 
 /* Summary */
-.podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: end; }
+.podium { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
 .pod { padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; background: var(--rc); }
-.pod:nth-child(2) { min-height: 100%; }
 .pod .trophy { width: 56px; height: 56px; border-radius: 50%; border: var(--line); background: var(--sun); display: grid; place-items: center; }
 .pod .trophy .ui-ico { width: 30px; height: 30px; }
 .pod h3 { font-size: 20px; }
@@ -634,6 +668,7 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 }
 @media (max-width: 1099px) {
   .game-grid { grid-template-columns: 1fr 1fr; }
+  .podium { grid-template-columns: 1fr 1fr; }
   .stage { grid-column: 1 / -1; order: -1; min-height: 460px; }
   .drum-wrap { min-height: 300px; }
   .side { overflow: visible; }
@@ -907,6 +942,44 @@ function ptPosition(z) {
 
 const GROUP_ROMAN = ['IA','IIA','IIIB','IVB','VB','VIB','VIIB','VIIIB','VIIIB','VIIIB','IB','IIB','IIIA','IVA','VA','VIA','VIIA','VIIIA'];
 
+/* 4-раунд «Металдар мен бейметалдар»: жай заттың қасиеті бойынша жұмбақ.
+   Мәтінде «металл/бейметалл» сөзі әдейі жоқ: оны оқушы қасиетінен өзі анықтайды. */
+const PROPS = {
+  H:  ['Ең жеңіл газ. Оттекте жанғанда су түзеді.', 'Самый лёгкий газ. При горении в кислороде образует воду.'],
+  He: ['Ауадан жеңіл, жанбайтын инертті газ. Онымен ауа шарларын толтырады.', 'Инертный газ легче воздуха, не горит. Им наполняют воздушные шары.'],
+  Li: ['Пышақпен кесілетін жылтыр, өте жеңіл зат. Суда батпайды.', 'Блестящее, очень лёгкое вещество, режется ножом. Не тонет в воде.'],
+  Be: ['Сұр, жылтыр, жеңіл әрі берік зат. Изумрудтың құрамында бар.', 'Серое, блестящее, лёгкое и прочное вещество. Входит в состав изумруда.'],
+  B:  ['Өте қатты, қара-қоңыр кристалдар. Электр тогын нашар өткізеді.', 'Очень твёрдые тёмно-бурые кристаллы. Плохо проводит электрический ток.'],
+  C:  ['Қатты зат: бір түрі — мөлдір алмаз, екіншісі — қара, жұмсақ графит.', 'Твёрдое вещество: одна форма — прозрачный алмаз, другая — чёрный мягкий графит.'],
+  N:  ['Түссіз, иіссіз газ. Ауаның басым бөлігін құрайды.', 'Бесцветный газ без запаха. Составляет большую часть воздуха.'],
+  O:  ['Түссіз газ. Жануға және тыныс алуға қажет.', 'Бесцветный газ. Нужен для горения и дыхания.'],
+  F:  ['Ашық сары, өте улы газ. Барлық элементтің ішіндегі ең белсендісі.', 'Светло-жёлтый, очень ядовитый газ. Самый активный из всех элементов.'],
+  Ne: ['Инертті газ. Шыны түтікте қызыл-сарғыш болып жарқырайды.', 'Инертный газ. В стеклянной трубке светится красно-оранжевым.'],
+  Na: ['Пышақпен кесілетін жұмсақ, жылтыр зат. Керосин астында сақталады.', 'Мягкое блестящее вещество, режется ножом. Хранят под керосином.'],
+  Mg: ['Күміс түсті жеңіл зат. Көз қарықтыратын ақ жалынмен жанады.', 'Лёгкое серебристое вещество. Горит ослепительно белым пламенем.'],
+  Al: ['Күміс түсті, жеңіл, созылғыш зат. Одан фольга мен сусын банкасын жасайды.', 'Лёгкое серебристое пластичное вещество. Из него делают фольгу и банки.'],
+  Si: ['Сұр, жылтыр, қатты әрі сынғыш зат. Жартылай өткізгіш, құмның құрамында бар.', 'Серое, блестящее, твёрдое и хрупкое вещество. Полупроводник, входит в состав песка.'],
+  P:  ['Қатты зат: ақ түрі қараңғыда жарқырайды, қызыл түрі сіріңке қорабында.', 'Твёрдое вещество: белое светится в темноте, красное — на спичечном коробке.'],
+  S:  ['Сары, сынғыш, ток өткізбейтін зат. Көгілдір жалынмен жанады.', 'Жёлтое хрупкое вещество, не проводит ток. Горит синим пламенем.'],
+  Cl: ['Сарғыш-жасыл, өткір иісті улы газ. Суды зарарсыздандырады.', 'Жёлто-зелёный ядовитый газ с резким запахом. Обеззараживает воду.'],
+  Ar: ['Ауада болатын инертті газ. Онымен қыздыру шамдарын толтырады.', 'Инертный газ из воздуха. Им заполняют лампы накаливания.'],
+  K:  ['Пышақпен кесілетін жұмсақ, жылтыр зат. Сумен күлгін жалын шығарып әрекеттеседі.', 'Мягкое блестящее вещество, режется ножом. С водой реагирует с фиолетовым пламенем.'],
+  Ca: ['Күміс-ақ түсті зат. Сүйек пен тістің, бор мен әктастың құрамында бар.', 'Серебристо-белое вещество. Входит в состав костей, зубов, мела и известняка.'],
+  Mn: ['Қатты, сынғыш, сұр-күміс түсті зат. Болатқа беріктік береді.', 'Твёрдое, хрупкое, серебристо-серое вещество. Придаёт стали прочность.'],
+  Fe: ['Сұр, жылтыр зат. Магнитке тартылады, ылғалды ауада тот басады.', 'Серое блестящее вещество. Притягивается магнитом, ржавеет во влажном воздухе.'],
+  Cu: ['Қызғылт-қызыл, созылғыш зат. Тогты жақсы өткізеді, одан электр сымдарын жасайды.', 'Красно-розовое пластичное вещество. Хорошо проводит ток, из него делают провода.'],
+  Zn: ['Көкшіл-ақ түсті зат. Темірді тоттан қорғау үшін оны жұқа қабатпен қаптайды.', 'Голубовато-белое вещество. Им покрывают железо, чтобы защитить от ржавчины.'],
+  Br: ['Қызыл-қоңыр, улы сұйықтық. Тез буланып, қоңыр бу түзеді.', 'Красно-бурая ядовитая жидкость. Быстро испаряется, образуя бурые пары.'],
+  Ag: ['Ақ, жылтыр зат. Жылу мен электр тогын бәрінен жақсы өткізеді.', 'Белое блестящее вещество. Лучше всех проводит тепло и электрический ток.'],
+  I:  ['Жылтыр, қара-күлгін кристалдар. Қыздырғанда күлгін буға айналады.', 'Блестящие тёмно-фиолетовые кристаллы. При нагревании превращаются в фиолетовый пар.'],
+  Au: ['Сары, жылтыр, өте созылғыш зат. Ауада мүлде тотықпайды.', 'Жёлтое, блестящее, очень пластичное вещество. Совсем не окисляется на воздухе.'],
+  Hg: ['Күміс түсті, жылтыр, бөлме температурасында сұйық зат. Буы өте улы.', 'Серебристое блестящее вещество, жидкое при комнатной температуре. Пары очень ядовиты.'],
+  Pb: ['Өте ауыр, жұмсақ, көкшіл-сұр зат. Рентген сәулесінен қорғайды.', 'Очень тяжёлое, мягкое, серо-синее вещество. Защищает от рентгеновских лучей.']
+};
+
+/* Мектеп курсы бойынша: B және Si (жартылай металдар) бейметалдарға жатады. */
+const isMetal = e => METAL_CATS.has(e.cat);
+
 /* ===== Мәтіндер: қазақша / орысша ===== */
 
 function ruPlural(n, forms) {
@@ -925,7 +998,7 @@ const I18N = {
     soundOn: 'Дыбысты өшіру', soundOff: 'Дыбысты қосу',
     settings: 'Баптаулар', fullscreen: 'Толық экран', fsFail: 'Бұл браузерде толық экран режимі қолжетімсіз',
     roundN: n => `${n}-раунд`,
-    rNames: ['Атауы бойынша', 'Атом құрылысы', 'Таңбаның оқылуы'],
+    rNames: ['Атауы бойынша', 'Атом құрылысы', 'Таңбаның оқылуы', 'Металдар мен бейметалдар'],
     r3Tag: 'найзағай',
     win: { lines: 'Жол, бағана не диагональ', rows: 'Тек жол', corners: '4 бұрыш', full: 'Толық карточка' },
     tableOpen: 'Кесте ашық', tableClosed: 'Кесте жабық', tableBtn: 'Периодтық жүйе',
@@ -939,8 +1012,10 @@ const I18N = {
     idleTitle: 'Тұтқаны бұраңыз!',
     idleText: '«Айналдыру» батырмасын басыңыз. Аппарат 30 элементтің бірін кездейсоқ шығарады.',
     keys: [['Пробел', 'келесі шар'], ['Enter', 'жауап'], ['B', 'бинго'], ['T', 'кесте']],
-    qLabel: ['Элементтің атауы', 'Атомның құрылысы', 'Таңбаның оқылуы'],
-    qHint: ['Таңбасын тауып, фишка қойыңдар', 'p⁺ = реттік нөмір · n⁰ = A − p⁺', 'Таңбасын тез табыңдар!'],
+    qLabel: ['Элементтің атауы', 'Атомның құрылысы', 'Таңбаның оқылуы', 'Жай заттың қасиеті'],
+    qHint: ['Таңбасын тауып, фишка қойыңдар', 'p⁺ = реттік нөмір · n⁰ = A − p⁺', 'Таңбасын тез табыңдар!', 'Металл ма, бейметалл ма? Сосын таңбасын табыңдар'],
+    metal: 'Металл', nonmetal: 'Бейметалл', metalloidNote: 'Жартылай металл: мектеп курсында бейметалға жатады',
+    periodN: p => `${p}-период`, groupN: (g, sub) => `${g}${sub} топ`,
     reading: 'Оқылуы', starNote: 'Оқылуы атауынан өзгеше',
     bingoSub: 'Карточканы тексеру',
     roundRules: 'Раунд ережесі', winLabel: 'Ұтыс', thinkLabel: 'Ойлану уақыты',
@@ -976,7 +1051,9 @@ const I18N = {
       read: (e) => `${e.s} таңбасы қалай оқылады?`,
       readA: (e) => `«${e.read}»`,
       calc: (e) => `Есеппен түсіндір: ${e.s} атомында неше нейтрон бар?`,
-      calcA: (e) => `n⁰ = A − p⁺ = ${e.a} − ${e.z} = ${e.n}`
+      calcA: (e) => `n⁰ = A − p⁺ = ${e.a} − ${e.z} = ${e.n}`,
+      sort: () => 'Ұтқан элементтердің қайсысы металл, қайсысы бейметалл? Неге?',
+      sortA: (m, n) => `Металдар: ${m || '—'} · Бейметалдар: ${n || '—'}`
     },
     ptTitle: 'Периодтық жүйе', highlightGame: 'Ойындағы 30 элементті белгілеу',
     ptNote: 'Жақшадағы сан — ең тұрақты изотоптың массалық саны.',
@@ -991,10 +1068,10 @@ const I18N = {
     setShowCalled: 'Шыққан элементтер тізімін үнемі көрсету',
     setEasyNote: 'Жеңілдету үшін: 3-раундтағы «4 бұрыш» шартын «Тек жол» етіп өзгертуге болады.',
     setDefaults: 'Әдепкі баптауларды қайтару', newGame: 'Жаңа ойын бастау',
-    confirmNewGame: 'Үш раундтың барлық шақыруы, жеңімпаздары мен айыппұлдары өшеді.',
+    confirmNewGame: 'Барлық раундтың шақырулары, жеңімпаздары мен айыппұлдары өшеді.',
     newGameDone: 'Жаңа ойын басталды',
     defaultsDone: 'Әдепкі баптаулар қайтарылды',
-    rulesTitle: 'Ойын ережесі', rulesLead: '16 оқушы · 30 элемент · 3 раунд · 25 минут',
+    rulesTitle: 'Ойын ережесі', rulesLead: '16 оқушы · 30 элемент · 4 раунд · 31 минут',
     rulesSteps: [
       ['Карточка', 'Әрқайсыңның карточкаңда 16 элементтің таңбасы бар. Карточкалар бір-біріне ұқсамайды, көршіңнен көшіруге болмайды.'],
       ['Шақыру', 'Мен элементті айтамын. Таңбасы карточкаңда болса, сол ұяшыққа фишка қой. Болмаса, өткізіп жібер.'],
@@ -1004,23 +1081,25 @@ const I18N = {
       ['Бір мезгілде', 'Екі оқушы бірге «бинго» десе, екеуін де тексереміз. Екеуі де дұрыс болса, ұпай бөлінеді.']
     ],
     stepsTitle: 'Ойын барысы', machineTitle: 'Бинго аппараты', gotIt: 'Түсінікті',
-    roundsTitle: 'Үш раунд',
+    roundsTitle: 'Төрт раунд',
     roundsDesc: [
       ['Элементтің атауын айтамын.', '«Хлор»', 'Cl', 'Кесте жабық'],
       ['Атомның құрылысын айтамын. Протон санын тауып, кестеден элементті ізде.', '«Ядросында 18 протон және 22 нейтрон бар»', 'Ar', 'Кесте ашық'],
-      ['Таңбаның оқылуын айтамын. Жылдам раунд!', '«Феррум»', 'Fe', 'Кесте жабық']
+      ['Таңбаның оқылуын айтамын. Жылдам раунд!', '«Феррум»', 'Fe', 'Кесте жабық'],
+      ['Жай заттың қасиетін айтамын. Алдымен металл ма, бейметалл ма — соны анықта, сосын таңбасын тап.', '«4-период. Қызғылт-қызыл, созылғыш зат, одан электр сымдарын жасайды»', 'Cu', 'Кесте ашық']
     ],
-    winTitle: 'Қалай ұтуға болады?', win12: '1- және 2-раунд', win3: '3-раунд',
+    winTitle: 'Қалай ұтуға болады?', win12: '1, 2 және 4-раунд', win3: '3-раунд',
     winRow: 'Жол', winCol: 'Бағана', winDiag: 'Диагональ', winCorners: '4 бұрыш',
-    teacherTitle: 'Мұғалімге: сабақ жоспары (35 минут)',
+    teacherTitle: 'Мұғалімге: сабақ жоспары (40 минут)',
     timeline: [
-      [0, 4, 'Кіріспе', 'Сәлемдесу, тақырыпты хабарлау, 3–4 элементті еске түсіру'],
-      [4, 7, 'Ереже', 'Карточка мен фишка тарату, ережені оқу, бір сынақ шақыру'],
-      [7, 13, '1-раунд', 'Атауы бойынша, кесте жабық, 11–13 шақыру'],
-      [13, 22, '2-раунд', 'Атом құрылысы, кесте ашық, 12–14 шақыру'],
-      [22, 27, '3-раунд', 'Таңбаның оқылуы, 4 бұрыш, 15–19 шақыру'],
-      [27, 29, 'Марапат', 'Үш раундтың жеңімпаздарына стикер не ұпай'],
-      [29, 35, 'Қорытынды', 'Жиі қателер, рефлексия, үй тапсырмасы']
+      [0, 3, 'Кіріспе', 'Сәлемдесу, тақырыпты хабарлау, 3–4 элементті еске түсіру'],
+      [3, 6, 'Ереже', 'Карточка мен фишка тарату, ережені оқу, бір сынақ шақыру'],
+      [6, 12, '1-раунд', 'Атауы бойынша, кесте жабық, 11–13 шақыру'],
+      [12, 21, '2-раунд', 'Атом құрылысы, кесте ашық, 12–14 шақыру'],
+      [21, 26, '3-раунд', 'Таңбаның оқылуы, 4 бұрыш, 15–19 шақыру'],
+      [26, 32, '4-раунд', 'Металдар мен бейметалдар, кесте ашық, 11–13 шақыру'],
+      [32, 34, 'Марапат', 'Барлық раунд жеңімпаздарына стикер не ұпай'],
+      [34, 40, 'Қорытынды', 'Жиі қателер, рефлексия, үй тапсырмасы']
     ],
     minutes: 'мин',
     tipsTitle: 'Шақыруды қалай жүргізу керек',
@@ -1028,6 +1107,7 @@ const I18N = {
       'Шақыру нөмірін атап, назар аудартыңыз: «№ 5 шақыру. Назар аударыңыздар!»',
       'Сұрақты анық әрі баяу оқыңыз. 2-раундта сандарды екі рет қайталаңыз.',
       'Шамамен әр үшінші шақыруда бір оқушыдан жауап сұраңыз.',
+      '4-раундта алдымен сыныптан «Металл ма, бейметалл ма? Неге?» деп сұраңыз, сосын таңбасын іздетіңіз.',
       'Біреу «Бинго!» десе, шақыруды тоқтатып, «БИНГО!» батырмасымен карточкасын тексеріңіз.',
       'Ешкім ұта алмай жатса, шақыруды жалғастыра беріңіз: барабанда 30 элементтің бәрі бар.'
     ],
@@ -1041,14 +1121,20 @@ const I18N = {
     cardTitle: 'ХИМИЯЛЫҚ БИНГО',
     refTitle: '30 элемент анықтамалығы',
     refLead: 'Карточкаларда кездесетін элементтер. Толығырақ білу үшін элементті басыңыз.',
-    all: 'Барлығы',
+    all: 'Барлығы', allMetals: 'Металдар', allNonmetals: 'Бейметалдар',
+    mnTitle: 'Металдар мен бейметалдар', mnLead: '4-раундқа көмек: жай заттың қасиетіне қарап, оның металл не бейметалл екенін анықтаймыз.',
+    mnMetalsHead: 'Металдар', mnNonmetalsHead: 'Бейметалдар',
+    mnMetals: ['Металдық жылтыры бар', 'Жылу мен электр тогын жақсы өткізеді', 'Созылғыш: соғуға, сым етіп созуға келеді', 'Сынаптан басқасы — қатты заттар', 'Кестенің сол жағы мен төменгі бөлігінде'],
+    mnNonmetals: ['Көбіне жылтыры жоқ (йод, кремний — ерекше)', 'Жылу мен тогты нашар өткізеді', 'Қатты түрлері сынғыш', 'Газ (H₂, O₂, N₂), сұйық (Br₂) не қатты (C, S, P, I₂)', 'Кестенің оң жақ жоғарғы бөлігінде, инертті газдар да осында'],
+    mnOurs: n => `Ойында: ${n}`,
+    mnNote: 'B мен Si — жартылай металдар. Мектеп курсында және бұл ойында олар бейметалдарға жатқызылады.',
     cols: ['Таңба', 'Атауы', 'Оқылуы', 'Z (p⁺)', 'A', 'n⁰', 'Период', 'Топ'],
     tableTitle: 'Тексеруге арналған кесте',
     period: 'Период', group: 'Топ', mainSub: 'негізгі топша', sideSub: 'қосымша топша',
     protons: 'Протон', neutrons: 'Нейтрон', electrons: 'Электрон', massNum: 'Массалық сан',
     nonIntNote: '* Cl мен Cu-дың атомдық массасы бүтін сан емес, сондықтан 2-раундта олардың нейтрон саны сұралмайды.',
     nonIntShort: 'Атомдық массасы бүтін емес',
-    sumTitle: 'Сабақ қорытындысы', sumWinners: 'Үш раундтың жеңімпаздары', points: 'Әр жеңімпазға 3 ұпай не стикер',
+    sumTitle: 'Сабақ қорытындысы', sumWinners: 'Төрт раундтың жеңімпаздары', points: 'Әр жеңімпазға 3 ұпай не стикер',
     noWinnerYet: 'Жеңімпаз жоқ',
     sumRead: 'Ерекше оқылатын таңбалар',
     sumReadLead: 'Бұл таңбалардың оқылуы элемент атауынан өзгеше. Оқушыларға дауыстап айтқызыңыз.',
@@ -1068,7 +1154,7 @@ const I18N = {
     soundOn: 'Выключить звук', soundOff: 'Включить звук',
     settings: 'Настройки', fullscreen: 'Полный экран', fsFail: 'В этом браузере полноэкранный режим недоступен',
     roundN: n => `Раунд ${n}`,
-    rNames: ['По названию', 'Строение атома', 'Чтение символа'],
+    rNames: ['По названию', 'Строение атома', 'Чтение символа', 'Металлы и неметаллы'],
     r3Tag: 'молния',
     win: { lines: 'Ряд, столбец или диагональ', rows: 'Только ряд', corners: '4 угла', full: 'Вся карточка' },
     tableOpen: 'Таблица открыта', tableClosed: 'Таблица закрыта', tableBtn: 'Периодическая система',
@@ -1082,8 +1168,10 @@ const I18N = {
     idleTitle: 'Крутите ручку!',
     idleText: 'Нажмите «Крутить». Аппарат случайно вытянет один из 30 элементов.',
     keys: [['Пробел', 'следующий шар'], ['Enter', 'ответ'], ['B', 'бинго'], ['T', 'таблица']],
-    qLabel: ['Название элемента', 'Строение атома', 'Чтение символа'],
-    qHint: ['Найдите символ и закройте клетку', 'p⁺ = порядковый номер · n⁰ = A − p⁺', 'Найдите символ быстро!'],
+    qLabel: ['Название элемента', 'Строение атома', 'Чтение символа', 'Свойство простого вещества'],
+    qHint: ['Найдите символ и закройте клетку', 'p⁺ = порядковый номер · n⁰ = A − p⁺', 'Найдите символ быстро!', 'Металл или неметалл? Потом найдите символ'],
+    metal: 'Металл', nonmetal: 'Неметалл', metalloidNote: 'Полуметалл: в школьном курсе относят к неметаллам',
+    periodN: p => `${p}-й период`, groupN: (g, sub) => `${g}${sub} группа`,
     reading: 'Чтение', starNote: 'Чтение отличается от названия',
     bingoSub: 'Проверить карточку',
     roundRules: 'Правила раунда', winLabel: 'Победа', thinkLabel: 'Время на ответ',
@@ -1119,7 +1207,9 @@ const I18N = {
       read: (e) => `Как читается символ ${e.s}?`,
       readA: (e) => `«${e.read}»`,
       calc: (e) => `Объясни расчётом: сколько нейтронов в атоме ${e.s}?`,
-      calcA: (e) => `n⁰ = A − p⁺ = ${e.a} − ${e.z} = ${e.n}`
+      calcA: (e) => `n⁰ = A − p⁺ = ${e.a} − ${e.z} = ${e.n}`,
+      sort: () => 'Какие из выигравших элементов металлы, а какие неметаллы? Почему?',
+      sortA: (m, n) => `Металлы: ${m || '—'} · Неметаллы: ${n || '—'}`
     },
     ptTitle: 'Периодическая система', highlightGame: 'Выделить 30 элементов игры',
     ptNote: 'Число в скобках — массовое число самого устойчивого изотопа.',
@@ -1134,10 +1224,10 @@ const I18N = {
     setShowCalled: 'Всегда показывать список вызванных элементов',
     setEasyNote: 'Для упрощения: в 3-м раунде условие «4 угла» можно заменить на «Только ряд».',
     setDefaults: 'Вернуть настройки по умолчанию', newGame: 'Начать новую игру',
-    confirmNewGame: 'Все вызовы, победители и штрафы трёх раундов будут удалены.',
+    confirmNewGame: 'Все вызовы, победители и штрафы всех раундов будут удалены.',
     newGameDone: 'Новая игра началась',
     defaultsDone: 'Настройки по умолчанию восстановлены',
-    rulesTitle: 'Правила игры', rulesLead: '16 учеников · 30 элементов · 3 раунда · 25 минут',
+    rulesTitle: 'Правила игры', rulesLead: '16 учеников · 30 элементов · 4 раунда · 31 минута',
     rulesSteps: [
       ['Карточка', 'На карточке у каждого 16 символов элементов. Карточки у всех разные, поэтому списывать у соседа нельзя.'],
       ['Вызов', 'Я называю элемент. Если его символ есть на вашей карточке, закройте клетку фишкой. Если нет, пропустите вызов.'],
@@ -1147,23 +1237,25 @@ const I18N = {
       ['Одновременно', 'Если двое сказали «бинго» одновременно, проверяем обоих. Если у обоих верно, баллы делятся.']
     ],
     stepsTitle: 'Ход игры', machineTitle: 'Бинго-аппарат', gotIt: 'Понятно',
-    roundsTitle: 'Три раунда',
+    roundsTitle: 'Четыре раунда',
     roundsDesc: [
       ['Я называю элемент.', '«Хлор»', 'Cl', 'Таблица закрыта'],
       ['Я читаю строение атома. Найдите число протонов и элемент в таблице.', '«В ядре 18 протонов и 22 нейтрона»', 'Ar', 'Таблица открыта'],
-      ['Я читаю символ. Быстрый раунд!', '«Феррум»', 'Fe', 'Таблица закрыта']
+      ['Я читаю символ. Быстрый раунд!', '«Феррум»', 'Fe', 'Таблица закрыта'],
+      ['Я описываю свойства простого вещества. Сначала решите: металл или неметалл, потом найдите символ.', '«4-й период. Красно-розовое пластичное вещество, из него делают провода»', 'Cu', 'Таблица открыта']
     ],
-    winTitle: 'Как победить?', win12: 'Раунды 1 и 2', win3: 'Раунд 3',
+    winTitle: 'Как победить?', win12: 'Раунды 1, 2 и 4', win3: 'Раунд 3',
     winRow: 'Ряд', winCol: 'Столбец', winDiag: 'Диагональ', winCorners: '4 угла',
-    teacherTitle: 'Учителю: план урока (35 минут)',
+    teacherTitle: 'Учителю: план урока (40 минут)',
     timeline: [
-      [0, 4, 'Вступление', 'Приветствие, тема, вспомнить 3–4 элемента'],
-      [4, 7, 'Правила', 'Раздать карточки и фишки, прочитать правила, пробный вызов'],
-      [7, 13, 'Раунд 1', 'По названию, таблица закрыта, 11–13 вызовов'],
-      [13, 22, 'Раунд 2', 'Строение атома, таблица открыта, 12–14 вызовов'],
-      [22, 27, 'Раунд 3', 'Чтение символа, 4 угла, 15–19 вызовов'],
-      [27, 29, 'Награды', 'Наклейка или балл победителям трёх раундов'],
-      [29, 35, 'Итоги', 'Частые ошибки, рефлексия, домашнее задание']
+      [0, 3, 'Вступление', 'Приветствие, тема, вспомнить 3–4 элемента'],
+      [3, 6, 'Правила', 'Раздать карточки и фишки, прочитать правила, пробный вызов'],
+      [6, 12, 'Раунд 1', 'По названию, таблица закрыта, 11–13 вызовов'],
+      [12, 21, 'Раунд 2', 'Строение атома, таблица открыта, 12–14 вызовов'],
+      [21, 26, 'Раунд 3', 'Чтение символа, 4 угла, 15–19 вызовов'],
+      [26, 32, 'Раунд 4', 'Металлы и неметаллы, таблица открыта, 11–13 вызовов'],
+      [32, 34, 'Награды', 'Наклейка или балл победителям всех раундов'],
+      [34, 40, 'Итоги', 'Частые ошибки, рефлексия, домашнее задание']
     ],
     minutes: 'мин',
     tipsTitle: 'Как проводить вызов',
@@ -1171,6 +1263,7 @@ const I18N = {
       'Назовите номер вызова и привлеките внимание: «Вызов № 5. Внимание!»',
       'Читайте чётко и медленно. Во 2-м раунде повторяйте числа дважды.',
       'Примерно на каждом третьем вызове просите ответить одного ученика.',
+      'В 4-м раунде сначала спросите класс: «Металл или неметалл? Почему?», потом пусть ищут символ.',
       'Если кто-то сказал «Бинго!», остановите вызовы и проверьте карточку кнопкой «БИНГО!».',
       'Если никто не может победить, продолжайте вызовы: в барабане все 30 элементов.'
     ],
@@ -1184,14 +1277,20 @@ const I18N = {
     cardTitle: 'ХИМИЧЕСКОЕ БИНГО',
     refTitle: 'Справочник: 30 элементов',
     refLead: 'Элементы, которые есть на карточках. Нажмите на элемент, чтобы узнать больше.',
-    all: 'Все',
+    all: 'Все', allMetals: 'Металлы', allNonmetals: 'Неметаллы',
+    mnTitle: 'Металлы и неметаллы', mnLead: 'Подсказка к 4-му раунду: по свойствам простого вещества определяем, металл это или неметалл.',
+    mnMetalsHead: 'Металлы', mnNonmetalsHead: 'Неметаллы',
+    mnMetals: ['Металлический блеск', 'Хорошо проводят тепло и электрический ток', 'Пластичные: куются и вытягиваются в проволоку', 'Твёрдые вещества, кроме ртути', 'Слева и внизу таблицы'],
+    mnNonmetals: ['Обычно без блеска (йод и кремний — исключения)', 'Плохо проводят тепло и ток', 'Твёрдые неметаллы хрупкие', 'Газы (H₂, O₂, N₂), жидкость (Br₂) или твёрдые (C, S, P, I₂)', 'Справа вверху таблицы, там же инертные газы'],
+    mnOurs: n => `В игре: ${n}`,
+    mnNote: 'B и Si — полуметаллы. В школьном курсе и в этой игре их относят к неметаллам.',
     cols: ['Символ', 'Название', 'Чтение', 'Z (p⁺)', 'A', 'n⁰', 'Период', 'Группа'],
     tableTitle: 'Таблица для проверки',
     period: 'Период', group: 'Группа', mainSub: 'главная подгруппа', sideSub: 'побочная подгруппа',
     protons: 'Протоны', neutrons: 'Нейтроны', electrons: 'Электроны', massNum: 'Массовое число',
     nonIntNote: '* Атомная масса Cl и Cu не целая, поэтому во 2-м раунде число нейтронов у них не спрашивается.',
     nonIntShort: 'Атомная масса не целая',
-    sumTitle: 'Итоги урока', sumWinners: 'Победители трёх раундов', points: 'Каждому победителю 3 балла или наклейка',
+    sumTitle: 'Итоги урока', sumWinners: 'Победители четырёх раундов', points: 'Каждому победителю 3 балла или наклейка',
     noWinnerYet: 'Нет победителя',
     sumRead: 'Особое чтение символов',
     sumReadLead: 'Чтение этих символов отличается от названия элемента. Пусть ученики произнесут их вслух.',
@@ -1546,6 +1645,7 @@ const UI = (() => {
     book: s('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M8 7h7"/>'),
     cards: s('<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/><path d="M6.5 11h6M6.5 15h6"/>'),
     flask: s('<path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/>'),
+    bolt: s('<path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6Z" fill="currentColor" stroke-width="1.6"/>'),
     star: s('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z" fill="currentColor"/>'),
     minus: s('<path d="M6 12h12"/>'),
     gamepad: s('<path d="M6 8h12a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14.5 14h-5l-1.2 1.6A3.5 3.5 0 0 1 2 13.5V12a4 4 0 0 1 4-4Z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="13.5" r=".8" fill="currentColor"/>')
@@ -1581,12 +1681,14 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 
-const ROUND_COLORS = ['#FFE07A', '#BDF0DF', '#FFCBE1'];
+const ROUND_COLORS = ['#FFE07A', '#BDF0DF', '#FFCBE1', '#CFDDFF'];
+const NR = ROUND_COLORS.length;
+const RIDX = Array.from({ length: NR }, (_, i) => i);
 const VIEWS = ['game', 'rules', 'cards', 'reference', 'summary'];
 const VIEW_ICONS = { game: 'gamepad', rules: 'book', cards: 'cards', reference: 'flask', summary: 'trophy' };
 const STORE_KEY = 'chem-bingo-v1';
 const DEFAULTS = {
-  think: [5, 25, 5], duration: [6, 9, 5], win: ['lines', 'lines', 'corners'], table: [false, true, false],
+  think: [5, 25, 5, 20], duration: [6, 9, 5, 6], win: ['lines', 'lines', 'corners', 'lines'], table: [false, true, false, true],
   autoReveal: true, showCalled: false, ptHighlight: true
 };
 
@@ -1597,13 +1699,20 @@ function load() {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return null;
     const s = JSON.parse(raw);
-    if (!s || !Array.isArray(s.rounds) || s.rounds.length !== 3) return null;
+    if (!s || !Array.isArray(s.rounds) || !s.rounds.length || s.rounds.length > NR) return null;
+    while (s.rounds.length < NR) s.rounds.push(freshRound());   /* ескі (3 раундтық) сақталым */
     s.settings = Object.assign(clone(DEFAULTS), s.settings || {});
+    ['think', 'duration', 'win', 'table'].forEach(k => {
+      const v = Array.isArray(s.settings[k]) ? s.settings[k].slice(0, NR) : [];
+      while (v.length < NR) v.push(DEFAULTS[k][v.length]);
+      s.settings[k] = v;
+    });
+    if (!(s.round >= 0 && s.round < NR)) s.round = 0;
     s.rounds.forEach(r => { r.timer = r.timer || { left: null, running: false }; r.timer.running = false; r.penalties = r.penalties || []; r.winners = r.winners || []; });
     return s;
   } catch (e) { return null; }
 }
-let state = load() || { lang: 'kz', sound: true, round: 0, rounds: [freshRound(), freshRound(), freshRound()], settings: clone(DEFAULTS) };
+let state = load() || { lang: 'kz', sound: true, round: 0, rounds: RIDX.map(freshRound), settings: clone(DEFAULTS) };
 let saveTimer = 0;
 function save() {
   clearTimeout(saveTimer);
@@ -2075,7 +2184,7 @@ function restartRound() {
 
 function newGame() {
   stopThink();
-  state.rounds = [freshRound(), freshRound(), freshRound()];
+  state.rounds = RIDX.map(freshRound);
   state.round = 0; save();
   machine.setBalls(ELEMENTS.map(e => e.s));
   renderGame(); renderView();
@@ -2123,11 +2232,10 @@ function renderChrome() {
 
 function renderRoundTabs() {
   const L = t();
-  $('#roundTabs').innerHTML = [0, 1, 2].map(i => {
+  $('#roundTabs').innerHTML = RIDX.map(i => {
     return `<button type="button" class="round-tab" role="tab" data-round="${i}" aria-selected="${i === state.round}" style="--rc:${ROUND_COLORS[i]}">
       <span class="rt-num">${i + 1}</span>
-      <span class="rt-text"><span class="rt-label">${esc(L.roundN(i + 1))}${i === 2 ? ' · ' + esc(L.r3Tag) : ''}</span><span class="rt-name">${esc(L.rNames[i])}</span></span>
-      <span class="rt-prog"><span>${calledList(i).length}/30</span></span>
+      <span class="rt-text"><span class="rt-label">${esc(L.roundN(i + 1))}${i === 2 ? `<span class="rt-bolt" title="${esc(L.r3Tag)}">${UI.bolt}</span>` : ''}<span class="rt-count">${calledList(i).length}/30</span></span><span class="rt-name">${esc(L.rNames[i])}</span></span>
     </button>`;
   }).join('');
   const open = state.settings.table[state.round];
@@ -2152,14 +2260,21 @@ function renderSpinBtn() {
   btn.innerHTML = `${UI.spin}<span>${esc(L.spin)}</span>`;
 }
 
+const propText = e => PROPS[e.s][state.lang === 'kz' ? 0 : 1];
 function questionFor(e, ri) {
   if (ri === 0) return nm(e);
   if (ri === 1) return atomQuestion(e, state.lang);
+  if (ri === 3) return `${t().periodN(e.p)}. ${propText(e)}`;
   return e.read;
 }
+const typeChip = (e, cls = '') => `<span class="chip chip--type ${isMetal(e) ? 'is-metal' : 'is-nonmetal'} ${cls}">${esc(isMetal(e) ? t().metal : t().nonmetal)}</span>`;
 
 function answerChips(e, ri) {
   const L = t();
+  if (ri === 3) {
+    return typeChip(e, 'is-stamp') + `<span class="chip">${esc(L.periodN(e.p))} · ${esc(L.groupN(e.g, e.sub))}</span>` +
+      (e.cat === 'metalloid' ? `<span class="chip">${esc(L.metalloidNote)}</span>` : '');
+  }
   if (ri === 1) {
     if (e.n == null) return `<span class="chip chip--calc">p⁺ = ${e.z}</span><span class="chip chip--calc">e⁻ = ${e.z}</span><span class="chip">${esc(L.nonIntShort)}</span>`;
     return `<span class="chip chip--calc">p⁺ = ${e.z}</span><span class="chip chip--calc">n⁰ = ${e.n}</span><span class="chip chip--calc">A = ${e.a}</span>`;
@@ -2172,6 +2287,7 @@ function answerChips(e, ri) {
 function renderStage(opts = {}) {
   const L = t(), R = cur(), ri = state.round, stage = $('#stage');
   stage.style.setProperty('--rc', ROUND_COLORS[ri]);
+  stage.classList.toggle('is-prop', ri === 3);
   const n = R.drawn.length;
   const head = `<div class="stage-head">${n ? `<span class="call-badge">${esc(L.callN(n))}</span>` : ''}<span class="mode-chip">${esc(L.roundN(ri + 1))} · ${esc(L.rNames[ri])}</span></div>`;
 
@@ -2191,8 +2307,10 @@ function renderStage(opts = {}) {
   const C = 2 * Math.PI * 54;
   stage.innerHTML = head + `
     <div class="stage-body">
-      <div class="q-label">${esc(L.qLabel[ri])}</div>
-      <div class="q-text ${q.length > 34 ? 'is-long' : ''}">${ri === 1 ? esc(q) : '«' + esc(q) + '»'}</div>
+      <div class="q-labelrow"><span class="q-label">${esc(L.qLabel[ri])}</span>${ri === 3 ? `<span class="q-period">${esc(L.periodN(e.p))}</span>` : ''}</div>
+      ${ri === 3
+        ? `<div class="q-text is-prop">${esc(propText(e))}</div>`
+        : `<div class="q-text ${q.length > 34 ? 'is-long' : ''}">${ri === 1 ? esc(q) : '«' + esc(q) + '»'}</div>`}
       <div class="q-hint">${esc(L.qHint[ri])}</div>
       <div class="stage-row">
         <div class="ball-zone" id="ballZone">
@@ -2348,11 +2466,15 @@ function showCheck(ci) {
     const B = L.bonus;
     let q, a;
     if (state.round === 1 && bonusEl.n != null) { q = B.calc(bonusEl); a = B.calcA(bonusEl); }
+    else if (state.round === 3) {
+      const uniq = [...new Set(readEls)];
+      q = B.sort(); a = B.sortA(uniq.filter(isMetal).map(e => e.s).join(', '), uniq.filter(e => !isMetal(e)).map(e => e.s).join(', '));
+    }
     else {
       const kind = ['z', 'metal', 'period', 'read'][Math.floor(Math.random() * 4)];
       const ee = Object.assign({}, bonusEl, { kz: bonusEl.kz.toLowerCase(), ru: bonusEl.ru.toLowerCase() });
       if (kind === 'z') { q = B.z(state.lang === 'kz' ? bonusEl : ee); a = B.zA(bonusEl); }
-      else if (kind === 'metal') { q = B.metal(bonusEl); a = B.metalA(METAL_CATS.has(bonusEl.cat)); }
+      else if (kind === 'metal') { q = B.metal(bonusEl); a = B.metalA(isMetal(bonusEl)); }
       else if (kind === 'period') { q = B.period(state.lang === 'kz' ? bonusEl : ee); a = B.periodA(bonusEl); }
       else { q = B.read(bonusEl); a = B.readA(bonusEl); }
     }
@@ -2400,7 +2522,7 @@ function openRoundOver() {
   const list = R.winners.length
     ? `<div class="win-list">${R.winners.map(w => `<div class="win-item">${UI.star}<span><b>№ ${w.card}</b>${w.name ? ' — ' + esc(w.name) : ''}</span></div>`).join('')}</div>`
     : `<p class="muted">${esc(L.roundOverNone)}</p>`;
-  const nextBtn = ri < 2
+  const nextBtn = ri < NR - 1
     ? `<button type="button" class="btn btn--sun" id="goNext">${esc(L.nextRound)} ${UI.arrow}</button>`
     : `<button type="button" class="btn btn--sun" id="goSummary">${esc(L.toSummary)} ${UI.arrow}</button>`;
   const body = openModal(esc(L.roundOver(ri + 1)), `<div class="over">${mascot(R.winners.length ? 'happy' : 'think')}
@@ -2449,7 +2571,7 @@ function openSettings() {
   const draw = () => `
     <div class="set-table-wrap"><table class="set-table">
       <thead><tr><th>${esc(L.setRound)}</th><th>${esc(L.setThink)}</th><th>${esc(L.setDuration)}</th><th>${esc(L.setWin)}</th><th>${esc(L.setTable)}</th></tr></thead>
-      <tbody>${[0, 1, 2].map(i => `<tr>
+      <tbody>${RIDX.map(i => `<tr>
         <td>${esc(L.roundN(i + 1))}<br><small style="font-family:var(--font-body);font-weight:700;color:var(--ink-soft)">${esc(L.rNames[i])}</small></td>
         <td><input type="number" min="1" max="120" id="set-think-${i}" data-k="think" data-i="${i}" value="${S.think[i]}"></td>
         <td><input type="number" min="1" max="60" id="set-dur-${i}" data-k="duration" data-i="${i}" value="${S.duration[i]}"></td>
@@ -2518,9 +2640,9 @@ let refFilter = 'all';
 
 function renderRules() {
   const L = t();
-  const examples = [['Cl'], ['Ar'], ['Fe']];
+  const examples = [['Cl'], ['Ar'], ['Fe'], ['Cu']];
   const wins = [['row', L.winRow, L.win12], ['col', L.winCol, L.win12], ['diag', L.winDiag, L.win12], ['corners', L.winCorners, L.win3]];
-  const tlColors = ['#E4F3FF', '#FFF4CF', ROUND_COLORS[0], ROUND_COLORS[1], ROUND_COLORS[2], '#E3FFF3', '#EDE7FF'];
+  const tlColors = ['#E4F3FF', '#FFF4CF', ...ROUND_COLORS, '#E3FFF3', '#EDE7FF'];
   $('#view-rules').innerHTML = `<div class="view-inner">
     <div class="page-hero">${mascot('happy')}<div class="ph-text"><h1>${esc(L.rulesTitle)}</h1><p>${esc(L.rulesLead)}</p></div></div>
     <section class="section"><h2 class="section-title">${esc(L.roundsTitle)}</h2>
@@ -2530,6 +2652,7 @@ function renderRules() {
         <div class="example"><q>${esc(r[1])}</q>${UI.arrow.replace('class="ui-ico"', 'class="ui-ico arrow"')}<span class="mini-ball" style="--bc:${catColor(e.cat)}">${esc(r[2])}</span></div>
         <div class="rc-foot"><span class="chip">${UI.table}${esc(r[3])}</span><span class="chip">${patternIcon(mode === 'lines' ? 'diag' : mode, 22)}${esc(L.win[mode])}</span><span class="chip">${UI.timer}${state.settings.duration[i]} ${esc(L.minutes)}</span></div>
       </article>`; }).join('')}</div></section>
+    ${mnSection()}
     <section class="section"><h2 class="section-title">${esc(L.stepsTitle)}</h2>
       <div class="steps">${L.rulesSteps.map(([h, p], i) => `<article class="panel step"><span class="step-n">${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div></section>
     <section class="section"><h2 class="section-title">${esc(L.winTitle)}</h2>
@@ -2539,6 +2662,21 @@ function renderRules() {
       <h3 style="font-size:20px;margin-top:6px">${esc(L.tipsTitle)}</h3>
       <ol class="tips">${L.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
   </div>`;
+}
+
+function mnSection() {
+  const L = t();
+  const side = (metal) => {
+    const els = ELEMENTS.filter(e => isMetal(e) === metal);
+    return `<article class="panel mn-col ${metal ? 'is-metal' : 'is-nonmetal'}">
+      <h3><span class="chip chip--type ${metal ? 'is-metal' : 'is-nonmetal'}">${esc(metal ? L.mnMetalsHead : L.mnNonmetalsHead)}</span></h3>
+      <ul>${(metal ? L.mnMetals : L.mnNonmetals).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="mn-ours"><span class="mn-cap">${esc(L.mnOurs(els.length))}</span>
+        <div class="mn-els">${els.map(e => `<button type="button" class="mn-el" data-el="${e.s}" style="--bc:${catColor(e.cat)}" title="${esc(nm(e))}">${esc(e.s)}</button>`).join('')}</div></div>
+    </article>`;
+  };
+  return `<section class="section"><h2 class="section-title">${esc(L.mnTitle)}</h2><p class="ref-note" style="font-size:16px">${esc(L.mnLead)}</p>
+    <div class="mn-grid">${side(true)}${side(false)}</div><p class="ref-note">${esc(L.mnNote)}</p></section>`;
 }
 
 function renderCards() {
@@ -2561,11 +2699,16 @@ function openCardModal(ci) {
 
 function renderRef() {
   const L = t();
-  const list = ELEMENTS.filter(e => refFilter === 'all' || e.cat === refFilter);
+  const list = ELEMENTS.filter(e => refFilter === 'all' || e.cat === refFilter ||
+    (refFilter === 'metals' && isMetal(e)) || (refFilter === 'nonmetals' && !isMetal(e)));
+  const nMetals = ELEMENTS.filter(isMetal).length;
   $('#view-reference').innerHTML = `<div class="view-inner">
     <div class="page-hero">${mascot('think')}<div class="ph-text"><h1>${esc(L.refTitle)}</h1><p>${esc(L.refLead)}</p></div></div>
     <div class="cat-filter" role="group">
       <button type="button" data-filter="all" aria-pressed="${refFilter === 'all'}">${esc(L.all)}</button>
+      <button type="button" class="f-type is-metal" data-filter="metals" aria-pressed="${refFilter === 'metals'}">${esc(L.allMetals)} · ${nMetals}</button>
+      <button type="button" class="f-type is-nonmetal" data-filter="nonmetals" aria-pressed="${refFilter === 'nonmetals'}">${esc(L.allNonmetals)} · ${ELEMENTS.length - nMetals}</button>
+      <span class="f-sep" aria-hidden="true"></span>
       ${GAME_CATS.map(c => `<button type="button" data-filter="${c}" aria-pressed="${refFilter === c}" style="--bc:${catColor(c)}"><i></i>${esc(L.cats[c])}</button>`).join('')}
     </div>
     <div class="ref-grid">${list.map(e => `<button type="button" class="el-tile" data-el="${e.s}">
@@ -2586,7 +2729,7 @@ function renderSummary() {
     <div class="page-hero">${mascot('happy')}<div class="ph-text"><h1>${esc(L.sumTitle)}</h1><p>${esc(L.points)}</p></div>
       <button type="button" class="btn btn--sun" id="celebrate">${UI.star}<span>${esc(L.celebrate)}</span></button></div>
     <section class="section"><h2 class="section-title">${esc(L.sumWinners)}</h2>
-      <div class="podium">${[0, 1, 2].map(i => { const W = state.rounds[i].winners; return `<article class="panel pod" style="--rc:${ROUND_COLORS[i]}">
+      <div class="podium">${RIDX.map(i => { const W = state.rounds[i].winners; return `<article class="panel pod" style="--rc:${ROUND_COLORS[i]}">
         <span class="trophy">${UI.trophy}</span><h3>${esc(L.roundN(i + 1))}</h3><span class="pod-sub">${esc(L.rNames[i])}</span>
         ${W.length ? `<div class="win-list">${W.map(w => `<div class="win-item">${UI.star}<span><b>№ ${w.card}</b>${w.name ? ' — ' + esc(w.name) : ''}</span></div>`).join('')}</div>` : `<div class="empty">${esc(L.noWinnerYet)}</div>`}
       </article>`; }).join('')}</div></section>
@@ -2676,7 +2819,7 @@ function bindEvents() {
     else if (ev.key === 'b' || ev.key === 'B' || ev.key === 'и' || ev.key === 'И') { openCheck(); }
     else if (ev.key === 't' || ev.key === 'T' || ev.key === 'е' || ev.key === 'Е') { openTable(); }
     else if (ev.key === 'f' || ev.key === 'F' || ev.key === 'а' || ev.key === 'А') { toggleFullscreen(); }
-    else if (['1', '2', '3'].includes(ev.key)) { setRound(Number(ev.key) - 1); }
+    else if (/^[1-9]$/.test(ev.key) && Number(ev.key) <= NR) { setRound(Number(ev.key) - 1); }
   });
 }
 

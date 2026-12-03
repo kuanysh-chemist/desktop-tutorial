@@ -12,12 +12,14 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 
-const ROUND_COLORS = ['#FFE07A', '#BDF0DF', '#FFCBE1'];
+const ROUND_COLORS = ['#FFE07A', '#BDF0DF', '#FFCBE1', '#CFDDFF'];
+const NR = ROUND_COLORS.length;
+const RIDX = Array.from({ length: NR }, (_, i) => i);
 const VIEWS = ['game', 'rules', 'cards', 'reference', 'summary'];
 const VIEW_ICONS = { game: 'gamepad', rules: 'book', cards: 'cards', reference: 'flask', summary: 'trophy' };
 const STORE_KEY = 'chem-bingo-v1';
 const DEFAULTS = {
-  think: [5, 25, 5], duration: [6, 9, 5], win: ['lines', 'lines', 'corners'], table: [false, true, false],
+  think: [5, 25, 5, 20], duration: [6, 9, 5, 6], win: ['lines', 'lines', 'corners', 'lines'], table: [false, true, false, true],
   autoReveal: true, showCalled: false, ptHighlight: true
 };
 
@@ -28,13 +30,20 @@ function load() {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return null;
     const s = JSON.parse(raw);
-    if (!s || !Array.isArray(s.rounds) || s.rounds.length !== 3) return null;
+    if (!s || !Array.isArray(s.rounds) || !s.rounds.length || s.rounds.length > NR) return null;
+    while (s.rounds.length < NR) s.rounds.push(freshRound());   /* ескі (3 раундтық) сақталым */
     s.settings = Object.assign(clone(DEFAULTS), s.settings || {});
+    ['think', 'duration', 'win', 'table'].forEach(k => {
+      const v = Array.isArray(s.settings[k]) ? s.settings[k].slice(0, NR) : [];
+      while (v.length < NR) v.push(DEFAULTS[k][v.length]);
+      s.settings[k] = v;
+    });
+    if (!(s.round >= 0 && s.round < NR)) s.round = 0;
     s.rounds.forEach(r => { r.timer = r.timer || { left: null, running: false }; r.timer.running = false; r.penalties = r.penalties || []; r.winners = r.winners || []; });
     return s;
   } catch (e) { return null; }
 }
-let state = load() || { lang: 'kz', sound: true, round: 0, rounds: [freshRound(), freshRound(), freshRound()], settings: clone(DEFAULTS) };
+let state = load() || { lang: 'kz', sound: true, round: 0, rounds: RIDX.map(freshRound), settings: clone(DEFAULTS) };
 let saveTimer = 0;
 function save() {
   clearTimeout(saveTimer);
@@ -506,7 +515,7 @@ function restartRound() {
 
 function newGame() {
   stopThink();
-  state.rounds = [freshRound(), freshRound(), freshRound()];
+  state.rounds = RIDX.map(freshRound);
   state.round = 0; save();
   machine.setBalls(ELEMENTS.map(e => e.s));
   renderGame(); renderView();
@@ -554,11 +563,10 @@ function renderChrome() {
 
 function renderRoundTabs() {
   const L = t();
-  $('#roundTabs').innerHTML = [0, 1, 2].map(i => {
+  $('#roundTabs').innerHTML = RIDX.map(i => {
     return `<button type="button" class="round-tab" role="tab" data-round="${i}" aria-selected="${i === state.round}" style="--rc:${ROUND_COLORS[i]}">
       <span class="rt-num">${i + 1}</span>
-      <span class="rt-text"><span class="rt-label">${esc(L.roundN(i + 1))}${i === 2 ? ' · ' + esc(L.r3Tag) : ''}</span><span class="rt-name">${esc(L.rNames[i])}</span></span>
-      <span class="rt-prog"><span>${calledList(i).length}/30</span></span>
+      <span class="rt-text"><span class="rt-label">${esc(L.roundN(i + 1))}${i === 2 ? `<span class="rt-bolt" title="${esc(L.r3Tag)}">${UI.bolt}</span>` : ''}<span class="rt-count">${calledList(i).length}/30</span></span><span class="rt-name">${esc(L.rNames[i])}</span></span>
     </button>`;
   }).join('');
   const open = state.settings.table[state.round];
@@ -583,14 +591,21 @@ function renderSpinBtn() {
   btn.innerHTML = `${UI.spin}<span>${esc(L.spin)}</span>`;
 }
 
+const propText = e => PROPS[e.s][state.lang === 'kz' ? 0 : 1];
 function questionFor(e, ri) {
   if (ri === 0) return nm(e);
   if (ri === 1) return atomQuestion(e, state.lang);
+  if (ri === 3) return `${t().periodN(e.p)}. ${propText(e)}`;
   return e.read;
 }
+const typeChip = (e, cls = '') => `<span class="chip chip--type ${isMetal(e) ? 'is-metal' : 'is-nonmetal'} ${cls}">${esc(isMetal(e) ? t().metal : t().nonmetal)}</span>`;
 
 function answerChips(e, ri) {
   const L = t();
+  if (ri === 3) {
+    return typeChip(e, 'is-stamp') + `<span class="chip">${esc(L.periodN(e.p))} · ${esc(L.groupN(e.g, e.sub))}</span>` +
+      (e.cat === 'metalloid' ? `<span class="chip">${esc(L.metalloidNote)}</span>` : '');
+  }
   if (ri === 1) {
     if (e.n == null) return `<span class="chip chip--calc">p⁺ = ${e.z}</span><span class="chip chip--calc">e⁻ = ${e.z}</span><span class="chip">${esc(L.nonIntShort)}</span>`;
     return `<span class="chip chip--calc">p⁺ = ${e.z}</span><span class="chip chip--calc">n⁰ = ${e.n}</span><span class="chip chip--calc">A = ${e.a}</span>`;
@@ -603,6 +618,7 @@ function answerChips(e, ri) {
 function renderStage(opts = {}) {
   const L = t(), R = cur(), ri = state.round, stage = $('#stage');
   stage.style.setProperty('--rc', ROUND_COLORS[ri]);
+  stage.classList.toggle('is-prop', ri === 3);
   const n = R.drawn.length;
   const head = `<div class="stage-head">${n ? `<span class="call-badge">${esc(L.callN(n))}</span>` : ''}<span class="mode-chip">${esc(L.roundN(ri + 1))} · ${esc(L.rNames[ri])}</span></div>`;
 
@@ -622,8 +638,10 @@ function renderStage(opts = {}) {
   const C = 2 * Math.PI * 54;
   stage.innerHTML = head + `
     <div class="stage-body">
-      <div class="q-label">${esc(L.qLabel[ri])}</div>
-      <div class="q-text ${q.length > 34 ? 'is-long' : ''}">${ri === 1 ? esc(q) : '«' + esc(q) + '»'}</div>
+      <div class="q-labelrow"><span class="q-label">${esc(L.qLabel[ri])}</span>${ri === 3 ? `<span class="q-period">${esc(L.periodN(e.p))}</span>` : ''}</div>
+      ${ri === 3
+        ? `<div class="q-text is-prop">${esc(propText(e))}</div>`
+        : `<div class="q-text ${q.length > 34 ? 'is-long' : ''}">${ri === 1 ? esc(q) : '«' + esc(q) + '»'}</div>`}
       <div class="q-hint">${esc(L.qHint[ri])}</div>
       <div class="stage-row">
         <div class="ball-zone" id="ballZone">
@@ -779,11 +797,15 @@ function showCheck(ci) {
     const B = L.bonus;
     let q, a;
     if (state.round === 1 && bonusEl.n != null) { q = B.calc(bonusEl); a = B.calcA(bonusEl); }
+    else if (state.round === 3) {
+      const uniq = [...new Set(readEls)];
+      q = B.sort(); a = B.sortA(uniq.filter(isMetal).map(e => e.s).join(', '), uniq.filter(e => !isMetal(e)).map(e => e.s).join(', '));
+    }
     else {
       const kind = ['z', 'metal', 'period', 'read'][Math.floor(Math.random() * 4)];
       const ee = Object.assign({}, bonusEl, { kz: bonusEl.kz.toLowerCase(), ru: bonusEl.ru.toLowerCase() });
       if (kind === 'z') { q = B.z(state.lang === 'kz' ? bonusEl : ee); a = B.zA(bonusEl); }
-      else if (kind === 'metal') { q = B.metal(bonusEl); a = B.metalA(METAL_CATS.has(bonusEl.cat)); }
+      else if (kind === 'metal') { q = B.metal(bonusEl); a = B.metalA(isMetal(bonusEl)); }
       else if (kind === 'period') { q = B.period(state.lang === 'kz' ? bonusEl : ee); a = B.periodA(bonusEl); }
       else { q = B.read(bonusEl); a = B.readA(bonusEl); }
     }
@@ -831,7 +853,7 @@ function openRoundOver() {
   const list = R.winners.length
     ? `<div class="win-list">${R.winners.map(w => `<div class="win-item">${UI.star}<span><b>№ ${w.card}</b>${w.name ? ' — ' + esc(w.name) : ''}</span></div>`).join('')}</div>`
     : `<p class="muted">${esc(L.roundOverNone)}</p>`;
-  const nextBtn = ri < 2
+  const nextBtn = ri < NR - 1
     ? `<button type="button" class="btn btn--sun" id="goNext">${esc(L.nextRound)} ${UI.arrow}</button>`
     : `<button type="button" class="btn btn--sun" id="goSummary">${esc(L.toSummary)} ${UI.arrow}</button>`;
   const body = openModal(esc(L.roundOver(ri + 1)), `<div class="over">${mascot(R.winners.length ? 'happy' : 'think')}
@@ -880,7 +902,7 @@ function openSettings() {
   const draw = () => `
     <div class="set-table-wrap"><table class="set-table">
       <thead><tr><th>${esc(L.setRound)}</th><th>${esc(L.setThink)}</th><th>${esc(L.setDuration)}</th><th>${esc(L.setWin)}</th><th>${esc(L.setTable)}</th></tr></thead>
-      <tbody>${[0, 1, 2].map(i => `<tr>
+      <tbody>${RIDX.map(i => `<tr>
         <td>${esc(L.roundN(i + 1))}<br><small style="font-family:var(--font-body);font-weight:700;color:var(--ink-soft)">${esc(L.rNames[i])}</small></td>
         <td><input type="number" min="1" max="120" id="set-think-${i}" data-k="think" data-i="${i}" value="${S.think[i]}"></td>
         <td><input type="number" min="1" max="60" id="set-dur-${i}" data-k="duration" data-i="${i}" value="${S.duration[i]}"></td>
@@ -949,9 +971,9 @@ let refFilter = 'all';
 
 function renderRules() {
   const L = t();
-  const examples = [['Cl'], ['Ar'], ['Fe']];
+  const examples = [['Cl'], ['Ar'], ['Fe'], ['Cu']];
   const wins = [['row', L.winRow, L.win12], ['col', L.winCol, L.win12], ['diag', L.winDiag, L.win12], ['corners', L.winCorners, L.win3]];
-  const tlColors = ['#E4F3FF', '#FFF4CF', ROUND_COLORS[0], ROUND_COLORS[1], ROUND_COLORS[2], '#E3FFF3', '#EDE7FF'];
+  const tlColors = ['#E4F3FF', '#FFF4CF', ...ROUND_COLORS, '#E3FFF3', '#EDE7FF'];
   $('#view-rules').innerHTML = `<div class="view-inner">
     <div class="page-hero">${mascot('happy')}<div class="ph-text"><h1>${esc(L.rulesTitle)}</h1><p>${esc(L.rulesLead)}</p></div></div>
     <section class="section"><h2 class="section-title">${esc(L.roundsTitle)}</h2>
@@ -961,6 +983,7 @@ function renderRules() {
         <div class="example"><q>${esc(r[1])}</q>${UI.arrow.replace('class="ui-ico"', 'class="ui-ico arrow"')}<span class="mini-ball" style="--bc:${catColor(e.cat)}">${esc(r[2])}</span></div>
         <div class="rc-foot"><span class="chip">${UI.table}${esc(r[3])}</span><span class="chip">${patternIcon(mode === 'lines' ? 'diag' : mode, 22)}${esc(L.win[mode])}</span><span class="chip">${UI.timer}${state.settings.duration[i]} ${esc(L.minutes)}</span></div>
       </article>`; }).join('')}</div></section>
+    ${mnSection()}
     <section class="section"><h2 class="section-title">${esc(L.stepsTitle)}</h2>
       <div class="steps">${L.rulesSteps.map(([h, p], i) => `<article class="panel step"><span class="step-n">${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div></section>
     <section class="section"><h2 class="section-title">${esc(L.winTitle)}</h2>
@@ -970,6 +993,21 @@ function renderRules() {
       <h3 style="font-size:20px;margin-top:6px">${esc(L.tipsTitle)}</h3>
       <ol class="tips">${L.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
   </div>`;
+}
+
+function mnSection() {
+  const L = t();
+  const side = (metal) => {
+    const els = ELEMENTS.filter(e => isMetal(e) === metal);
+    return `<article class="panel mn-col ${metal ? 'is-metal' : 'is-nonmetal'}">
+      <h3><span class="chip chip--type ${metal ? 'is-metal' : 'is-nonmetal'}">${esc(metal ? L.mnMetalsHead : L.mnNonmetalsHead)}</span></h3>
+      <ul>${(metal ? L.mnMetals : L.mnNonmetals).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="mn-ours"><span class="mn-cap">${esc(L.mnOurs(els.length))}</span>
+        <div class="mn-els">${els.map(e => `<button type="button" class="mn-el" data-el="${e.s}" style="--bc:${catColor(e.cat)}" title="${esc(nm(e))}">${esc(e.s)}</button>`).join('')}</div></div>
+    </article>`;
+  };
+  return `<section class="section"><h2 class="section-title">${esc(L.mnTitle)}</h2><p class="ref-note" style="font-size:16px">${esc(L.mnLead)}</p>
+    <div class="mn-grid">${side(true)}${side(false)}</div><p class="ref-note">${esc(L.mnNote)}</p></section>`;
 }
 
 function renderCards() {
@@ -992,11 +1030,16 @@ function openCardModal(ci) {
 
 function renderRef() {
   const L = t();
-  const list = ELEMENTS.filter(e => refFilter === 'all' || e.cat === refFilter);
+  const list = ELEMENTS.filter(e => refFilter === 'all' || e.cat === refFilter ||
+    (refFilter === 'metals' && isMetal(e)) || (refFilter === 'nonmetals' && !isMetal(e)));
+  const nMetals = ELEMENTS.filter(isMetal).length;
   $('#view-reference').innerHTML = `<div class="view-inner">
     <div class="page-hero">${mascot('think')}<div class="ph-text"><h1>${esc(L.refTitle)}</h1><p>${esc(L.refLead)}</p></div></div>
     <div class="cat-filter" role="group">
       <button type="button" data-filter="all" aria-pressed="${refFilter === 'all'}">${esc(L.all)}</button>
+      <button type="button" class="f-type is-metal" data-filter="metals" aria-pressed="${refFilter === 'metals'}">${esc(L.allMetals)} · ${nMetals}</button>
+      <button type="button" class="f-type is-nonmetal" data-filter="nonmetals" aria-pressed="${refFilter === 'nonmetals'}">${esc(L.allNonmetals)} · ${ELEMENTS.length - nMetals}</button>
+      <span class="f-sep" aria-hidden="true"></span>
       ${GAME_CATS.map(c => `<button type="button" data-filter="${c}" aria-pressed="${refFilter === c}" style="--bc:${catColor(c)}"><i></i>${esc(L.cats[c])}</button>`).join('')}
     </div>
     <div class="ref-grid">${list.map(e => `<button type="button" class="el-tile" data-el="${e.s}">
@@ -1017,7 +1060,7 @@ function renderSummary() {
     <div class="page-hero">${mascot('happy')}<div class="ph-text"><h1>${esc(L.sumTitle)}</h1><p>${esc(L.points)}</p></div>
       <button type="button" class="btn btn--sun" id="celebrate">${UI.star}<span>${esc(L.celebrate)}</span></button></div>
     <section class="section"><h2 class="section-title">${esc(L.sumWinners)}</h2>
-      <div class="podium">${[0, 1, 2].map(i => { const W = state.rounds[i].winners; return `<article class="panel pod" style="--rc:${ROUND_COLORS[i]}">
+      <div class="podium">${RIDX.map(i => { const W = state.rounds[i].winners; return `<article class="panel pod" style="--rc:${ROUND_COLORS[i]}">
         <span class="trophy">${UI.trophy}</span><h3>${esc(L.roundN(i + 1))}</h3><span class="pod-sub">${esc(L.rNames[i])}</span>
         ${W.length ? `<div class="win-list">${W.map(w => `<div class="win-item">${UI.star}<span><b>№ ${w.card}</b>${w.name ? ' — ' + esc(w.name) : ''}</span></div>`).join('')}</div>` : `<div class="empty">${esc(L.noWinnerYet)}</div>`}
       </article>`; }).join('')}</div></section>
@@ -1107,7 +1150,7 @@ function bindEvents() {
     else if (ev.key === 'b' || ev.key === 'B' || ev.key === 'и' || ev.key === 'И') { openCheck(); }
     else if (ev.key === 't' || ev.key === 'T' || ev.key === 'е' || ev.key === 'Е') { openTable(); }
     else if (ev.key === 'f' || ev.key === 'F' || ev.key === 'а' || ev.key === 'А') { toggleFullscreen(); }
-    else if (['1', '2', '3'].includes(ev.key)) { setRound(Number(ev.key) - 1); }
+    else if (/^[1-9]$/.test(ev.key) && Number(ev.key) <= NR) { setRound(Number(ev.key) - 1); }
   });
 }
 
