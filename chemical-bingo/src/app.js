@@ -19,7 +19,7 @@ const VIEWS = ['game', 'rules', 'cards', 'reference', 'summary'];
 const VIEW_ICONS = { game: 'gamepad', rules: 'book', cards: 'cards', reference: 'flask', summary: 'trophy' };
 const STORE_KEY = 'chem-bingo-v1';
 const DEFAULTS = {
-  think: [5, 25, 5, 20], duration: [6, 9, 5, 6], win: ['lines', 'lines', 'corners', 'lines'], table: [false, true, false, true],
+  think: [5, 25, 5, 10], duration: [6, 9, 5, 6], win: ['lines', 'lines', 'corners', 'lines'], table: [false, true, false, false],
   autoReveal: true, showCalled: false, ptHighlight: true
 };
 
@@ -39,11 +39,14 @@ function load() {
       s.settings[k] = v;
     });
     if (!(s.round >= 0 && s.round < NR)) s.round = 0;
+    /* 4-раундтың алғашқы нұсқасының әдепкі баптауларын жаңасына ауыстыру */
+    if (!s.v) { if (s.settings.think[3] === 20) s.settings.think[3] = DEFAULTS.think[3]; if (s.settings.table[3] === true) s.settings.table[3] = DEFAULTS.table[3]; }
+    s.v = 2;
     s.rounds.forEach(r => { r.timer = r.timer || { left: null, running: false }; r.timer.running = false; r.penalties = r.penalties || []; r.winners = r.winners || []; });
     return s;
   } catch (e) { return null; }
 }
-let state = load() || { lang: 'kz', sound: true, round: 0, rounds: RIDX.map(freshRound), settings: clone(DEFAULTS) };
+let state = load() || { v: 2, lang: 'kz', sound: true, round: 0, rounds: RIDX.map(freshRound), settings: clone(DEFAULTS) };
 let saveTimer = 0;
 function save() {
   clearTimeout(saveTimer);
@@ -473,7 +476,7 @@ async function spinNext() {
   const pick = remaining[Math.floor(Math.random() * remaining.length)].s;
   const from = machine.extract(pick);
   sfx.play('pop');
-  R.drawn.push(pick); R.revealed = false; save();
+  R.drawn.push(pick); R.revealed = false; R.guess = null; save();
   think.total = Math.max(1, Number(state.settings.think[state.round]) || 5); think.left = think.total; think.done = false;
   renderStage({ incoming: true });
   await flyBall(from, $('#ballZone'), reduceMotion ? 0 : 950);
@@ -485,11 +488,16 @@ async function spinNext() {
   startThink(); paintThink();
 }
 
-function reveal() {
+function reveal(guess = null) {
   const R = cur();
   if (busy || R.revealed || !R.drawn.length) return;
-  R.revealed = true; save(); stopThink(); think.done = true;
+  R.revealed = true; stopThink(); think.done = true;
+  R.guess = state.round === 3 ? guess : null; save();
   sfx.play('reveal');
+  if (R.guess) {
+    const right = (R.guess === 'metal') === isMetal(EL[R.drawn[R.drawn.length - 1]]);
+    if (right) setTimeout(() => confetti.burst(70), 500); else setTimeout(() => sfx.play('wrong'), 450);
+  }
   renderStage({ revealAnim: true });
   renderSpinBtn(); renderSide(); renderRoundTabs();
 }
@@ -595,8 +603,19 @@ const propText = e => PROPS[e.s][state.lang === 'kz' ? 0 : 1];
 function questionFor(e, ri) {
   if (ri === 0) return nm(e);
   if (ri === 1) return atomQuestion(e, state.lang);
-  if (ri === 3) return `${t().periodN(e.p)}. ${propText(e)}`;
+  if (ri === 3) return `${nm(e)} (${e.s}) — ${t().qLabel[3]}`;
   return e.read;
+}
+function choiceRow(e, revealed, guess) {
+  const L = t(), right = isMetal(e) ? 'metal' : 'nonmetal';
+  const btn = (k, key) => {
+    let st = '';
+    if (revealed) st = k === right ? 'is-right' : (k === guess ? 'is-wrong' : 'is-off');
+    const mark = revealed && k === right ? UI.check : (revealed && k === guess ? UI.close : `<span class="kbd">${key}</span>`);
+    return `<button type="button" class="mn-choice mn-choice--${k} ${st}" data-guess="${k}" ${revealed ? 'disabled' : ''}>${mark}<span>${esc(k === 'metal' ? L.metal : L.nonmetal)}</span></button>`;
+  };
+  const verdict = revealed && guess ? `<span class="mn-verdict ${guess === right ? 'ok' : 'bad'}">${esc(guess === right ? L.guessRight : L.guessWrong)}</span>` : '';
+  return `<div class="mn-choices">${btn('metal', 'M')}<span class="mn-or">${esc(L.or)}</span>${btn('nonmetal', 'N')}</div>${verdict}`;
 }
 const typeChip = (e, cls = '') => `<span class="chip chip--type ${isMetal(e) ? 'is-metal' : 'is-nonmetal'} ${cls}">${esc(isMetal(e) ? t().metal : t().nonmetal)}</span>`;
 
@@ -604,7 +623,7 @@ function answerChips(e, ri) {
   const L = t();
   if (ri === 3) {
     return typeChip(e, 'is-stamp') + `<span class="chip">${esc(L.periodN(e.p))} · ${esc(L.groupN(e.g, e.sub))}</span>` +
-      (e.cat === 'metalloid' ? `<span class="chip">${esc(L.metalloidNote)}</span>` : '');
+      (e.cat === 'metalloid' ? `<span class="chip chip--note">${esc(L.metalloidNote)}</span>` : '');
   }
   if (ri === 1) {
     if (e.n == null) return `<span class="chip chip--calc">p⁺ = ${e.z}</span><span class="chip chip--calc">e⁻ = ${e.z}</span><span class="chip">${esc(L.nonIntShort)}</span>`;
@@ -618,7 +637,7 @@ function answerChips(e, ri) {
 function renderStage(opts = {}) {
   const L = t(), R = cur(), ri = state.round, stage = $('#stage');
   stage.style.setProperty('--rc', ROUND_COLORS[ri]);
-  stage.classList.toggle('is-prop', ri === 3);
+  stage.classList.toggle('is-r4', ri === 3);
   const n = R.drawn.length;
   const head = `<div class="stage-head">${n ? `<span class="call-badge">${esc(L.callN(n))}</span>` : ''}<span class="mode-chip">${esc(L.roundN(ri + 1))} · ${esc(L.rNames[ri])}</span></div>`;
 
@@ -638,11 +657,10 @@ function renderStage(opts = {}) {
   const C = 2 * Math.PI * 54;
   stage.innerHTML = head + `
     <div class="stage-body">
-      <div class="q-labelrow"><span class="q-label">${esc(L.qLabel[ri])}</span>${ri === 3 ? `<span class="q-period">${esc(L.periodN(e.p))}</span>` : ''}</div>
       ${ri === 3
-        ? `<div class="q-text is-prop">${esc(propText(e))}</div>`
-        : `<div class="q-text ${q.length > 34 ? 'is-long' : ''}">${ri === 1 ? esc(q) : '«' + esc(q) + '»'}</div>`}
-      <div class="q-hint">${esc(L.qHint[ri])}</div>
+        ? `<div class="q-text q-el"><span class="q-sym">${esc(e.s)}</span><span>${esc(nm(e))}</span></div>${choiceRow(e, revealed, R.guess)}`
+        : `<div class="q-label">${esc(L.qLabel[ri])}</div><div class="q-text ${q.length > 34 ? 'is-long' : ''}">${ri === 1 ? esc(q) : '«' + esc(q) + '»'}</div>`}
+      ${ri === 3 && revealed && R.guess ? '' : `<div class="q-hint">${esc(L.qHint[ri])}</div>`}
       <div class="stage-row">
         <div class="ball-zone" id="ballZone">
           ${revealed ? '' : `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="54" fill="none" stroke-width="9"/><circle class="ring-bar" id="ringBar" cx="60" cy="60" r="54" fill="none" stroke-width="9" stroke-linecap="round" style="stroke-dasharray:${C};stroke-dashoffset:0"/></svg>
@@ -660,7 +678,7 @@ function renderStage(opts = {}) {
             <div class="ac-sym">${esc(e.s)} · ${esc(t().cats[e.cat])}</div>
             <div class="ac-title">${esc(nm(e))}</div>
             <div class="ac-chips">${answerChips(e, ri)}</div>
-            <p class="ac-fact">${esc(fact(e))}</p>
+            <p class="ac-fact">${esc(ri === 3 ? propText(e) : fact(e))}</p>
           </div></div>` : ''}
       </div>
     </div>
@@ -758,7 +776,7 @@ function cardHTML(ci, { marked = null, winCells = null, big = false, rule = fals
       const e = EL[s], on = marked && marked[i], win = winCells && winCells.has(i);
       return `<div class="bc-cell ${win ? 'is-win' : ''} ${on ? 'is-on' : ''}" style="--bc:${catColor(e.cat)}">${on ? `<span class="stamp" style="animation-delay:${(i * 0.045).toFixed(2)}s"></span>` : ''}<span class="sy">${esc(s)}</span>${big ? `<small>${esc(nm(e))}</small>` : ''}</div>`;
     }).join('')}<svg class="bc-lines" aria-hidden="true"></svg></div>
-    ${big ? '' : `<div class="bc-name">${esc(L.nameLine)}</div>`}
+    ${big ? '' : `<div class="bc-foot"><div class="bc-name">${esc(L.nameLine)}</div>${brandMark('kc-mark--sm')}</div>`}
     ${rule ? `<div class="bc-rule">${esc(L.cardRule)}</div>` : ''}
   </div>`;
 }
@@ -1108,6 +1126,8 @@ function bindEvents() {
   $('#rtmReset').addEventListener('click', resetRoundTimer);
   $('#roundTabs').addEventListener('click', ev => { const b = ev.target.closest('[data-round]'); if (b) setRound(Number(b.dataset.round)); });
   $('#stage').addEventListener('click', ev => {
+    const g = ev.target.closest('[data-guess]');
+    if (g) { sfx.unlock(); reveal(g.dataset.guess); return; }
     if (ev.target.closest('#revealBtn')) reveal();
     else if (ev.target.closest('#timerBubble')) toggleThink();
   });
@@ -1147,6 +1167,8 @@ function bindEvents() {
     const onButton = !!ev.target.closest('button, a');
     if ((ev.key === ' ' || ev.code === 'Space') && !onButton) { ev.preventDefault(); sfx.unlock(); spinNext(); }
     else if (ev.key === 'Enter' && !onButton) { ev.preventDefault(); reveal(); }
+    else if (state.round === 3 && /^[mMьЬ]$/.test(ev.key)) { reveal('metal'); }
+    else if (state.round === 3 && /^[nNтТ]$/.test(ev.key)) { reveal('nonmetal'); }
     else if (ev.key === 'b' || ev.key === 'B' || ev.key === 'и' || ev.key === 'И') { openCheck(); }
     else if (ev.key === 't' || ev.key === 'T' || ev.key === 'е' || ev.key === 'Е') { openTable(); }
     else if (ev.key === 'f' || ev.key === 'F' || ev.key === 'а' || ev.key === 'А') { toggleFullscreen(); }
@@ -1174,6 +1196,7 @@ function toggleFullscreen() {
 /* ================= Іске қосу ================= */
 function init() {
   $('#brandLogo').innerHTML = LOGO_SVG;
+  $('#kcBadge').innerHTML = brandMark();
   bindEvents();
   renderChrome();
   machine.layout();

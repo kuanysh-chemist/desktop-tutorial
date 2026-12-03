@@ -334,3 +334,13 @@ function patternIcon(kind, size = 44) {
   }
   return `<svg viewBox="0 0 46 46" width="${size}" height="${size}" aria-hidden="true" class="pattern-ico">${cells}</svg>`;
 }
+
+/* Автордың белгісі: kuanysh.chemist */
+function brandMark(cls = '') {
+  return `<span class="kc-mark ${cls}"><span class="kc-ico"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path d="M12.5 4h7M13.5 4v8L6.6 23.6A3 3 0 0 0 9.2 28h13.6a3 3 0 0 0 2.6-4.4L18.5 12V4" fill="#fff" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M9.6 19h12.8l2.4 4.6a1.8 1.8 0 0 1-1.6 2.6H8.8a1.8 1.8 0 0 1-1.6-2.6Z" fill="#2BC9A8"/>
+    <circle cx="13.5" cy="23" r="1.6" fill="#fff"/><circle cx="18" cy="21.6" r="1.1" fill="#fff"/>
+    <circle cx="23.5" cy="7" r="2" fill="#FFC83D" stroke="${INK}" stroke-width="1.4"/><circle cx="26.5" cy="12" r="1.3" fill="#FF7EB6" stroke="${INK}" stroke-width="1.2"/>
+  </svg></span><span class="kc-text">kuanysh<b>.chemist</b></span></span>`;
+}

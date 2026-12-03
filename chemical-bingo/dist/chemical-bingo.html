@@ -81,7 +81,7 @@ p { margin: 0; }
   border-bottom: var(--line);
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--paper); }
-.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; text-decoration: none; color: inherit; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
 .brand-logo { width: 46px; height: 46px; flex: none; }
 .brand-logo svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
@@ -93,6 +93,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   background: var(--c); box-shadow: inset -3px -4px 0 rgba(43, 31, 74, .14);
 }
 .brand-balls span:nth-child(odd) { transform: translateY(-2px); }
+
+/* kuanysh.chemist белгісі */
+.kc-mark { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); line-height: 1; white-space: nowrap; }
+.kc-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--sky); border: 2.5px solid var(--ink); }
+.kc-ico svg { width: 22px; height: 22px; display: block; }
+.kc-text { font-weight: 800; font-size: 17px; color: var(--ink); letter-spacing: .01em; }
+.kc-text b { font-weight: 900; color: var(--grape); }
+.kc-badge { margin-right: auto; padding: 5px 14px 5px 5px; border: var(--line); border-radius: 999px; background: var(--paper); box-shadow: var(--pop-sm); transform: rotate(-2deg); }
+.kc-mark--sm { gap: 4px; }
+.kc-mark--sm .kc-ico { width: 20px; height: 20px; border-width: 1.8px; }
+.kc-mark--sm .kc-ico svg { width: 15px; height: 15px; }
+.kc-mark--sm .kc-text { font-size: 12px; }
+.bc-foot { display: flex; align-items: flex-end; gap: 10px; }
+.bc-foot .bc-name { flex: 1; min-width: 0; }
 
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .tab {
@@ -228,13 +242,31 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   font-size: clamp(28px, 3.3vw, 64px); max-width: 22ch; text-wrap: balance;
 }
 .q-text.is-long { font-size: clamp(24px, 2.6vw, 50px); max-width: 26ch; }
-.stage.is-prop .ball-zone { width: clamp(120px, min(14vw, 21vh), 240px); margin-block: 4%; }
-.q-text.is-prop { font-size: clamp(21px, 2.05vw, 40px); max-width: 30ch; line-height: 1.18; }
-.q-labelrow { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.q-period {
-  display: inline-block; font-family: var(--font-display); font-weight: 900; font-size: clamp(16px, 1.3vw, 22px);
-  padding: 4px 14px; border-radius: 12px; border: var(--line); background: var(--sky); transform: rotate(-1.5deg);
+.stage.is-r4 .ball-zone { width: clamp(120px, min(14vw, 21vh), 240px); margin-block: 4%; }
+.q-el { display: flex; align-items: center; justify-content: center; gap: .4em; max-width: none; }
+.q-sym {
+  font-size: .8em; min-width: 1.7em; height: 1.7em; padding: 0 .25em; border-radius: .45em; border: var(--line);
+  background: var(--paper); display: inline-grid; place-items: center; box-shadow: var(--pop-sm); transform: rotate(-3deg);
 }
+.mn-choices { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.mn-or { font-weight: 800; color: var(--ink-soft); font-size: clamp(14px, 1.1vw, 18px); }
+.mn-choice {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 999px; border: var(--line);
+  font-family: var(--font-display); font-weight: 900; font-size: clamp(18px, 1.6vw, 28px); letter-spacing: .05em; text-transform: uppercase;
+  box-shadow: var(--pop-sm); transition: transform .15s, opacity .3s, filter .3s;
+}
+.mn-choice .kbd { font-size: 13px; }
+.mn-choice .ui-ico { width: 1em; height: 1em; }
+.mn-choice--metal { background: linear-gradient(135deg, #FFE9A8, #FFC94D 55%, #FFE9A8); }
+.mn-choice--nonmetal { background: linear-gradient(135deg, #D8FBEF, #8EE6CB); }
+.mn-choice:not(:disabled):hover { transform: translateY(-3px) rotate(-1deg); }
+.mn-choice:disabled { cursor: default; }
+.mn-choice.is-right { outline: 4px solid var(--ok, #22B573); outline-offset: 3px; animation: popIn .35s cubic-bezier(.2, 1.4, .4, 1); }
+.mn-choice.is-wrong { opacity: .55; text-decoration: line-through 3px; filter: grayscale(.6); }
+.mn-choice.is-off { opacity: .35; filter: grayscale(.8); }
+.mn-verdict { font-weight: 900; font-size: clamp(15px, 1.2vw, 20px); padding: 3px 12px; border-radius: 10px; }
+.mn-verdict.ok { color: #138A55; }
+.mn-verdict.bad { color: var(--coral); }
 .q-hint { font-size: clamp(14px, 1.1vw, 18px); color: var(--ink-soft); font-weight: 700; }
 .stage-row { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.4vw, 40px); width: 100%; }
 .ball-zone { position: relative; width: clamp(150px, 15vw, 250px); aspect-ratio: 1; flex: none; max-width: 100%; }
@@ -282,6 +314,7 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--paper); font-weight: 800; font-size: clamp(13px, 1vw, 17px); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chip--star { background: var(--sun); }
 .chip--calc { background: #EDE7FF; }
+.chip--note { white-space: normal; font-size: clamp(12px, .85vw, 14px); line-height: 1.2; border-style: dashed; }
 .chip--type { text-transform: uppercase; letter-spacing: .06em; font-family: var(--font-display); font-weight: 900; }
 .chip--type.is-metal { background: linear-gradient(135deg, #FFE9A8, #FFC94D 55%, #FFE9A8); }
 .chip--type.is-nonmetal { background: linear-gradient(135deg, #D8FBEF, #8EE6CB); }
@@ -666,6 +699,17 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   .view { overflow: auto; }
   #view-game { overflow: hidden; }
 }
+@media (max-width: 1499px) and (min-width: 761px) {
+  .tab .ui-ico { display: none; }
+  .tab { padding: 9px 13px; }
+  .topbar { gap: 10px; }
+}
+@media (max-width: 1365px) and (min-width: 761px) {
+  .brand-text { display: none; }
+}
+@media (max-width: 1219px) and (min-width: 761px) {
+  .tabs { order: 3; width: 100%; justify-content: center; }
+}
 @media (max-width: 1099px) {
   .game-grid { grid-template-columns: 1fr 1fr; }
   .podium { grid-template-columns: 1fr 1fr; }
@@ -724,6 +768,7 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
         </span>
       </span>
     </a>
+    <span class="kc-badge" id="kcBadge" title="kuanysh.chemist"></span>
     <nav class="tabs" role="tablist" id="tabs"></nav>
     <div class="tools">
       <div class="lang-switch" role="group" aria-label="Тіл / Язык">
@@ -1012,9 +1057,10 @@ const I18N = {
     idleTitle: 'Тұтқаны бұраңыз!',
     idleText: '«Айналдыру» батырмасын басыңыз. Аппарат 30 элементтің бірін кездейсоқ шығарады.',
     keys: [['Пробел', 'келесі шар'], ['Enter', 'жауап'], ['B', 'бинго'], ['T', 'кесте']],
-    qLabel: ['Элементтің атауы', 'Атомның құрылысы', 'Таңбаның оқылуы', 'Жай заттың қасиеті'],
-    qHint: ['Таңбасын тауып, фишка қойыңдар', 'p⁺ = реттік нөмір · n⁰ = A − p⁺', 'Таңбасын тез табыңдар!', 'Металл ма, бейметалл ма? Сосын таңбасын табыңдар'],
-    metal: 'Металл', nonmetal: 'Бейметалл', metalloidNote: 'Жартылай металл: мектеп курсында бейметалға жатады',
+    qLabel: ['Элементтің атауы', 'Атомның құрылысы', 'Таңбаның оқылуы', 'Металл ма, бейметалл ма?'],
+    qElement: 'Металл ма, бейметалл ма?', or: 'әлде', guessRight: 'Сынып дұрыс тапты!', guessWrong: 'Қате! Дұрыс жауап жасыл',
+    qHint: ['Таңбасын тауып, фишка қойыңдар', 'p⁺ = реттік нөмір · n⁰ = A − p⁺', 'Таңбасын тез табыңдар!', 'Таңбасы карточкаңда болса, фишка қой'],
+    metal: 'Металл', nonmetal: 'Бейметалл', metalloidNote: 'Жартылай металл, мектепте бейметалл саналады',
     periodN: p => `${p}-период`, groupN: (g, sub) => `${g}${sub} топ`,
     reading: 'Оқылуы', starNote: 'Оқылуы атауынан өзгеше',
     bingoSub: 'Карточканы тексеру',
@@ -1086,7 +1132,7 @@ const I18N = {
       ['Элементтің атауын айтамын.', '«Хлор»', 'Cl', 'Кесте жабық'],
       ['Атомның құрылысын айтамын. Протон санын тауып, кестеден элементті ізде.', '«Ядросында 18 протон және 22 нейтрон бар»', 'Ar', 'Кесте ашық'],
       ['Таңбаның оқылуын айтамын. Жылдам раунд!', '«Феррум»', 'Fe', 'Кесте жабық'],
-      ['Жай заттың қасиетін айтамын. Алдымен металл ма, бейметалл ма — соны анықта, сосын таңбасын тап.', '«4-период. Қызғылт-қызыл, созылғыш зат, одан электр сымдарын жасайды»', 'Cu', 'Кесте ашық']
+      ['Элементті атаймын. Сынып бірге «Металл!» не «Бейметалл!» деп жауап береді. Таңбасы карточкаңда болса, фишка қой.', '«Мыс — металл ма, бейметалл ма?»', 'Cu', 'Кесте жабық']
     ],
     winTitle: 'Қалай ұтуға болады?', win12: '1, 2 және 4-раунд', win3: '3-раунд',
     winRow: 'Жол', winCol: 'Бағана', winDiag: 'Диагональ', winCorners: '4 бұрыш',
@@ -1097,7 +1143,7 @@ const I18N = {
       [6, 12, '1-раунд', 'Атауы бойынша, кесте жабық, 11–13 шақыру'],
       [12, 21, '2-раунд', 'Атом құрылысы, кесте ашық, 12–14 шақыру'],
       [21, 26, '3-раунд', 'Таңбаның оқылуы, 4 бұрыш, 15–19 шақыру'],
-      [26, 32, '4-раунд', 'Металдар мен бейметалдар, кесте ашық, 11–13 шақыру'],
+      [26, 32, '4-раунд', 'Металл ма, бейметалл ма, кесте жабық, 11–13 шақыру'],
       [32, 34, 'Марапат', 'Барлық раунд жеңімпаздарына стикер не ұпай'],
       [34, 40, 'Қорытынды', 'Жиі қателер, рефлексия, үй тапсырмасы']
     ],
@@ -1107,7 +1153,7 @@ const I18N = {
       'Шақыру нөмірін атап, назар аудартыңыз: «№ 5 шақыру. Назар аударыңыздар!»',
       'Сұрақты анық әрі баяу оқыңыз. 2-раундта сандарды екі рет қайталаңыз.',
       'Шамамен әр үшінші шақыруда бір оқушыдан жауап сұраңыз.',
-      '4-раундта алдымен сыныптан «Металл ма, бейметалл ма? Неге?» деп сұраңыз, сосын таңбасын іздетіңіз.',
+      '4-раундта сынып бірге «Металл!» не «Бейметалл!» деп жауап береді. Көпшіліктің жауабын экрандағы батырмамен (M / N) белгілеңіз.',
       'Біреу «Бинго!» десе, шақыруды тоқтатып, «БИНГО!» батырмасымен карточкасын тексеріңіз.',
       'Ешкім ұта алмай жатса, шақыруды жалғастыра беріңіз: барабанда 30 элементтің бәрі бар.'
     ],
@@ -1122,7 +1168,7 @@ const I18N = {
     refTitle: '30 элемент анықтамалығы',
     refLead: 'Карточкаларда кездесетін элементтер. Толығырақ білу үшін элементті басыңыз.',
     all: 'Барлығы', allMetals: 'Металдар', allNonmetals: 'Бейметалдар',
-    mnTitle: 'Металдар мен бейметалдар', mnLead: '4-раундқа көмек: жай заттың қасиетіне қарап, оның металл не бейметалл екенін анықтаймыз.',
+    mnTitle: 'Металдар мен бейметалдар', mnLead: '4-раундқа көмек: металдар мен бейметалдар қасиеттері мен кестедегі орны бойынша ажыратылады.',
     mnMetalsHead: 'Металдар', mnNonmetalsHead: 'Бейметалдар',
     mnMetals: ['Металдық жылтыры бар', 'Жылу мен электр тогын жақсы өткізеді', 'Созылғыш: соғуға, сым етіп созуға келеді', 'Сынаптан басқасы — қатты заттар', 'Кестенің сол жағы мен төменгі бөлігінде'],
     mnNonmetals: ['Көбіне жылтыры жоқ (йод, кремний — ерекше)', 'Жылу мен тогты нашар өткізеді', 'Қатты түрлері сынғыш', 'Газ (H₂, O₂, N₂), сұйық (Br₂) не қатты (C, S, P, I₂)', 'Кестенің оң жақ жоғарғы бөлігінде, инертті газдар да осында'],
@@ -1168,9 +1214,10 @@ const I18N = {
     idleTitle: 'Крутите ручку!',
     idleText: 'Нажмите «Крутить». Аппарат случайно вытянет один из 30 элементов.',
     keys: [['Пробел', 'следующий шар'], ['Enter', 'ответ'], ['B', 'бинго'], ['T', 'таблица']],
-    qLabel: ['Название элемента', 'Строение атома', 'Чтение символа', 'Свойство простого вещества'],
-    qHint: ['Найдите символ и закройте клетку', 'p⁺ = порядковый номер · n⁰ = A − p⁺', 'Найдите символ быстро!', 'Металл или неметалл? Потом найдите символ'],
-    metal: 'Металл', nonmetal: 'Неметалл', metalloidNote: 'Полуметалл: в школьном курсе относят к неметаллам',
+    qLabel: ['Название элемента', 'Строение атома', 'Чтение символа', 'Металл или неметалл?'],
+    qElement: 'Металл или неметалл?', or: 'или', guessRight: 'Класс ответил верно!', guessWrong: 'Неверно! Правильный ответ — зелёный',
+    qHint: ['Найдите символ и закройте клетку', 'p⁺ = порядковый номер · n⁰ = A − p⁺', 'Найдите символ быстро!', 'Если символ есть на карточке, закройте клетку'],
+    metal: 'Металл', nonmetal: 'Неметалл', metalloidNote: 'Полуметалл, в школе считается неметаллом',
     periodN: p => `${p}-й период`, groupN: (g, sub) => `${g}${sub} группа`,
     reading: 'Чтение', starNote: 'Чтение отличается от названия',
     bingoSub: 'Проверить карточку',
@@ -1242,7 +1289,7 @@ const I18N = {
       ['Я называю элемент.', '«Хлор»', 'Cl', 'Таблица закрыта'],
       ['Я читаю строение атома. Найдите число протонов и элемент в таблице.', '«В ядре 18 протонов и 22 нейтрона»', 'Ar', 'Таблица открыта'],
       ['Я читаю символ. Быстрый раунд!', '«Феррум»', 'Fe', 'Таблица закрыта'],
-      ['Я описываю свойства простого вещества. Сначала решите: металл или неметалл, потом найдите символ.', '«4-й период. Красно-розовое пластичное вещество, из него делают провода»', 'Cu', 'Таблица открыта']
+      ['Я называю элемент. Класс хором отвечает: «Металл!» или «Неметалл!». Если символ есть на карточке, закройте клетку.', '«Медь — металл или неметалл?»', 'Cu', 'Таблица закрыта']
     ],
     winTitle: 'Как победить?', win12: 'Раунды 1, 2 и 4', win3: 'Раунд 3',
     winRow: 'Ряд', winCol: 'Столбец', winDiag: 'Диагональ', winCorners: '4 угла',
@@ -1253,7 +1300,7 @@ const I18N = {
       [6, 12, 'Раунд 1', 'По названию, таблица закрыта, 11–13 вызовов'],
       [12, 21, 'Раунд 2', 'Строение атома, таблица открыта, 12–14 вызовов'],
       [21, 26, 'Раунд 3', 'Чтение символа, 4 угла, 15–19 вызовов'],
-      [26, 32, 'Раунд 4', 'Металлы и неметаллы, таблица открыта, 11–13 вызовов'],
+      [26, 32, 'Раунд 4', 'Металл или неметалл, таблица закрыта, 11–13 вызовов'],
       [32, 34, 'Награды', 'Наклейка или балл победителям всех раундов'],
       [34, 40, 'Итоги', 'Частые ошибки, рефлексия, домашнее задание']
     ],
@@ -1263,7 +1310,7 @@ const I18N = {
       'Назовите номер вызова и привлеките внимание: «Вызов № 5. Внимание!»',
       'Читайте чётко и медленно. Во 2-м раунде повторяйте числа дважды.',
       'Примерно на каждом третьем вызове просите ответить одного ученика.',
-      'В 4-м раунде сначала спросите класс: «Металл или неметалл? Почему?», потом пусть ищут символ.',
+      'В 4-м раунде класс хором отвечает «Металл!» или «Неметалл!». Отметьте ответ большинства кнопкой на экране (M / N).',
       'Если кто-то сказал «Бинго!», остановите вызовы и проверьте карточку кнопкой «БИНГО!».',
       'Если никто не может победить, продолжайте вызовы: в барабане все 30 элементов.'
     ],
@@ -1278,7 +1325,7 @@ const I18N = {
     refTitle: 'Справочник: 30 элементов',
     refLead: 'Элементы, которые есть на карточках. Нажмите на элемент, чтобы узнать больше.',
     all: 'Все', allMetals: 'Металлы', allNonmetals: 'Неметаллы',
-    mnTitle: 'Металлы и неметаллы', mnLead: 'Подсказка к 4-му раунду: по свойствам простого вещества определяем, металл это или неметалл.',
+    mnTitle: 'Металлы и неметаллы', mnLead: 'Подсказка к 4-му раунду: металлы и неметаллы различают по свойствам и месту в таблице.',
     mnMetalsHead: 'Металлы', mnNonmetalsHead: 'Неметаллы',
     mnMetals: ['Металлический блеск', 'Хорошо проводят тепло и электрический ток', 'Пластичные: куются и вытягиваются в проволоку', 'Твёрдые вещества, кроме ртути', 'Слева и внизу таблицы'],
     mnNonmetals: ['Обычно без блеска (йод и кремний — исключения)', 'Плохо проводят тепло и ток', 'Твёрдые неметаллы хрупкие', 'Газы (H₂, O₂, N₂), жидкость (Br₂) или твёрдые (C, S, P, I₂)', 'Справа вверху таблицы, там же инертные газы'],
@@ -1667,6 +1714,16 @@ function patternIcon(kind, size = 44) {
   return `<svg viewBox="0 0 46 46" width="${size}" height="${size}" aria-hidden="true" class="pattern-ico">${cells}</svg>`;
 }
 
+/* Автордың белгісі: kuanysh.chemist */
+function brandMark(cls = '') {
+  return `<span class="kc-mark ${cls}"><span class="kc-ico"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path d="M12.5 4h7M13.5 4v8L6.6 23.6A3 3 0 0 0 9.2 28h13.6a3 3 0 0 0 2.6-4.4L18.5 12V4" fill="#fff" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M9.6 19h12.8l2.4 4.6a1.8 1.8 0 0 1-1.6 2.6H8.8a1.8 1.8 0 0 1-1.6-2.6Z" fill="#2BC9A8"/>
+    <circle cx="13.5" cy="23" r="1.6" fill="#fff"/><circle cx="18" cy="21.6" r="1.1" fill="#fff"/>
+    <circle cx="23.5" cy="7" r="2" fill="#FFC83D" stroke="${INK}" stroke-width="1.4"/><circle cx="26.5" cy="12" r="1.3" fill="#FF7EB6" stroke="${INK}" stroke-width="1.2"/>
+  </svg></span><span class="kc-text">kuanysh<b>.chemist</b></span></span>`;
+}
+
 (() => {
 'use strict';
 
@@ -1688,7 +1745,7 @@ const VIEWS = ['game', 'rules', 'cards', 'reference', 'summary'];
 const VIEW_ICONS = { game: 'gamepad', rules: 'book', cards: 'cards', reference: 'flask', summary: 'trophy' };
 const STORE_KEY = 'chem-bingo-v1';
 const DEFAULTS = {
-  think: [5, 25, 5, 20], duration: [6, 9, 5, 6], win: ['lines', 'lines', 'corners', 'lines'], table: [false, true, false, true],
+  think: [5, 25, 5, 10], duration: [6, 9, 5, 6], win: ['lines', 'lines', 'corners', 'lines'], table: [false, true, false, false],
   autoReveal: true, showCalled: false, ptHighlight: true
 };
 
@@ -1708,11 +1765,14 @@ function load() {
       s.settings[k] = v;
     });
     if (!(s.round >= 0 && s.round < NR)) s.round = 0;
+    /* 4-раундтың алғашқы нұсқасының әдепкі баптауларын жаңасына ауыстыру */
+    if (!s.v) { if (s.settings.think[3] === 20) s.settings.think[3] = DEFAULTS.think[3]; if (s.settings.table[3] === true) s.settings.table[3] = DEFAULTS.table[3]; }
+    s.v = 2;
     s.rounds.forEach(r => { r.timer = r.timer || { left: null, running: false }; r.timer.running = false; r.penalties = r.penalties || []; r.winners = r.winners || []; });
     return s;
   } catch (e) { return null; }
 }
-let state = load() || { lang: 'kz', sound: true, round: 0, rounds: RIDX.map(freshRound), settings: clone(DEFAULTS) };
+let state = load() || { v: 2, lang: 'kz', sound: true, round: 0, rounds: RIDX.map(freshRound), settings: clone(DEFAULTS) };
 let saveTimer = 0;
 function save() {
   clearTimeout(saveTimer);
@@ -2142,7 +2202,7 @@ async function spinNext() {
   const pick = remaining[Math.floor(Math.random() * remaining.length)].s;
   const from = machine.extract(pick);
   sfx.play('pop');
-  R.drawn.push(pick); R.revealed = false; save();
+  R.drawn.push(pick); R.revealed = false; R.guess = null; save();
   think.total = Math.max(1, Number(state.settings.think[state.round]) || 5); think.left = think.total; think.done = false;
   renderStage({ incoming: true });
   await flyBall(from, $('#ballZone'), reduceMotion ? 0 : 950);
@@ -2154,11 +2214,16 @@ async function spinNext() {
   startThink(); paintThink();
 }
 
-function reveal() {
+function reveal(guess = null) {
   const R = cur();
   if (busy || R.revealed || !R.drawn.length) return;
-  R.revealed = true; save(); stopThink(); think.done = true;
+  R.revealed = true; stopThink(); think.done = true;
+  R.guess = state.round === 3 ? guess : null; save();
   sfx.play('reveal');
+  if (R.guess) {
+    const right = (R.guess === 'metal') === isMetal(EL[R.drawn[R.drawn.length - 1]]);
+    if (right) setTimeout(() => confetti.burst(70), 500); else setTimeout(() => sfx.play('wrong'), 450);
+  }
   renderStage({ revealAnim: true });
   renderSpinBtn(); renderSide(); renderRoundTabs();
 }
@@ -2264,8 +2329,19 @@ const propText = e => PROPS[e.s][state.lang === 'kz' ? 0 : 1];
 function questionFor(e, ri) {
   if (ri === 0) return nm(e);
   if (ri === 1) return atomQuestion(e, state.lang);
-  if (ri === 3) return `${t().periodN(e.p)}. ${propText(e)}`;
+  if (ri === 3) return `${nm(e)} (${e.s}) — ${t().qLabel[3]}`;
   return e.read;
+}
+function choiceRow(e, revealed, guess) {
+  const L = t(), right = isMetal(e) ? 'metal' : 'nonmetal';
+  const btn = (k, key) => {
+    let st = '';
+    if (revealed) st = k === right ? 'is-right' : (k === guess ? 'is-wrong' : 'is-off');
+    const mark = revealed && k === right ? UI.check : (revealed && k === guess ? UI.close : `<span class="kbd">${key}</span>`);
+    return `<button type="button" class="mn-choice mn-choice--${k} ${st}" data-guess="${k}" ${revealed ? 'disabled' : ''}>${mark}<span>${esc(k === 'metal' ? L.metal : L.nonmetal)}</span></button>`;
+  };
+  const verdict = revealed && guess ? `<span class="mn-verdict ${guess === right ? 'ok' : 'bad'}">${esc(guess === right ? L.guessRight : L.guessWrong)}</span>` : '';
+  return `<div class="mn-choices">${btn('metal', 'M')}<span class="mn-or">${esc(L.or)}</span>${btn('nonmetal', 'N')}</div>${verdict}`;
 }
 const typeChip = (e, cls = '') => `<span class="chip chip--type ${isMetal(e) ? 'is-metal' : 'is-nonmetal'} ${cls}">${esc(isMetal(e) ? t().metal : t().nonmetal)}</span>`;
 
@@ -2273,7 +2349,7 @@ function answerChips(e, ri) {
   const L = t();
   if (ri === 3) {
     return typeChip(e, 'is-stamp') + `<span class="chip">${esc(L.periodN(e.p))} · ${esc(L.groupN(e.g, e.sub))}</span>` +
-      (e.cat === 'metalloid' ? `<span class="chip">${esc(L.metalloidNote)}</span>` : '');
+      (e.cat === 'metalloid' ? `<span class="chip chip--note">${esc(L.metalloidNote)}</span>` : '');
   }
   if (ri === 1) {
     if (e.n == null) return `<span class="chip chip--calc">p⁺ = ${e.z}</span><span class="chip chip--calc">e⁻ = ${e.z}</span><span class="chip">${esc(L.nonIntShort)}</span>`;
@@ -2287,7 +2363,7 @@ function answerChips(e, ri) {
 function renderStage(opts = {}) {
   const L = t(), R = cur(), ri = state.round, stage = $('#stage');
   stage.style.setProperty('--rc', ROUND_COLORS[ri]);
-  stage.classList.toggle('is-prop', ri === 3);
+  stage.classList.toggle('is-r4', ri === 3);
   const n = R.drawn.length;
   const head = `<div class="stage-head">${n ? `<span class="call-badge">${esc(L.callN(n))}</span>` : ''}<span class="mode-chip">${esc(L.roundN(ri + 1))} · ${esc(L.rNames[ri])}</span></div>`;
 
@@ -2307,11 +2383,10 @@ function renderStage(opts = {}) {
   const C = 2 * Math.PI * 54;
   stage.innerHTML = head + `
     <div class="stage-body">
-      <div class="q-labelrow"><span class="q-label">${esc(L.qLabel[ri])}</span>${ri === 3 ? `<span class="q-period">${esc(L.periodN(e.p))}</span>` : ''}</div>
       ${ri === 3
-        ? `<div class="q-text is-prop">${esc(propText(e))}</div>`
-        : `<div class="q-text ${q.length > 34 ? 'is-long' : ''}">${ri === 1 ? esc(q) : '«' + esc(q) + '»'}</div>`}
-      <div class="q-hint">${esc(L.qHint[ri])}</div>
+        ? `<div class="q-text q-el"><span class="q-sym">${esc(e.s)}</span><span>${esc(nm(e))}</span></div>${choiceRow(e, revealed, R.guess)}`
+        : `<div class="q-label">${esc(L.qLabel[ri])}</div><div class="q-text ${q.length > 34 ? 'is-long' : ''}">${ri === 1 ? esc(q) : '«' + esc(q) + '»'}</div>`}
+      ${ri === 3 && revealed && R.guess ? '' : `<div class="q-hint">${esc(L.qHint[ri])}</div>`}
       <div class="stage-row">
         <div class="ball-zone" id="ballZone">
           ${revealed ? '' : `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="54" fill="none" stroke-width="9"/><circle class="ring-bar" id="ringBar" cx="60" cy="60" r="54" fill="none" stroke-width="9" stroke-linecap="round" style="stroke-dasharray:${C};stroke-dashoffset:0"/></svg>
@@ -2329,7 +2404,7 @@ function renderStage(opts = {}) {
             <div class="ac-sym">${esc(e.s)} · ${esc(t().cats[e.cat])}</div>
             <div class="ac-title">${esc(nm(e))}</div>
             <div class="ac-chips">${answerChips(e, ri)}</div>
-            <p class="ac-fact">${esc(fact(e))}</p>
+            <p class="ac-fact">${esc(ri === 3 ? propText(e) : fact(e))}</p>
           </div></div>` : ''}
       </div>
     </div>
@@ -2427,7 +2502,7 @@ function cardHTML(ci, { marked = null, winCells = null, big = false, rule = fals
       const e = EL[s], on = marked && marked[i], win = winCells && winCells.has(i);
       return `<div class="bc-cell ${win ? 'is-win' : ''} ${on ? 'is-on' : ''}" style="--bc:${catColor(e.cat)}">${on ? `<span class="stamp" style="animation-delay:${(i * 0.045).toFixed(2)}s"></span>` : ''}<span class="sy">${esc(s)}</span>${big ? `<small>${esc(nm(e))}</small>` : ''}</div>`;
     }).join('')}<svg class="bc-lines" aria-hidden="true"></svg></div>
-    ${big ? '' : `<div class="bc-name">${esc(L.nameLine)}</div>`}
+    ${big ? '' : `<div class="bc-foot"><div class="bc-name">${esc(L.nameLine)}</div>${brandMark('kc-mark--sm')}</div>`}
     ${rule ? `<div class="bc-rule">${esc(L.cardRule)}</div>` : ''}
   </div>`;
 }
@@ -2777,6 +2852,8 @@ function bindEvents() {
   $('#rtmReset').addEventListener('click', resetRoundTimer);
   $('#roundTabs').addEventListener('click', ev => { const b = ev.target.closest('[data-round]'); if (b) setRound(Number(b.dataset.round)); });
   $('#stage').addEventListener('click', ev => {
+    const g = ev.target.closest('[data-guess]');
+    if (g) { sfx.unlock(); reveal(g.dataset.guess); return; }
     if (ev.target.closest('#revealBtn')) reveal();
     else if (ev.target.closest('#timerBubble')) toggleThink();
   });
@@ -2816,6 +2893,8 @@ function bindEvents() {
     const onButton = !!ev.target.closest('button, a');
     if ((ev.key === ' ' || ev.code === 'Space') && !onButton) { ev.preventDefault(); sfx.unlock(); spinNext(); }
     else if (ev.key === 'Enter' && !onButton) { ev.preventDefault(); reveal(); }
+    else if (state.round === 3 && /^[mMьЬ]$/.test(ev.key)) { reveal('metal'); }
+    else if (state.round === 3 && /^[nNтТ]$/.test(ev.key)) { reveal('nonmetal'); }
     else if (ev.key === 'b' || ev.key === 'B' || ev.key === 'и' || ev.key === 'И') { openCheck(); }
     else if (ev.key === 't' || ev.key === 'T' || ev.key === 'е' || ev.key === 'Е') { openTable(); }
     else if (ev.key === 'f' || ev.key === 'F' || ev.key === 'а' || ev.key === 'А') { toggleFullscreen(); }
@@ -2843,6 +2922,7 @@ function toggleFullscreen() {
 /* ================= Іске қосу ================= */
 function init() {
   $('#brandLogo').innerHTML = LOGO_SVG;
+  $('#kcBadge').innerHTML = brandMark();
   bindEvents();
   renderChrome();
   machine.layout();
