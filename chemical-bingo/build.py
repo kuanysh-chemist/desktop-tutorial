@@ -19,7 +19,7 @@ def read(name: str) -> str:
 
 def parts():
     css = read("fonts.css") + "\n" + read("styles.css")
-    js = "\n".join(read(n) for n in ("data.js", "i18n.js", "icons.js", "app.js"))
+    js = "\n".join(read(n) for n in ("data.js", "i18n.js", "icons.js", "guide.js", "app.js"))
     return css, read("body.html"), js
 
 

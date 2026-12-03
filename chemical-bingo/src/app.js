@@ -15,8 +15,8 @@ const inFrame = (() => { try { return window.self !== window.top; } catch (e) { 
 const ROUND_COLORS = ['#FFE07A', '#BDF0DF', '#FFCBE1', '#CFDDFF'];
 const NR = ROUND_COLORS.length;
 const RIDX = Array.from({ length: NR }, (_, i) => i);
-const VIEWS = ['game', 'rules', 'cards', 'reference', 'summary'];
-const VIEW_ICONS = { game: 'gamepad', rules: 'book', cards: 'cards', reference: 'flask', summary: 'trophy' };
+const VIEWS = ['game', 'guide', 'rules', 'cards', 'reference', 'summary'];
+const VIEW_ICONS = { game: 'gamepad', guide: 'guide', rules: 'book', cards: 'cards', reference: 'flask', summary: 'trophy' };
 const STORE_KEY = 'chem-bingo-v1';
 const DEFAULTS = {
   think: [5, 25, 5, 10], duration: [6, 9, 5, 6], win: ['lines', 'lines', 'corners', 'lines'], table: [false, true, false, false],
@@ -1028,6 +1028,66 @@ function mnSection() {
     <div class="mn-grid">${side(true)}${side(false)}</div><p class="ref-note">${esc(L.mnNote)}</p></section>`;
 }
 
+/* ---- Оқушыға нұсқаулық ---- */
+let guideStep = 0;
+function guidePlayerHTML() {
+  const L = t(), N = L.guideSteps.length, i = guideStep, [title, text, tip] = L.guideSteps[i];
+  return `<div class="gp-stage" key="${i}">
+      <div class="gp-art">${guideArt(i, L, state.lang)}</div>
+      <div class="gp-text">
+        <span class="gp-num"><b>${i + 1}</b><span>/ ${N}</span></span>
+        <h2>${esc(title)}</h2>
+        <p>${esc(text)}</p>
+        ${tip ? `<p class="gp-tip">${UI.bulb}<span>${esc(tip)}</span></p>` : ''}
+      </div>
+    </div>
+    <div class="gp-nav">
+      <button type="button" class="btn" data-gnav="-1" ${i === 0 ? 'disabled' : ''}><span class="flip">${UI.arrow}</span><span>${esc(L.prev)}</span></button>
+      <div class="gp-dots">${L.guideSteps.map((_, k) => `<button type="button" class="gp-dot ${k === i ? 'is-on' : ''} ${k < i ? 'is-done' : ''}" data-gstep="${k}" aria-label="${esc(L.stepN(k + 1))}">${k + 1}</button>`).join('')}</div>
+      <button type="button" class="btn btn--sun" data-gnav="1" ${i === N - 1 ? 'disabled' : ''}><span>${esc(L.next)}</span>${UI.arrow}</button>
+    </div>
+    <p class="gp-keys">${esc(L.guideKeys)}</p>`;
+}
+function setGuideStep(k, scroll = false) {
+  const N = t().guideSteps.length;
+  k = Math.max(0, Math.min(N - 1, k));
+  if (k === guideStep && !scroll) return;
+  const dir = k >= guideStep ? 1 : -1;
+  guideStep = k;
+  const pl = $('#guidePlayer');
+  if (!pl) return;
+  pl.innerHTML = guidePlayerHTML();
+  pl.style.setProperty('--dir', dir);
+  pl.classList.remove('is-anim'); void pl.offsetWidth; pl.classList.add('is-anim');
+  sfx.play('click');
+  if (scroll) pl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+}
+function renderGuide() {
+  const L = t(), fe = EL.Fe, feName = nm(fe);
+  const hears = [`«${feName}»`, `«${atomQuestion(fe, state.lang)}»`, `«${fe.read}»`, `«${feName} (Fe) — ${L.qElement.charAt(0).toLowerCase() + L.qElement.slice(1)}»`];
+  const pats = ['lines', 'lines', 'corners', 'lines'];
+  $('#view-guide').innerHTML = `<div class="view-inner">
+    <div class="page-hero">${mascot('happy')}<div class="ph-text"><h1>${esc(L.guideTitle)}</h1><p>${esc(L.guideLead)}</p></div></div>
+    <section class="panel guide-player" id="guidePlayer">${guidePlayerHTML()}</section>
+    <section class="section"><h2 class="section-title">${esc(L.guideAllTitle)}</h2>
+      <ol class="g-strip">${L.guideSteps.map(([title], k) => `<li><button type="button" class="g-step" data-gjump="${k}">
+        <span class="g-step-n">${k + 1}</span><span class="g-step-art">${guideArt(k, L, state.lang)}</span><b>${esc(title)}</b></button></li>`).join('')}</ol></section>
+    <section class="section"><h2 class="section-title">${esc(L.guideRoundsTitle)}</h2><p class="ref-note" style="font-size:16px">${esc(L.guideRoundsLead)}</p>
+      <div class="g-rounds">${RIDX.map(i => `<article class="panel g-round" style="--rc:${ROUND_COLORS[i]}">
+        <div class="rc-top"><span class="rt-num">${i + 1}</span><div><div class="g-rlabel">${esc(L.roundN(i + 1))}</div><h3>${esc(L.rNames[i])}</h3></div></div>
+        <div class="g-hear"><span class="g-cap">${esc(L.hear)}</span><q>${esc(hears[i])}</q></div>
+        <div class="g-do"><span class="g-cap">${esc(L.doIt)}</span><p>${esc(L.guideRoundsDo[i])}</p></div>
+        <div class="g-res"><span class="mini-ball" style="--bc:${catColor(fe.cat)}">Fe</span>${patternIcon(pats[i] === 'lines' ? 'row' : 'corners', 34)}<span class="chip">${UI.table}${esc(state.settings.table[i] ? L.tableOpen : L.tableClosed)}</span></div>
+      </article>`).join('')}</div></section>
+    <section class="two-col">
+      <article class="panel note-card g-yes"><h3>${gCheckIco()}${esc(L.guideDoTitle)}</h3><ul>${L.guideDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>
+      <article class="panel note-card g-no"><h3>${gCrossIco()}${esc(L.guideDontTitle)}</h3><ul>${L.guideDont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>
+    </section>
+  </div>`;
+}
+const gCheckIco = () => `<svg viewBox="0 0 40 40" class="g-ico" aria-hidden="true"><g stroke="${INK}" stroke-width="3">${gCheck(20, 20, 17)}</g></svg>`;
+const gCrossIco = () => `<svg viewBox="0 0 40 40" class="g-ico" aria-hidden="true"><g stroke="${INK}" stroke-width="3">${gCross(20, 20, 17)}</g></svg>`;
+
 function renderCards() {
   const L = t();
   $('#view-cards').innerHTML = `<div class="view-inner">
@@ -1095,6 +1155,7 @@ function renderSummary() {
 }
 
 function renderView() {
+  if (currentView === 'guide') renderGuide();
   if (currentView === 'rules') renderRules();
   else if (currentView === 'cards') renderCards();
   else if (currentView === 'reference') renderRef();
@@ -1151,6 +1212,12 @@ function bindEvents() {
     const card = ev.target.closest('.cards-grid [data-card-view]');
     if (card) { openCardModal(Number(card.dataset.cardView)); return; }
     if (ev.target.closest('#printBtn')) { try { window.print(); } catch (e) { /* */ } return; }
+    const gn = ev.target.closest('[data-gnav]');
+    if (gn) { setGuideStep(guideStep + Number(gn.dataset.gnav)); return; }
+    const gs = ev.target.closest('[data-gstep]');
+    if (gs) { setGuideStep(Number(gs.dataset.gstep)); return; }
+    const gj = ev.target.closest('[data-gjump]');
+    if (gj) { setGuideStep(Number(gj.dataset.gjump), true); return; }
     if (ev.target.closest('#celebrate')) { sfx.unlock(); sfx.play('fanfare'); confetti.burst(220); }
   });
   document.addEventListener('click', ev => {
@@ -1163,6 +1230,11 @@ function bindEvents() {
     const tag = ev.target.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
     if (modalOpen()) return;
+    if (currentView === 'guide') {
+      if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); setGuideStep(guideStep + 1); }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); setGuideStep(guideStep - 1); }
+      return;
+    }
     if (currentView !== 'game') return;
     const onButton = !!ev.target.closest('button, a');
     if ((ev.key === ' ' || ev.code === 'Space') && !onButton) { ev.preventDefault(); sfx.unlock(); spinNext(); }
