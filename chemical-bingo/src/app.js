@@ -1035,7 +1035,7 @@ function guidePlayerHTML() {
   return `<div class="gp-stage" key="${i}">
       <div class="gp-art">${guideArt(i, L, state.lang)}</div>
       <div class="gp-text">
-        <span class="gp-num"><b>${i + 1}</b><span>/ ${N}</span></span>
+        <span class="gp-num"><b>${i + 1}</b><span>${esc(L.stepN(i + 1))} <i>· ${i + 1} / ${N}</i></span></span>
         <h2>${esc(title)}</h2>
         <p>${esc(text)}</p>
         ${tip ? `<p class="gp-tip">${UI.bulb}<span>${esc(tip)}</span></p>` : ''}
@@ -1067,11 +1067,16 @@ function renderGuide() {
   const hears = [`«${feName}»`, `«${atomQuestion(fe, state.lang)}»`, `«${fe.read}»`, `«${feName} (Fe) — ${L.qElement.charAt(0).toLowerCase() + L.qElement.slice(1)}»`];
   const pats = ['lines', 'lines', 'corners', 'lines'];
   $('#view-guide').innerHTML = `<div class="view-inner">
-    <div class="page-hero">${mascot('happy')}<div class="ph-text"><h1>${esc(L.guideTitle)}</h1><p>${esc(L.guideLead)}</p></div></div>
+    <div class="page-hero">${mascot('happy')}<div class="ph-text"><h1>${esc(L.guideTitle)}</h1><p>${esc(L.guideLead)}</p></div>
+      ${inFrame ? '' : `<button type="button" class="btn btn--sun" id="printGuide">${UI.printer}<span>${esc(L.guidePrint)}</span></button>`}</div>
+    ${inFrame ? `<p class="hint guide-hint">${esc(L.guidePrintHint)}</p>` : ''}
     <section class="panel guide-player" id="guidePlayer">${guidePlayerHTML()}</section>
     <section class="section"><h2 class="section-title">${esc(L.guideAllTitle)}</h2>
-      <ol class="g-strip">${L.guideSteps.map(([title], k) => `<li><button type="button" class="g-step" data-gjump="${k}">
-        <span class="g-step-n">${k + 1}</span><span class="g-step-art">${guideArt(k, L, state.lang)}</span><b>${esc(title)}</b></button></li>`).join('')}</ol></section>
+      <ol class="g-list">${L.guideSteps.map(([title, text, tip], k) => `<li class="g-item">
+        <button type="button" class="g-item-art" data-gjump="${k}" aria-label="${esc(L.stepN(k + 1))}"><span class="g-step-n">${k + 1}</span>${guideArt(k, L, state.lang)}</button>
+        <div class="g-item-text"><span class="g-item-label">${esc(L.stepN(k + 1))}</span><h3>${esc(title)}</h3><p>${esc(text)}</p>${tip ? `<p class="g-item-tip">${UI.bulb}<span>${esc(tip)}</span></p>` : ''}</div>
+        ${k < L.guideSteps.length - 1 ? `<span class="g-next" aria-hidden="true">${UI.arrow}</span>` : ''}
+      </li>`).join('')}</ol></section>
     <section class="section"><h2 class="section-title">${esc(L.guideRoundsTitle)}</h2><p class="ref-note" style="font-size:16px">${esc(L.guideRoundsLead)}</p>
       <div class="g-rounds">${RIDX.map(i => `<article class="panel g-round" style="--rc:${ROUND_COLORS[i]}">
         <div class="rc-top"><span class="rt-num">${i + 1}</span><div><div class="g-rlabel">${esc(L.roundN(i + 1))}</div><h3>${esc(L.rNames[i])}</h3></div></div>
@@ -1083,6 +1088,16 @@ function renderGuide() {
       <article class="panel note-card g-yes"><h3>${gCheckIco()}${esc(L.guideDoTitle)}</h3><ul>${L.guideDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>
       <article class="panel note-card g-no"><h3>${gCrossIco()}${esc(L.guideDontTitle)}</h3><ul>${L.guideDont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>
     </section>
+  </div>`;
+  guideSheet();
+}
+function guideSheet() {
+  const L = t();
+  $('#print-area').innerHTML = `<div class="print-guide">
+    <div class="pg-head"><h1>${esc(L.guideSheetTitle)}</h1>${brandMark('kc-mark--sm')}</div>
+    <ol class="pg-list">${L.guideSteps.map(([title, text], k) => `<li><div class="pg-art">${guideArt(k, L, state.lang)}</div>
+      <div><span class="pg-label">${esc(L.stepN(k + 1))}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join('')}</ol>
+    <div class="pg-rules"><div><b>✓ ${esc(L.guideDoTitle)}:</b> ${L.guideDo.map(esc).join(' · ')}</div><div><b>✗ ${esc(L.guideDontTitle)}:</b> ${L.guideDont.map(esc).join(' · ')}</div></div>
   </div>`;
 }
 const gCheckIco = () => `<svg viewBox="0 0 40 40" class="g-ico" aria-hidden="true"><g stroke="${INK}" stroke-width="3">${gCheck(20, 20, 17)}</g></svg>`;
@@ -1211,6 +1226,7 @@ function bindEvents() {
     if (f) { refFilter = f.dataset.filter; renderRef(); return; }
     const card = ev.target.closest('.cards-grid [data-card-view]');
     if (card) { openCardModal(Number(card.dataset.cardView)); return; }
+    if (ev.target.closest('#printGuide')) { guideSheet(); try { window.print(); } catch (e) { /* */ } return; }
     if (ev.target.closest('#printBtn')) { try { window.print(); } catch (e) { /* */ } return; }
     const gn = ev.target.closest('[data-gnav]');
     if (gn) { setGuideStep(guideStep + Number(gn.dataset.gnav)); return; }
