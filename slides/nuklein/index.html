@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="kk" class="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нуклеин қышқылдары</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday lesson for 11th grade: one idea per slide, few words, lively motion
+   IDEA   a molecular model kit: coloured base tiles (A blue, T orange, G green, C red, U violet) like the textbook
+   PICTURE a custom animated model on every slide: rotating helix, assembling nucleotide, zipper, protein factory
+   COLOUR white ground, ink #13203a; base colours as working colours; fact slides are solid colour fields
+   TYPE   Unbounded (display) + Nunito (text), both with Kazakh Cyrillic
+   LAYOUT fixed 1600x900 stage scaled to the projector; text top-left, model large beneath or beside */
+:root{--ink:#13203a;--mut:#56627a;--blue:#1f4fd1;--A:#2f80ed;--T:#f48c06;--G:#1fae6c;--C:#ef476f;--U:#9b5de5;--P:#22b8cf;--S:#ffc98b;--Sd:#e08a3c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#fff;color:var(--ink);font:700 32px/1.35 Nunito,"Segoe UI",Roboto,Arial,sans-serif;transition:background .6s}
+html.kk .ru,html.ru .kk{display:none}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.s{position:absolute;inset:0;padding:64px 100px;background:var(--sb,#fff);overflow:hidden;opacity:0;visibility:hidden;transform:translateX(70px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s linear .7s}
+.s.past{transform:translateX(-70px)}
+.s.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.fb{--sb:#1f4fd1;color:#fff}
+.fg{--sb:#0c9463;color:#fff}
+.fn{--sb:#0f1a45;color:#fff}
+.fv{--sb:#5b3fd6;color:#fff}
+.abs{position:absolute}
+h1,h2,.big,.disp{font-family:Unbounded,"Arial Black",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:110px;line-height:1.04;font-weight:800;margin-top:26px}
+h2{font-size:56px;line-height:1.1;font-weight:700;margin-top:22px;text-wrap:balance;max-width:1400px}
+.lead{font-size:38px;line-height:1.28;font-weight:800;margin:18px 0 0;text-wrap:pretty}
+.small{font-size:28px;line-height:1.38;font-weight:700;margin:0;text-wrap:pretty}
+.mut{color:var(--mut)}
+.fb .mut,.fg .mut,.fn .mut,.fv .mut{color:rgba(255,255,255,.84)}
+.big{font-size:200px;line-height:.9;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 16px;border-radius:99px;background:#e8efff;color:var(--blue);font-size:24px;font-weight:900;line-height:1}
+.fb .pill,.fg .pill,.fn .pill,.fv .pill{background:rgba(255,255,255,.17);color:#fff}
+.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-family:Nunito,"Segoe UI",Arial,sans-serif;font-weight:900}
+svg .un{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800}
+.hl{color:#ffd166}
+.bl{color:var(--blue)}
+b.A{color:var(--A)}b.T{color:var(--T)}b.G{color:var(--G)}b.C{color:var(--C)}b.U{color:var(--U)}
+
+/* tiles */
+.tile{--z:140px;width:var(--z);height:var(--z);flex:none;border-radius:calc(var(--z)*.24);display:grid;place-items:center;color:#fff;background:var(--c);font:800 calc(var(--z)*.48)/1 Unbounded,"Arial Black",sans-serif;box-shadow:inset 0 calc(var(--z)*-.07) 0 rgba(0,0,0,.18),inset 0 calc(var(--z)*.05) 0 rgba(255,255,255,.28)}
+.tA{--c:var(--A)}.tT{--c:var(--T)}.tG{--c:var(--G)}.tC{--c:var(--C)}.tU{--c:var(--U)}
+.row{display:flex;align-items:center;gap:22px}
+
+/* animation toolkit: plays each time a slide becomes active */
+svg .pop,svg .up,svg .fd,svg .fl,svg .fr,svg .fu,svg .spin,svg .pulse,svg .bob,svg .inL,svg .inR,svg .zt,svg .zb,svg .hel,svg .brk,svg .sepT,svg .sepB,svg .dock,svg .oaway,svg .flash,svg .fly,svg .blink,svg .bub,svg .wv{transform-box:fill-box;transform-origin:center}
+.s.on .up{animation:kUp .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.s.on .fd{animation:kFd .9s ease var(--d,0s) both}
+.s.on .pop{animation:kPop .8s cubic-bezier(.3,1.55,.5,1) var(--d,0s) both}
+.s.on .fl{animation:kFl 1s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.s.on .fr{animation:kFr 1s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.s.on .fu{animation:kFu 1s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.dr{stroke-dasharray:var(--len) var(--len)}
+.s.on .dr{animation:kDr 1.4s ease-in-out var(--d,0s) both}
+.s.on .spin{animation:kSpin 16s linear infinite}
+.s.on .pulse{animation:kPulse 1.8s ease-in-out infinite}
+.s.on .bob{animation:kBob 2.2s ease-in-out infinite alternate}
+.s.on .float{animation:kFloat 3.6s ease-in-out var(--d,0s) infinite alternate}
+@keyframes kUp{from{opacity:0;transform:translateY(40px)}}
+@keyframes kFd{from{opacity:0}}
+@keyframes kPop{from{opacity:0;transform:scale(.2)}}
+@keyframes kFl{from{opacity:0;transform:translateX(-160px)}}
+@keyframes kFr{from{opacity:0;transform:translateX(160px)}}
+@keyframes kFu{from{opacity:0;transform:translateY(140px)}}
+@keyframes kDr{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes kSpin{to{transform:rotate(360deg)}}
+@keyframes kPulse{50%{transform:scale(1.12);opacity:.55}}
+@keyframes kBob{to{transform:translateY(-14px)}}
+@keyframes kFloat{to{transform:translateY(-20px) rotate(4deg)}}
+@keyframes kShake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+
+/* steps (builds on → key) */
+[data-s]{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*.15s)}
+.s[data-k="1"] [data-s="1"],.s[data-k="2"] [data-s="1"],.s[data-k="2"] [data-s="2"]{opacity:1;transform:none}
+[data-h]{transition:opacity .4s}
+.s[data-k="1"] [data-h="1"],.s[data-k="2"] [data-h]{opacity:0}
+
+/* slide 1 */
+.hint{font-size:24px;color:var(--mut);margin-top:22px;display:flex;align-items:center;gap:10px}
+kbd{font:800 20px/1 Nunito,sans-serif;padding:7px 12px;border-radius:10px;background:#eef3ff;color:var(--blue);box-shadow:0 3px 0 #cfdcfb}
+.ft{position:absolute}
+/* slide 2 */
+.zl{stroke:#b4c0da;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.lbl{font-size:32px;fill:var(--ink)}
+/* shared svg */
+.bd{stroke:#3d4b66;stroke-width:5;stroke-linecap:round}
+.bkt{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.bb{stroke:#24306e;stroke-width:12;stroke-linecap:round}
+/* slide 5 */
+.s.on .wv{animation:kWave 3s linear infinite}
+@keyframes kWave{to{transform:translateX(-120px)}}
+.s.on .bub{animation:kBub 3s ease-in var(--d,0s) infinite}
+@keyframes kBub{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-190px)}}
+.chip{display:inline-flex;align-items:center;padding:12px 26px;border-radius:18px;font:800 38px/1 Unbounded,sans-serif;background:#f1f4fa;color:var(--mut)}
+.chip.on{background:var(--blue);color:#fff}
+/* slide 7/8 */
+.plab{position:absolute;width:380px;margin-left:-190px;text-align:center}
+.plab b{display:block;font:800 34px/1.15 Unbounded,sans-serif}
+.plab span{display:block;font-size:24px;color:var(--mut);margin-top:6px;line-height:1.3}
+.badge{display:inline-flex;align-items:center;padding:14px 30px;border-radius:99px;background:var(--blue);color:#fff;font:800 34px/1 Unbounded,sans-serif}
+.eq{padding:22px 28px;border-radius:24px;background:#f2f6ff;font-size:30px;line-height:1.3;margin-bottom:18px}
+.eq b{color:var(--blue);font-size:36px}.eq b.z{color:#168a57}
+.eq.tip{background:#fff4cc}
+u{text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-color:#ffb020}
+/* slide 9 */
+.n5{width:190px;height:190px;border-radius:50%;background:var(--Sd);color:#fff;display:grid;place-items:center;font:800 120px/1 Unbounded,sans-serif;flex:none;box-shadow:inset 0 -12px 0 rgba(0,0,0,.15)}
+/* slide 10 */
+.s.on .oaway{animation:kAway 1.6s ease-in 1.4s both}
+@keyframes kAway{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(70px,-150px) rotate(50deg) scale(1.6)}}
+/* slide 11 */
+.nm{display:grid;grid-template-columns:330px 70px minmax(0,1fr) 290px;align-items:center;gap:20px}
+.sug{padding:18px 20px;border-radius:20px;color:#fff;font:800 25px/1.1 Unbounded,sans-serif;text-align:center}
+.full{font-size:42px;font-weight:800;line-height:1.2}
+.full b{font:800 60px/1 Unbounded,sans-serif;color:var(--blue)}
+.acr{font:800 80px/1 Unbounded,sans-serif;color:#fff;background:var(--ink);border-radius:30px;padding:18px 0;text-align:center;box-shadow:inset 0 -10px 0 rgba(0,0,0,.3)}
+.arr{width:70px;height:40px}
+/* slide 13 */
+.pp{position:absolute;top:236px;width:600px}
+.pp h3{font:800 50px/1.1 Unbounded,sans-serif;margin:0}
+.band{position:absolute;left:100px;right:100px;padding:18px 30px;border-radius:22px;background:var(--ink);color:#fff;font-size:32px;text-align:center}
+.band b{color:#ffd166}
+/* slide 14 */
+.s.on .dock{animation:kDock 2s cubic-bezier(.5,0,.2,1) .8s both}
+@keyframes kDock{0%,35%{transform:translate(-235px,95px) scale(1.25)}100%{transform:none}}
+.s.on .recolor{animation:kRec .8s ease 2.4s both}
+@keyframes kRec{from{fill:var(--U);stroke:#6d3fc0}to{fill:var(--T);stroke:#c06a00}}
+.why{position:absolute;left:100px;right:100px;top:730px;padding:20px 30px;border-radius:22px;background:#f4efff;font-size:26px;line-height:1.38}
+/* slide 15 */
+.pan{position:absolute;top:250px;width:660px;height:440px;border-radius:36px;padding:36px 40px}
+.pan .disp{font-size:72px;font-weight:800}
+.flip{perspective:900px;width:130px;height:130px}
+.flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.flip .tile{position:absolute;inset:0;backface-visibility:hidden}
+.flip .back{transform:rotateY(180deg)}
+.s.on .flip>div{animation:kFlip 1s cubic-bezier(.5,0,.2,1) 1.5s both}
+@keyframes kFlip{to{transform:rotateY(180deg)}}
+/* slide 17 */
+.s.on .inL{animation:kInL 1.1s cubic-bezier(.3,.8,.3,1) var(--d,0s) both}
+.s.on .inR{animation:kInR 1.1s cubic-bezier(.3,.8,.3,1) var(--d,0s) both}
+@keyframes kInL{from{opacity:0;transform:translateX(-260px)}60%{opacity:1;transform:translateX(10px)}to{transform:none}}
+@keyframes kInR{from{opacity:0;transform:translateX(260px)}60%{opacity:1;transform:translateX(-10px)}to{transform:none}}
+.s.on .flash{animation:kFlash 1s ease var(--d,0s) both}
+@keyframes kFlash{0%{opacity:0;transform:scale(.96)}35%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+/* slide 18 */
+.hbl{stroke:#13203a;stroke-width:5;stroke-dasharray:8 8;stroke-linecap:round}
+.s.on .hbl{animation:kFlow .9s linear infinite}
+@keyframes kFlow{to{stroke-dashoffset:-16}}
+.pair{display:flex;align-items:center;gap:20px;padding:18px 26px;border-radius:22px;background:#f2f6ff;margin-top:18px}
+.pair .disp{font-size:46px;font-weight:800;width:150px}
+/* slide 19 */
+.s.on .zt{animation:kZt 6s ease-in-out var(--d,0s) infinite}
+.s.on .zb{animation:kZb 6s ease-in-out var(--d,0s) infinite}
+@keyframes kZt{0%,12%{transform:none}38%,72%{transform:translateY(-58px)}96%,100%{transform:none}}
+@keyframes kZb{0%,12%{transform:none}38%,72%{transform:translateY(58px)}96%,100%{transform:none}}
+.s.on .hel{animation:kHel 6s linear infinite}
+@keyframes kHel{0%{transform:translateX(0);opacity:0}6%{opacity:1}12%{transform:translateX(0)}38%{transform:translateX(1275px);opacity:1}44%,100%{transform:translateX(1340px);opacity:0}}
+/* slide 20 */
+.s.on .rise{animation:kRise 2.6s cubic-bezier(.4,0,.2,1) .3s both}
+.rise{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes kRise{from{transform:scaleY(.14)}}
+.s.on .brk{animation:kBrk .5s ease var(--d,0s) both}
+@keyframes kBrk{to{opacity:0;transform:scaleY(.1)}}
+.s.on .sepT{animation:kSepT 1s cubic-bezier(.3,1.3,.5,1) 3.1s both}
+.s.on .sepB{animation:kSepB 1s cubic-bezier(.3,1.3,.5,1) 3.1s both}
+@keyframes kSepT{to{transform:translateY(-46px)}}
+@keyframes kSepB{to{transform:translateY(46px)}}
+/* slide 21 */
+.ex{position:absolute;left:100px;top:330px;display:flex;gap:26px;align-items:flex-start}
+.exl{display:flex;flex-direction:column;justify-content:space-between;height:350px;padding:34px 0;font-size:28px;color:var(--mut);width:150px}
+.exc{display:flex;flex-direction:column;align-items:center}
+.hb{height:110px;display:flex;justify-content:center;gap:12px;padding:10px 0}
+.hb i{width:8px;border-radius:4px;background:repeating-linear-gradient(#13203a 0 10px,transparent 10px 18px)}
+.nb{margin-top:18px;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:800 34px/1 Unbounded,sans-serif}
+.slot0{width:120px;height:120px;border-radius:29px;border:4px dashed #c7d2e8;display:grid;place-items:center;color:#aab6cf;font:800 50px/1 Unbounded,sans-serif}
+.stack{display:grid}.stack>*{grid-area:1/1}
+/* slide 22 */
+.bars{position:absolute;left:900px;top:190px;width:600px;height:600px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;align-items:end}
+.bar{display:flex;flex-direction:column;align-items:center;gap:14px}
+.bar .v{font:800 44px/1 Unbounded,sans-serif}
+.bar .col{width:100%;height:400px;background:#f1f4fa;border-radius:20px;display:flex;align-items:flex-end;overflow:hidden}
+.bar .fill{width:100%;height:0;background:var(--c);border-radius:20px 20px 0 0;transition:height 1s cubic-bezier(.2,.8,.2,1) .2s}
+.s.on .bA .fill,.s.on[data-k="1"] .bT .fill,.s.on[data-k="2"] .bT .fill{height:75%}
+.s.on[data-k="2"] .bG .fill,.s.on[data-k="2"] .bC .fill{height:50%}
+.calc{margin-top:16px;padding:16px 24px;border-radius:18px;background:#f2f6ff;font-size:32px}
+/* slide 23 */
+.film{position:absolute;left:100px;top:150px;width:580px;height:640px;border-radius:30px;background:#0d0d10;padding:10px}
+.tl{display:flex;gap:16px;margin-top:30px}
+.tl div{flex:1;padding:16px 18px;border-radius:18px;background:#f2f6ff;font-size:22px;line-height:1.3}
+.tl b{display:block;font:800 34px/1.1 Unbounded,sans-serif;color:var(--blue);margin-bottom:6px}
+/* slide 24 */
+.g1000{position:absolute;left:800px;top:200px;display:grid;grid-template-columns:repeat(40,14px);gap:4px}
+.g1000 i{width:14px;height:14px;border-radius:3px;background:rgba(255,255,255,.82)}
+.s.on .g1000 i{animation:kFd .35s ease calc(var(--i)*22ms + .2s) both}
+.g1000 i.odd{background:#ffd166}
+.s.on .g1000 i.odd{animation:kFd .35s ease 1.9s both,kOdd 1.3s ease-in-out 2.3s infinite}
+@keyframes kOdd{50%{transform:scale(2.1);box-shadow:0 0 0 4px rgba(255,209,102,.5)}}
+.leg{display:flex;align-items:center;gap:14px;font-size:26px}
+.leg i{width:22px;height:22px;border-radius:5px;background:#ffd166}
+/* slide 25 */
+.tick{position:absolute;left:0;right:0;top:690px;height:150px;background:rgba(255,255,255,.12);overflow:hidden;display:flex;align-items:center}
+.tick>div{display:flex;gap:14px;padding-left:14px;width:max-content}
+.s.on .tick>div{animation:kTick 22s linear infinite}
+@keyframes kTick{to{transform:translateX(-50%)}}
+/* slide 26 */
+.s.on .blink{animation:kBlink 1.1s steps(2,end) var(--d,0s) infinite}
+@keyframes kBlink{50%{opacity:.15}}
+/* slide 27 */
+.card{position:absolute;top:230px;width:660px;height:590px;border-radius:36px;padding:30px 36px}
+.card h3{font:800 42px/1.1 Unbounded,sans-serif;margin:8px 0 14px}
+.card ul{margin:0;padding-left:30px;font-size:29px;line-height:1.38}
+.card li{margin-bottom:8px}
+.s.on .fly{animation:kFly 2.6s ease-in-out infinite}
+@keyframes kFly{0%{transform:translateX(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateX(170px);opacity:0}}
+/* slide 28 */
+.rc{position:absolute;top:220px;width:440px;height:610px;border-radius:32px;background:#f6f2ff;padding:22px 30px}
+.rc h3{font:800 44px/1 Unbounded,sans-serif;margin:6px 0 6px;color:#5b3fd6}
+.rc .sub{font-size:23px;color:var(--mut)}
+.rc .nick{display:inline-block;margin:14px 0 10px;padding:8px 18px;border-radius:99px;background:#5b3fd6;color:#fff;font-size:24px;font-weight:900}
+.rc p{margin:0;font-size:27px;line-height:1.34}
+/* slide 29 */
+.flow{display:flex;align-items:center;gap:14px}
+.flow span{padding:12px 22px;border-radius:16px;font:800 28px/1 Unbounded,sans-serif;color:#fff}
+.flow svg{width:44px;height:30px}
+/* slide 30 */
+.tbl{position:absolute;left:100px;right:100px;top:225px;display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);border-top:5px solid var(--ink)}
+.tbl>div{padding:20px 26px;border-bottom:2px solid #dfe5f0;font-size:31px;line-height:1.28}
+.tbl .h{font:800 50px/1 Unbounded,sans-serif;padding:24px 26px}
+.tbl .k{color:var(--mut);font-size:28px}
+.tbl .d{background:#edf3ff}.tbl .r{background:#f4efff}
+.tbl .sp{grid-column:2/4;text-align:center;background:#f6f8fc}
+/* quiz */
+#quiz{position:absolute;left:100px;right:100px;top:226px;bottom:70px}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:26px;color:var(--mut)}
+.dots{display:flex;gap:12px}
+.dots i{width:20px;height:20px;border-radius:50%;background:#dfe5f0;transition:.3s}
+.dots i.ok{background:var(--G)}.dots i.no{background:var(--C)}.dots i.cur{background:var(--blue);transform:scale(1.3)}
+.qq{font:900 46px/1.2 Nunito,sans-serif;margin:20px 0 28px;min-height:112px;display:flex;align-items:flex-end}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.opt{position:relative;display:flex;align-items:center;gap:22px;padding:18px 26px;border-radius:24px;border:3px solid #dfe5f0;background:#fff;font:800 34px/1.2 Nunito,sans-serif;color:var(--ink);text-align:left;cursor:pointer;min-height:108px;box-shadow:0 6px 0 #dfe5f0;transition:transform .15s,box-shadow .15s,background .2s,border-color .2s}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:#b9c6e4}
+.opt>b{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:#eef3ff;color:var(--blue);font:800 28px/1 Unbounded,sans-serif;flex:none}
+.opt.ok{background:#e3f8ee;border-color:var(--G);box-shadow:0 6px 0 #9fe0c0}.opt.ok>b{background:var(--G);color:#fff}
+.opt.no{background:#ffe8ec;border-color:var(--C);box-shadow:0 6px 0 #f6b3c0;animation:kShake .45s}.opt.no>b{background:var(--C);color:#fff}
+.opt:disabled{cursor:default}
+.opt:focus-visible,.btn:focus-visible,.key:focus-visible,.mode button:focus-visible{outline:4px solid #ffb020;outline-offset:3px}
+.qfb{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:26px;min-height:80px;font-size:30px}
+.btn{height:72px;padding:0 34px;border-radius:99px;border:0;background:var(--blue);color:#fff;font:800 30px/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 0 #1638a0;display:inline-flex;align-items:center;gap:12px;flex:none}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1638a0}
+.cf{position:absolute;left:50%;top:50%;width:14px;height:22px;border-radius:4px;pointer-events:none;animation:kCf 1s ease-out forwards}
+@keyframes kCf{to{transform:translate(var(--dx),var(--dy)) rotate(560deg);opacity:0}}
+.qend{display:grid;grid-template-columns:360px minmax(0,1fr);gap:60px;align-items:center;margin-top:30px}
+.ring{width:360px;height:360px}
+/* game */
+#game{position:absolute;left:100px;right:100px;top:222px;bottom:60px}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.mode{display:flex;background:#eef3ff;border-radius:99px;padding:5px}
+.mode button{height:58px;padding:0 26px;border:0;border-radius:99px;background:transparent;font:800 25px/1 Nunito,sans-serif;color:var(--blue);cursor:pointer}
+.mode button.on{background:var(--blue);color:#fff}
+.stats{display:flex;gap:14px;font-size:26px}
+.stat{padding:12px 22px;border-radius:16px;background:#f3f6fb}
+.stat b{font-family:Unbounded,sans-serif}
+.board{margin-top:24px;display:grid;grid-template-columns:70px repeat(8,112px) 70px;column-gap:20px;justify-content:center;align-items:center}
+.board .end{font:800 26px/1 Unbounded,sans-serif;color:var(--mut);text-align:center}
+.slot{width:112px;height:112px;border-radius:27px;border:4px dashed #c7d2e8;display:grid;place-items:center;color:#c7d2e8;font:800 44px/1 Unbounded,sans-serif}
+.slot.cur{border-color:var(--blue);color:var(--blue);animation:kPulse 1.2s ease-in-out infinite}
+.slot.shake{animation:kShake .45s;border-color:var(--C);color:var(--C)}
+.gb{height:76px;display:flex;justify-content:center;gap:12px;padding:8px 0}
+.gb i{width:7px;border-radius:4px;background:repeating-linear-gradient(#13203a 0 9px,transparent 9px 16px);animation:kGrow .4s both}
+@keyframes kGrow{from{transform:scaleY(0)}}
+.drop{animation:kDrop .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes kDrop{from{transform:translateY(90px) scale(.5);opacity:0}}
+.keys{display:flex;justify-content:center;gap:22px;margin-top:28px}
+.key{--z:108px;border:0;cursor:pointer;transition:transform .12s}
+.key:hover{transform:translateY(-5px)}
+.key:active{transform:translateY(4px)}
+.gmsg{text-align:center;margin-top:18px;font-size:30px;min-height:44px}
+/* nav */
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;background:rgba(16,26,52,.9);color:#fff;border-radius:99px;font:800 18px/1 Nunito,sans-serif;z-index:9;transition:opacity .4s}
+#bar.hide{opacity:0}
+#bar button{height:44px;min-width:44px;border:0;border-radius:99px;background:transparent;color:#fff;font:inherit;cursor:pointer;display:grid;place-items:center;padding:0 12px}
+#bar button:hover{background:rgba(255,255,255,.14)}
+#bar button:focus-visible{outline:3px solid #ffd166}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#lg{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px;margin:0 6px}
+#lg button{height:38px}
+#lg button[aria-pressed=true]{background:#fff;color:#101a34}
+#num{min-width:86px;text-align:center;font-variant-numeric:tabular-nums}
+#prog{position:fixed;left:0;top:0;height:5px;width:100%;z-index:9;pointer-events:none}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--A),var(--G),var(--T),var(--C));transition:width .5s}
+@media (prefers-reduced-motion:reduce){.s.on *,.s.on{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Title -->
+<section class="s" data-name="title">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Химия · 11 сынып||Химия · 11 класс</span></div>
+  <h1 class="up L" style="--d:.12s">Нуклеин<br>қышқылдары||Нуклеиновые<br>кислоты</h1>
+  <p class="lead up L mut" style="--d:.3s">Тіршілік коды қалай жазылған?||Как записан код жизни?</p>
+  <div class="hint fd" style="--d:1.4s"><kbd>→</kbd><kbd class="L">бос орын||пробел</kbd><span class="L">келесі бет||следующий слайд</span></div>
+  <div class="ft" style="left:1170px;top:110px;transform:rotate(-8deg)"><div class="pop" style="--d:.5s"><div class="tile tA float" style="--z:120px">А</div></div></div>
+  <div class="ft" style="left:1340px;top:170px;transform:rotate(9deg)"><div class="pop" style="--d:.7s"><div class="tile tT float" style="--z:120px;--d:.6s">Т</div></div></div>
+  <div class="ft" style="left:1230px;top:300px;transform:rotate(6deg)"><div class="pop" style="--d:.9s"><div class="tile tG float" style="--z:120px;--d:1.1s">Г</div></div></div>
+  <div class="ft" style="left:1400px;top:345px;transform:rotate(-10deg)"><div class="pop" style="--d:1.1s"><div class="tile tC float" style="--z:120px;--d:.3s">Ц</div></div></div>
+  <svg class="abs hx" style="left:0;top:540px" width="1600" height="340" viewBox="0 0 1600 340" data-hx='{"a":110,"n":31,"tw":0.48,"sp":0.8,"w":14,"r":10,"pad":-30}'></svg>
+</section>
+
+<!-- 2 · Zoom into the cell -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Бастайық||Начнём</span></div>
+  <h2 class="up L" style="--d:.1s">Сенің денеңде ~37 триллион жасуша бар||В твоём теле ~37 триллионов клеток</h2>
+  <p class="lead up L mut" style="--d:.2s">Әр жасуша ядросында бүкіл ағзаның «нұсқаулығы» жазылған||В ядре каждой клетки записана «инструкция» всего организма</p>
+  <svg class="abs" style="left:100px;top:360px" width="1400" height="470" viewBox="0 0 1400 470" data-gen="zoom"></svg>
+</section>
+
+<!-- 3 · 2 metres -->
+<section class="s fb">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+  <div class="abs big pop" style="left:100px;top:150px;--d:.2s">2<span style="font-size:110px"> м</span></div>
+  <p class="abs lead up L" style="left:620px;top:150px;width:880px;--d:.4s">Бір жасушадағы <span style="white-space:nowrap">ДНҚ-ны</span> созсақ, ұзындығы шамамен 2 метр болады!||Если растянуть ДНК одной клетки, получится около 2 метров!</p>
+  <p class="abs small up L mut" style="left:620px;top:310px;width:860px;--d:.6s">Ал ядроның диаметрі небәрі ~6 микрометр. Бұл ~20 км жіпті теннис добына сыйғызумен бірдей!||А диаметр ядра — всего ~6 микрометров. Это как уложить ~20 км нити в теннисный мяч!</p>
+  <svg class="abs" style="left:0;top:470px" width="1600" height="400" viewBox="0 0 1600 400" data-gen="ball"></svg>
+</section>
+
+<!-- 4 · To the Sun -->
+<section class="s fn">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+  <h2 class="up L" style="--d:.1s">Денеңдегі барлық <span style="white-space:nowrap">ДНҚ-ны</span> бір жіпке жалғасақ...||Если соединить всю ДНК твоего тела в одну нить...</h2>
+  <p class="lead up L hl" style="--d:.5s;font-size:46px">Күнге дейін ондаған рет барып-қайтуға жетеді!||Её хватит, чтобы десятки раз слетать к Солнцу и обратно!</p>
+  <p class="small up L mut" style="--d:.8s;margin-top:14px">≈ 10 трлн ядролы жасуша × 2 м ≈ 20 млрд км. Жерден Күнге дейін — 150 млн км.||≈ 10 трлн клеток с ядром × 2 м ≈ 20 млрд км. От Земли до Солнца — 150 млн км.</p>
+  <svg class="abs" style="left:0;top:470px" width="1600" height="430" viewBox="0 0 1600 430" data-gen="sun"></svg>
+</section>
+
+<!-- 5 · Miescher 1869 -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-book"/></svg><span class="L">Тарих||История</span></div>
+  <div class="abs big bl" style="left:96px;top:140px;font-size:170px" data-count="1869" data-from="1800" data-raw>1869</div>
+  <p class="abs lead up L" style="left:100px;top:325px;width:860px;--d:.3s">Швейцариялық ғалым Фридрих Мишер жаңа затты... ауруханадағы іріңді таңғыштардан тапты!||Швейцарский учёный Фридрих Мишер нашёл новое вещество... в гнойных бинтах из больницы!</p>
+  <p class="abs small up L mut" style="left:100px;top:520px;width:840px;--d:.6s">Ол затты жасуша ядросынан бөліп алды. Латынша ядро — nucleus, сондықтан атауы — «нуклеин».||Он выделил его из ядер клеток. По-латыни ядро — nucleus, отсюда название — «нуклеин».</p>
+  <div class="abs row" style="left:100px;top:700px">
+    <span class="chip fl" style="--d:1s;font-style:italic">nucleus</span>
+    <svg class="arr fd" style="--d:1.4s" viewBox="0 0 70 40"><path d="M6 20h52M44 8l14 12-14 12" fill="none" stroke="#1f4fd1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="chip on pop L" style="--d:1.7s">нуклеин||нуклеин</span>
+  </div>
+  <svg class="abs" style="left:1000px;top:110px" width="500" height="700" viewBox="0 0 500 700" data-gen="flask"></svg>
+</section>
+
+<!-- 6 · Polymer -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Негізгі ұғым||Главное понятие</span></div>
+  <h2 class="up L" style="--d:.1s">Нуклеин қышқылы — ұзын тізбек (полимер)||Нуклеиновая кислота — длинная цепь (полимер)</h2>
+  <svg class="abs" style="left:100px;top:270px" width="1400" height="400" viewBox="0 0 1400 400" data-gen="chain"></svg>
+  <div class="abs row up" style="left:100px;top:700px;width:1400px;--d:3s;gap:20px;padding:20px 28px;border-radius:22px;background:#eef7ff">
+    <svg width="44" height="54" viewBox="0 0 44 54" style="flex:none"><path d="M22 3C16 15 5 25 5 35a17 17 0 0 0 34 0C39 25 28 15 22 3z" fill="#4cc9f0"/><path d="M13 36a9 9 0 0 0 7 9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <p class="small L" style="font-size:27px">Нуклеотидтер арасындағы байланыс сумен әрекеттескенде оңай үзіледі — бұл гидролиз.||Связи между нуклеотидами легко рвутся при взаимодействии с водой — это гидролиз.</p>
+  </div>
+</section>
+
+<!-- 7 · Nucleotide = 3 parts -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Құрылысы||Строение</span></div>
+  <h2 class="up L" style="--d:.1s">Нуклеотид 3 бөліктен тұрады||Нуклеотид состоит из 3 частей</h2>
+  <div class="abs pop" style="left:960px;top:226px;--d:2.5s"><span class="badge L">= нуклеотид||= нуклеотид</span></div>
+  <svg class="abs" style="left:100px;top:250px" width="1400" height="430" viewBox="0 0 1400 430" data-gen="nucleo"></svg>
+  <div class="plab up" style="left:320px;top:690px;--d:.5s"><b class="L" style="color:#1495ab">Фосфат||Фосфат</b><span class="L">фосфор қышқылының қалдығы||остаток фосфорной кислоты</span></div>
+  <div class="plab up" style="left:700px;top:690px;--d:.8s"><b class="L" style="color:#c46a1c">Қант||Сахар</b><span class="L">пентоза (5 көміртекті)||пентоза (5 атомов углерода)</span></div>
+  <div class="plab up" style="left:1070px;top:690px;--d:1.1s"><b class="L" style="color:var(--A)">Азотты негіз||Азотистое основание</b><span class="L">А, Г, Ц, Т немесе У||А, Г, Ц, Т или У</span></div>
+</section>
+
+<!-- 8 · Nucleoside vs nucleotide -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Абай бол||Внимание</span></div>
+  <h2 class="up L" style="--d:.1s">Нуклеозид пен нуклеотидті шатастырма!||Не путай нуклеозид и нуклеотид!</h2>
+  <svg class="abs" style="left:70px;top:250px" width="960" height="480" viewBox="0 0 960 480" data-gen="nuc2"></svg>
+  <div class="abs" style="left:1070px;top:280px;width:430px">
+    <div class="eq fr L" style="--d:1.1s">Қант + негіз =<br><b class="z">нуклеоЗид</b>||Сахар + основание =<br><b class="z">нуклеоЗид</b></div>
+    <div class="eq fr L" style="--d:1.9s">Нуклеозид + фосфаТ =<br><b>нуклеоТид</b>||Нуклеозид + фосфаТ =<br><b>нуклеоТид</b></div>
+    <div class="eq tip pop L" style="--d:2.6s"><b style="font-size:30px;color:var(--ink)">Есте сақта:</b> фосфа<u>Т</u> бар → нуклео<u>Т</u>ид||<b style="font-size:30px;color:var(--ink)">Запомни:</b> есть фосфа<u>Т</u> → нуклео<u>Т</u>ид</div>
+  </div>
+</section>
+
+<!-- 9 · Pentose -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Қант||Сахар</span></div>
+  <h2 class="up L" style="--d:.1s;max-width:760px">Пентоза — 5 көміртекті қант||Пентоза — сахар с 5 атомами углерода</h2>
+  <div class="abs row" style="left:100px;top:380px;gap:34px">
+    <div class="n5 pop" style="--d:.4s">5</div>
+    <p class="lead up L" style="--d:.6s;margin:0;width:520px">«Пенте» грекше — «бес»||«Пенте» по-гречески — «пять»</p>
+  </div>
+  <p class="abs small up L mut" style="left:100px;top:620px;width:700px;--d:.9s">Сақинада 4 көміртек пен 1 оттек бар, ал 5′ көміртек сақинаның сыртында тұрады.||В кольце 4 атома углерода и 1 кислород, а 5′ углерод находится снаружи кольца.</p>
+  <svg class="abs" style="left:860px;top:150px" width="660" height="660" viewBox="0 0 660 660" data-gen="pent"></svg>
+</section>
+
+<!-- 10 · Ribose vs deoxyribose -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+  <h2 class="up L" style="--d:.1s">Екі қант — бір ғана айырмашылық||Два сахара — одно отличие</h2>
+  <svg class="abs" style="left:100px;top:210px" width="1400" height="480" viewBox="0 0 1400 480" data-gen="sugars"></svg>
+  <div class="abs plab up" style="left:430px;top:700px;width:520px;margin-left:-260px;--d:.6s"><b class="L" style="color:#1d6fd1">Дезоксирибоза → ДНҚ||Дезоксирибоза → ДНК</b></div>
+  <div class="abs plab up" style="left:1170px;top:700px;width:520px;margin-left:-260px;--d:.8s"><b class="L" style="color:#149e5e">Рибоза → РНҚ||Рибоза → РНК</b></div>
+  <p class="abs small up L" style="left:100px;top:775px;width:1400px;text-align:center;--d:3s">«Дезокси» — «оттексіз» деген сөз: 2′ көміртекте бір О атомы жетіспейді.||«Дезокси» значит «без кислорода»: у 2′ углерода не хватает одного атома O.</p>
+</section>
+
+<!-- 11 · Names -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-book"/></svg><span class="L">Атаулар||Названия</span></div>
+  <h2 class="up L" style="--d:.1s">РНҚ мен ДНҚ атаулары қайдан шыққан?||Откуда названия РНК и ДНК?</h2>
+  <div class="abs nm" style="left:100px;right:100px;top:300px">
+    <div class="sug fl" style="background:#1fbf7a;--d:.4s">Рибоза</div>
+    <svg class="arr fd" style="--d:.8s" viewBox="0 0 70 40"><path d="M6 20h52M44 8l14 12-14 12" fill="none" stroke="#13203a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="full fd L" style="--d:1s"><b>Р</b>ибо<b>Н</b>уклеин <b>Қ</b>ышқылы||<b>Р</b>ибо<b>Н</b>уклеиновая <b>К</b>ислота</div>
+    <div class="acr pop L" style="--d:1.6s">РНҚ||РНК</div>
+  </div>
+  <div class="abs nm" style="left:100px;right:100px;top:520px">
+    <div class="sug fl" style="background:#2b8ff0;--d:2s">Дезоксирибоза</div>
+    <svg class="arr fd" style="--d:2.4s" viewBox="0 0 70 40"><path d="M6 20h52M44 8l14 12-14 12" fill="none" stroke="#13203a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="full fd L" style="--d:2.6s"><b>Д</b>езоксирибо<b>Н</b>уклеин <b>Қ</b>ышқылы||<b>Д</b>езоксирибо<b>Н</b>уклеиновая <b>К</b>ислота</div>
+    <div class="acr pop L" style="--d:3.2s">ДНҚ||ДНК</div>
+  </div>
+  <p class="abs small up L mut" style="left:100px;top:740px;--d:3.6s">Бір молекулада қанттың тек бір түрі ғана болады.||В одной молекуле бывает только один вид сахара.</p>
+</section>
+
+<!-- 12 · Alphabet -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Азотты негіздер||Азотистые основания</span></div>
+  <h2 class="up L" style="--d:.1s">Генетикалық алфавитте небәрі 5 әріп бар||В генетическом алфавите всего 5 букв</h2>
+  <div class="abs" style="left:100px;right:100px;top:310px;display:flex;justify-content:space-between">
+    <div style="text-align:center"><div class="pop" style="--d:.4s"><div class="tile tA float" style="--z:200px">А</div></div><div class="up" style="--d:.6s;margin-top:22px;font-size:34px;font-weight:900">Аденин</div></div>
+    <div style="text-align:center"><div class="pop" style="--d:.6s"><div class="tile tG float" style="--z:200px;--d:.7s">Г</div></div><div class="up" style="--d:.8s;margin-top:22px;font-size:34px;font-weight:900">Гуанин</div></div>
+    <div style="text-align:center"><div class="pop" style="--d:.8s"><div class="tile tC float" style="--z:200px;--d:.2s">Ц</div></div><div class="up" style="--d:1s;margin-top:22px;font-size:34px;font-weight:900">Цитозин</div></div>
+    <div style="text-align:center"><div class="pop" style="--d:1s"><div class="tile tT float" style="--z:200px;--d:1s">Т</div></div><div class="up" style="--d:1.2s;margin-top:22px;font-size:34px;font-weight:900">Тимин</div></div>
+    <div style="text-align:center"><div class="pop" style="--d:1.2s"><div class="tile tU float" style="--z:200px;--d:.5s">У</div></div><div class="up" style="--d:1.4s;margin-top:22px;font-size:34px;font-weight:900">Урацил</div></div>
+  </div>
+  <p class="abs small up L mut" style="left:100px;top:680px;width:1400px;--d:1.8s">Бұлар — азотты негіздер: құрамында азот атомдары бар сақиналар (гетероциклдер). Осы әріптермен бүкіл тірі әлем «жазылған».||Это азотистые основания — кольца, в которых есть атомы азота (гетероциклы). Этими буквами «написан» весь живой мир.</p>
+</section>
+
+<!-- 13 · Purines vs pyrimidines -->
+<section class="s" style="--sb:linear-gradient(90deg,#edf3ff 0 50%,#fff5e8 50% 100%)">
+  <div class="pill up" style="background:#fff"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Екі топ||Две группы</span></div>
+  <h2 class="up L" style="--d:.1s">Азотты негіздердің 2 тобы||Две группы оснований</h2>
+  <div class="pp" style="left:100px">
+    <h3 class="fl L" style="--d:.3s;color:var(--A)">Пуриндер||Пурины</h3>
+    <p class="small up L mut" style="--d:.5s">2 сақина — «үлкендер»||2 кольца — «крупные»</p>
+    <svg width="520" height="260" viewBox="0 0 600 300" data-gen="pur"></svg>
+    <div class="row"><div class="pop" style="--d:1.8s"><div class="tile tA" style="--z:100px">А</div></div><div class="pop" style="--d:2s"><div class="tile tG" style="--z:100px">Г</div></div></div>
+  </div>
+  <div class="pp" style="left:900px">
+    <h3 class="fr L" style="--d:.3s;color:var(--T)">Пиримидиндер||Пиримидины</h3>
+    <p class="small up L mut" style="--d:.5s">1 сақина — «кішілер»||1 кольцо — «маленькие»</p>
+    <svg width="520" height="260" viewBox="0 0 600 300" data-gen="pyr"></svg>
+    <div class="row"><div class="pop" style="--d:2.2s"><div class="tile tC" style="--z:100px">Ц</div></div><div class="pop" style="--d:2.4s"><div class="tile tT" style="--z:100px">Т</div></div><div class="pop" style="--d:2.6s"><div class="tile tU" style="--z:100px">У</div></div></div>
+  </div>
+  <div class="band up L" style="top:782px;--d:3s">Есте сақта: <b>«АГ»</b> — пуриндер, <b>«ЦТУ»</b> — пиримидиндер||Запомни: <b>«АГ»</b> — пурины, <b>«ЦТУ»</b> — пиримидины</div>
+</section>
+
+<!-- 14 · Thymine vs uracil -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+  <h2 class="up L" style="--d:.1s">Тимин = урацил + CH₃||Тимин = урацил + CH₃</h2>
+  <svg class="abs" style="left:100px;top:220px" width="1400" height="420" viewBox="0 0 1400 420" data-gen="tu"></svg>
+  <div class="abs plab up" style="left:380px;top:648px;width:520px;margin-left:-260px;--d:.4s"><b class="L" style="color:var(--U)">Урацил · <span style="white-space:nowrap">РНҚ-да</span>||Урацил · в РНК</b></div>
+  <div class="abs plab up" style="left:1220px;top:648px;width:520px;margin-left:-260px;--d:2.6s"><b class="L" style="color:var(--T)">Тимин · <span style="white-space:nowrap">ДНҚ-да</span>||Тимин · в ДНК</b></div>
+  <div class="why up L" style="--d:3s"><b>Неге <span style="white-space:nowrap">ДНҚ-да</span> урацил емес, тимин?</b> Цитозин кейде өздігінен урацилге айналып кетеді. <span style="white-space:nowrap">ДНҚ-да</span> тимин болғандықтан, жасуша мұндай «қатені» бірден табады.||<b>Почему в ДНК тимин, а не урацил?</b> Цитозин иногда сам превращается в урацил. Раз в ДНК тимин, клетка сразу замечает такую «опечатку».</div>
+</section>
+
+<!-- 15 · Who lives where -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Салыстыр||Сравни</span></div>
+  <h2 class="up L" style="--d:.1s">Қай негіз қайда кездеседі?||Какое основание где встречается?</h2>
+  <div class="pan fl" style="left:100px;background:#edf3ff;--d:.3s">
+    <div class="disp" style="color:var(--A)"><span class="L">ДНҚ||ДНК</span></div>
+    <div class="row" style="margin-top:44px;gap:20px">
+      <div class="tile tA" style="--z:130px">А</div><div class="tile tG" style="--z:130px">Г</div><div class="tile tC" style="--z:130px">Ц</div><div class="tile tT" style="--z:130px">Т</div>
+    </div>
+    <p class="small L mut" style="margin-top:34px">Тимин — тек <span style="white-space:nowrap">ДНҚ-да</span>||Тимин — только в ДНК</p>
+  </div>
+  <div class="pan fr" style="left:840px;background:#f4efff;--d:.6s">
+    <div class="disp" style="color:var(--U)"><span class="L">РНҚ||РНК</span></div>
+    <div class="row" style="margin-top:44px;gap:20px">
+      <div class="tile tA" style="--z:130px">А</div><div class="tile tG" style="--z:130px">Г</div><div class="tile tC" style="--z:130px">Ц</div>
+      <div class="flip"><div><div class="tile tT" style="--z:130px">Т</div><div class="tile tU back" style="--z:130px">У</div></div></div>
+    </div>
+    <p class="small L mut" style="margin-top:34px">Урацил — тек <span style="white-space:nowrap">РНҚ-да</span>||Урацил — только в РНК</p>
+  </div>
+  <p class="abs lead up L" style="left:100px;top:740px;--d:2.3s">А, Г, Ц — екеуінде де бар.||А, Г, Ц — есть в обеих.</p>
+</section>
+
+<!-- 16 · Shapes -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Пішіні||Форма</span></div>
+  <h2 class="up L" style="--d:.1s;font-size:46px">ДНҚ — қос спираль, РНҚ — бір тізбек||ДНК — двойная спираль, РНК — одна цепь</h2>
+  <svg class="abs hx fd" style="left:150px;top:200px;--d:.3s" width="480" height="560" viewBox="0 0 480 560" data-hx='{"o":"v","a":120,"n":16,"tw":0.55,"sp":0.9,"w":14,"r":10,"pad":10}'></svg>
+  <svg class="abs fd" style="left:930px;top:200px;--d:.6s" width="420" height="560" viewBox="0 0 420 560" data-wave='{"o":"v","a":70,"k":0.012,"sp":1.4,"seq":"АУГГЦАУЦГ","z":56,"pad":36}'></svg>
+  <div class="abs plab up" style="left:390px;top:770px;width:560px;margin-left:-280px;--d:.8s"><b class="L" style="color:var(--A)">2 тізбек · ұзын, тұрақты||2 цепи · длинная, стабильная</b></div>
+  <div class="abs plab up" style="left:1140px;top:770px;width:560px;margin-left:-280px;--d:1s"><b class="L" style="color:var(--U)">1 тізбек · қысқа, «бір реттік»||1 цепь · короткая, «одноразовая»</b></div>
+</section>
+
+<!-- 17 · Complementarity -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-star"/></svg><span class="L">Басты ереже||Главное правило</span></div>
+  <h2 class="up L" style="--d:.1s">Әр негіздің өз жұбы бар||У каждого основания своя пара</h2>
+  <svg class="abs" style="left:100px;top:235px" width="1400" height="440" viewBox="0 0 1400 440" data-gen="puz"></svg>
+  <p class="abs small up L" style="left:100px;top:700px;width:1400px;--d:2.6s">Бұл — <b class="bl">комплементарлық</b> (бір-біріне сай келу). Пурин (үлкен) әрқашан пиримидинмен (кіші) жұптасады, сондықтан ДНҚ «баспалдағының» ені бәрінде бірдей ≈ 2 нм.||Это — <b class="bl">комплементарность</b> (взаимное соответствие). Пурин (большой) всегда в паре с пиримидином (маленьким), поэтому «лестница» ДНК везде одной ширины ≈ 2 нм.</p>
+</section>
+
+<!-- 18 · Hydrogen bonds -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Байланыс||Связь</span></div>
+  <h2 class="up L" style="--d:.1s;max-width:680px">Жұптарды не ұстап тұрады?||Что удерживает пары?</h2>
+  <p class="lead up L" style="--d:.3s;color:var(--blue)">Сутектік байланыстар||Водородные связи</p>
+  <div style="width:640px">
+    <div class="pair fl" style="--d:1.2s"><span class="disp"><b class="A">А</b>=<b class="T">Т</b></span><span class="L">2 байланыс||2 связи</span></div>
+    <div class="pair fl" style="--d:1.8s"><span class="disp"><b class="G">Г</b>≡<b class="C">Ц</b></span><span class="L">3 байланыс||3 связи</span></div>
+  </div>
+  <p class="small up L mut" style="--d:2.6s;margin-top:24px;width:640px">Байланыс көп болса — жұп берік. Сондықтан Г–Ц жұбы А–Т жұбынан берігірек.||Чем больше связей, тем пара прочнее. Поэтому пара Г–Ц прочнее, чем А–Т.</p>
+  <svg class="abs" style="left:780px;top:170px" width="760" height="640" viewBox="0 0 760 640" data-gen="hb"></svg>
+</section>
+
+<!-- 19 · Zipper -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+  <h2 class="up L" style="--d:.1s">ДНҚ — сыдырма (молния) сияқты||ДНК — как застёжка-молния</h2>
+  <p class="lead up L mut" style="--d:.3s;font-size:34px;max-width:1300px">Сутектік байланыстар әлсіз, сондықтан жасуша бөлінер алдында екі тізбек оңай ажырайды. Сыдырманы фермент (геликаза) ашады.||Водородные связи слабые, поэтому перед делением клетки две цепи легко расходятся. «Расстёгивает» их фермент (геликаза).</p>
+  <svg class="abs" style="left:100px;top:420px" width="1400" height="440" viewBox="0 0 1400 440" data-gen="zip"></svg>
+</section>
+
+<!-- 20 · Heat / PCR -->
+<section class="s">
+  <div class="abs" style="left:0;top:0;width:470px;height:900px;background:#f0505f"></div>
+  <div class="abs big" style="left:0;top:60px;width:470px;text-align:center;font-size:110px;color:#fff"><span data-count="95" data-from="37" data-raw>95</span>°C</div>
+  <svg class="abs" style="left:85px;top:200px" width="300" height="680" viewBox="0 0 300 680" data-gen="therm"></svg>
+  <div class="abs" style="left:550px;top:64px;width:960px">
+    <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+    <h2 class="up L" style="--d:.1s">95 °C-та ДНҚ «балқиды»||При 95 °C ДНК «плавится»</h2>
+    <p class="lead up L" style="--d:.3s;font-size:34px">Екі тізбек бір-бірінен ажырайды. Алдымен А–Т жұптары ажырайды: олардың байланысы аз (2 < 3).||Две цепи расходятся. Первыми расходятся пары А–Т: у них меньше связей (2 < 3).</p>
+    <p class="small up L mut" style="--d:.5s;margin-top:14px">ПТР-тест (мысалы, COVID-19 анализі) дәл осы құбылысқа негізделген.||На этом явлении основан ПЦР-тест (например, анализ на COVID-19).</p>
+  </div>
+  <svg class="abs" style="left:550px;top:500px" width="960" height="330" viewBox="0 0 960 330" data-gen="heat"></svg>
+</section>
+
+<!-- 21 · Worked example (steps) -->
+<section class="s" data-steps="2">
+  <div class="pill up"><svg class="ic"><use href="#i-q"/></svg><span class="L">Есеп||Задача</span></div>
+  <h2 class="up L" style="--d:.1s">Неше сутектік байланыс бар?||Сколько водородных связей?</h2>
+  <p class="lead up L mut" style="--d:.2s;font-size:34px">ДНҚ тізбегі: А–Г–Ц–А–А. Екінші тізбекті құр да, байланыстарды сана.||Цепь ДНК: А–Г–Ц–А–А. Построй вторую цепь и посчитай связи.</p>
+  <div class="ex" data-gen="ex"></div>
+  <div class="abs" style="left:1130px;top:420px" data-s="2">
+    <div class="big" style="font-size:150px;color:var(--blue)">= 12</div>
+    <p class="small L mut" style="margin-top:14px">сутектік байланыс||водородных связей</p>
+  </div>
+  <p class="abs small L mut" style="left:1130px;top:470px;width:380px" data-h="2"><kbd>→</kbd> <span class="L">келесі қадам||следующий шаг</span></p>
+</section>
+
+<!-- 22 · Chargaff (steps) -->
+<section class="s" data-steps="2">
+  <div class="pill up"><svg class="ic"><use href="#i-q"/></svg><span class="L">Есеп||Задача</span></div>
+  <h2 class="up L" style="--d:.1s">Чаргафф ережесі||Правило Чаргаффа</h2>
+  <div class="abs" style="left:100px;top:250px;width:740px">
+    <div class="big up" style="font-size:76px;--d:.3s"><b class="A">А</b> = <b class="T">Т</b>,&nbsp; <b class="G">Г</b> = <b class="C">Ц</b></div>
+    <p class="small up L mut" style="--d:.5s;margin-top:16px"><span style="white-space:nowrap">ДНҚ-да</span> аденин қанша болса, тимин де сонша. Гуанин мен цитозин де солай.||Сколько в ДНК аденина, столько и тимина. С гуанином и цитозином так же.</p>
+    <p class="lead up L" style="--d:.8s">Есеп: <span style="white-space:nowrap">ДНҚ-да</span> аденин — 30%. Қалғандары қанша?||Задача: в ДНК 30% аденина. Сколько остальных?</p>
+    <div class="calc" data-s="1"><b class="T">Т</b> = <b class="A">А</b> = 30%</div>
+    <div class="calc" data-s="2"><b class="G">Г</b> + <b class="C">Ц</b> = 100 − 60 = 40% → <b class="G">Г</b> = <b class="C">Ц</b> = 20%</div>
+  </div>
+  <div class="bars">
+    <div class="bar bA" style="--c:var(--A)"><div class="v">30%</div><div class="col"><div class="fill"></div></div><div class="tile tA" style="--z:90px">А</div></div>
+    <div class="bar bT" style="--c:var(--T)"><div class="v stack"><span data-h="1">?</span><span data-s="1">30%</span></div><div class="col"><div class="fill"></div></div><div class="tile tT" style="--z:90px">Т</div></div>
+    <div class="bar bG" style="--c:var(--G)"><div class="v stack"><span data-h="2">?</span><span data-s="2">20%</span></div><div class="col"><div class="fill"></div></div><div class="tile tG" style="--z:90px">Г</div></div>
+    <div class="bar bC" style="--c:var(--C)"><div class="v stack"><span data-h="2">?</span><span data-s="2" style="--i:1">20%</span></div><div class="col"><div class="fill"></div></div><div class="tile tC" style="--z:90px">Ц</div></div>
+  </div>
+</section>
+
+<!-- 23 · 1953 -->
+<section class="s">
+  <div class="film fd" style="--d:.1s"><svg width="560" height="560" viewBox="0 0 560 560" data-gen="ph51"></svg><p class="small L" style="color:#cfd6e6;text-align:center;margin-top:16px;font-size:24px">«51-сурет», 1952 · Розалинд Франклин||«Фото 51», 1952 · Розалинд Франклин</p></div>
+  <div class="abs" style="left:740px;top:64px;width:760px">
+    <div class="pill up"><svg class="ic"><use href="#i-book"/></svg><span class="L">Тарих||История</span></div>
+    <h2 class="up L" style="--d:.1s">1953 жыл: қос спираль ашылды||1953 год: открыта двойная спираль</h2>
+    <p class="lead up L" style="--d:.3s;font-size:34px">Джеймс Уотсон мен Фрэнсис Крик ДНҚ моделін құрастырды.||Джеймс Уотсон и Фрэнсис Крик построили модель ДНК.</p>
+    <p class="small up L mut" style="--d:.5s;margin-top:14px">Кілт — Розалинд Франклиннің рентген суреті. Ортасындағы «Х» — спиральдың белгісі.||Ключом стал рентгеновский снимок Розалинд Франклин. «Х» в центре — признак спирали.</p>
+    <div class="tl">
+      <div class="up L" style="--d:.9s"><b>1869</b>Мишер «нуклеинді» тапты||<b>1869</b>Мишер открыл «нуклеин»</div>
+      <div class="up L" style="--d:1.1s"><b>1953</b>Қос спираль моделі||<b>1953</b>Модель двойной спирали</div>
+      <div class="up L" style="--d:1.3s"><b>1962</b>Нобель сыйлығы: Уотсон, Крик, Уилкинс||<b>1962</b>Нобелевская премия: Уотсон, Крик, Уилкинс</div>
+    </div>
+    <p class="small up L mut" style="--d:1.6s;margin-top:22px;font-size:24px">Франклин 1958 жылы қайтыс болды, ал Нобель сыйлығы қайтыс болғандарға берілмейді.||Франклин умерла в 1958 году, а Нобелевскую премию посмертно не вручают.</p>
+  </div>
+</section>
+
+<!-- 24 · 99.9 % -->
+<section class="s fb">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+  <div class="abs big" style="left:96px;top:160px;font-size:150px"><span data-count="99.9" data-dec="1">99,9</span>%</div>
+  <p class="abs lead up L" style="left:100px;top:330px;width:640px;--d:.4s">Кез келген екі адамның <span style="white-space:nowrap">ДНҚ-сы</span> 99,9% бірдей!||ДНК любых двух людей совпадает на 99,9%!</p>
+  <p class="abs small up L mut" style="left:100px;top:480px;width:620px;--d:.7s">Айырмашылық — небәрі 0,1%. Бірақ бұл ~3 миллион әріп! Сондықтан бәріміз әртүрліміз.||Разница — всего 0,1%. Но это ~3 миллиона букв! Поэтому мы все разные.</p>
+  <div class="g1000" data-gen="grid"></div>
+  <div class="abs leg up" style="left:800px;top:680px;--d:2.4s"><i></i><span class="L">1 шаршы = 1000-нан 1 бөлік = 0,1%||1 квадратик = 1 из 1000 = 0,1%</span></div>
+</section>
+
+<!-- 25 · Typing the genome -->
+<section class="s fg">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+  <h2 class="up L" style="--d:.1s">Геномыңды қолмен терсең...||Если набирать свой геном вручную...</h2>
+  <p class="lead up L mut" style="--d:.3s">секундына 1 әріптен, күндіз-түні тоқтамай||по 1 букве в секунду, днём и ночью без остановки</p>
+  <div class="abs big" style="left:96px;top:390px;font-size:180px">≈ <span data-count="98" data-raw>98</span><span class="L" style="font-size:90px"> жыл|| лет</span></div>
+  <p class="abs small up L mut" style="left:100px;top:600px;--d:.8s">Адам геномында ~3,1 миллиард әріп бар.||В геноме человека ~3,1 миллиарда букв.</p>
+  <div class="tick" data-gen="tick"></div>
+</section>
+
+<!-- 26 · DNA storage -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-bulb"/></svg><span class="L">Қызықты факт||Интересный факт</span></div>
+  <h2 class="up L" style="--d:.1s">ДНҚ — ең сыйымды «флешка»||ДНК — самая ёмкая «флешка»</h2>
+  <svg class="abs pop" style="left:120px;top:250px;--d:.3s" width="210" height="385" viewBox="0 0 240 440" data-gen="tube"></svg>
+  <div class="abs big fd" style="left:390px;top:370px;font-size:120px;--d:.6s;color:var(--blue)">=</div>
+  <svg class="abs" style="left:560px;top:255px" width="660" height="382" viewBox="0 0 760 440" data-gen="racks"></svg>
+  <div class="abs" style="left:110px;top:680px;width:1400px">
+    <div class="disp" style="font-size:58px;font-weight:800"><span data-count="215000000" data-delay=".4">215 000 000</span> <span class="L">ГБ||ГБ</span></div>
+    <p class="small up L mut" style="--d:1.2s;margin-top:10px">1 грамм <span style="white-space:nowrap">ДНҚ-ға</span> сыяды. Бұл ≈ 50 миллион HD фильм! 2017 жылы ғалымдар <span style="white-space:nowrap">ДНҚ-ға</span> фильм мен бағдарлама жазып, кейін қатесіз оқып алды.||Столько помещается в 1 грамм ДНК — это ≈ 50 миллионов HD-фильмов! В 2017 году учёные записали в ДНК фильм и программу и прочитали без ошибок.</p>
+  </div>
+</section>
+
+<!-- 27 · Roles -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Биологиялық маңызы||Биологическое значение</span></div>
+  <h2 class="up L" style="--d:.1s">ДНҚ мен РНҚ не істейді?||Что делают ДНК и РНК?</h2>
+  <div class="card fl" style="left:100px;background:#edf3ff;--d:.3s">
+    <svg width="588" height="250" viewBox="0 0 520 250" data-gen="shelf"></svg>
+    <h3 class="L" style="color:var(--blue)">ДНҚ — мұрағат||ДНК — архив</h3>
+    <ul><li class="L">Барлық тұқым қуалайтын ақпаратты сақтайды||Хранит всю наследственную информацию</li><li class="L">Нәруыз синтезіне тікелей қатыспайды||В синтезе белка напрямую не участвует</li></ul>
+  </div>
+  <div class="card fr" style="left:840px;background:#f4efff;--d:.6s">
+    <svg width="588" height="250" viewBox="0 0 520 250" data-gen="mail"></svg>
+    <h3 class="L" style="color:#5b3fd6">РНҚ — байланыстырушы||РНК — связной</h3>
+    <ul><li class="L"><span style="white-space:nowrap">ДНҚ-дағы</span> ақпаратты нәруызға айналдырады||Превращает информацию из ДНК в белок</li><li class="L">Қызметіне қарай 3 түрге бөлінеді →||По функции делится на 3 вида →</li></ul>
+  </div>
+</section>
+
+<!-- 28 · Three RNA -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">РНҚ түрлері||Виды РНК</span></div>
+  <h2 class="up L" style="--d:.1s"><span style="white-space:nowrap">РНҚ-ның</span> 3 түрі||3 вида РНК</h2>
+  <div class="rc up" style="left:100px;--d:.3s">
+    <svg width="380" height="240" viewBox="0 0 380 240" data-wave='{"o":"h","a":30,"k":0.022,"sp":2,"seq":"АУГЦЦГ","z":46,"pad":30}'></svg>
+    <h3 class="L">м-РНҚ||м-РНК</h3><div class="sub L">ақпараттық, матрицалық||информационная (и-РНК), матричная</div>
+    <div class="nick L">Хабаршы||Курьер</div>
+    <p class="L"><span style="white-space:nowrap">ДНҚ-дағы</span> ақпараттың көшірмесін рибосомаға жеткізеді||Доставляет копию информации из ДНК к рибосоме</p>
+  </div>
+  <div class="rc up" style="left:580px;--d:.6s">
+    <svg width="380" height="240" viewBox="0 0 380 240" data-gen="trna"></svg>
+    <h3 class="L">т-РНҚ||т-РНК</h3><div class="sub L">тасымалдаушы||транспортная</div>
+    <div class="nick L">Тасушы||Носильщик</div>
+    <p class="L">Аминқышқылдарын рибосомаға тасиды||Переносит аминокислоты к рибосоме</p>
+  </div>
+  <div class="rc up" style="left:1060px;--d:.9s">
+    <svg width="380" height="240" viewBox="0 0 380 240" data-gen="ribo"></svg>
+    <h3 class="L">р-РНҚ||р-РНК</h3><div class="sub L">рибосомалық||рибосомная</div>
+    <div class="nick L">Құрастырушы||Сборщик</div>
+    <p class="L">Рибосоманы құрайды, нәруыз синтезіне тікелей қатысады||Входит в состав рибосомы, напрямую участвует в синтезе белка</p>
+  </div>
+</section>
+
+<!-- 29 · Protein factory -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-dna"/></svg><span class="L">Анимация||Анимация</span></div>
+  <h2 class="up L" style="--d:.1s">Нәруыз қалай жасалады?||Как собирается белок?</h2>
+  <div class="abs flow" style="left:100px;top:206px">
+    <span class="pop L" style="background:var(--A);--d:.4s">ДНҚ||ДНК</span>
+    <svg class="fd" style="--d:.7s" viewBox="0 0 44 30"><path d="M4 15h30M24 5l10 10-10 10" fill="none" stroke="#13203a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="pop L" style="background:var(--U);--d:.9s">м-РНҚ||м-РНК</span>
+    <svg class="fd" style="--d:1.2s" viewBox="0 0 44 30"><path d="M4 15h30M24 5l10 10-10 10" fill="none" stroke="#13203a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="pop L" style="background:#e85d2c;--d:1.4s">Нәруыз||Белок</span>
+  </div>
+  <svg class="abs fd" style="left:60px;top:290px;--d:.2s" width="1480" height="530" viewBox="0 50 1480 530" data-gen="fac"></svg>
+</section>
+
+<!-- 30 · Summary -->
+<section class="s">
+  <div class="pill up"><svg class="ic"><use href="#i-star"/></svg><span class="L">Қорытынды||Итог</span></div>
+  <h2 class="up L" style="--d:.1s">ДНҚ мен РНҚ: басты айырмашылықтар||ДНК и РНК: главные отличия</h2>
+  <div class="tbl">
+    <div class="fd" style="--d:.2s"></div><div class="h d fd L" style="--d:.2s;color:var(--A)">ДНҚ||ДНК</div><div class="h r fd L" style="--d:.2s;color:var(--U)">РНҚ||РНК</div>
+    <div class="k up L" style="--d:.5s">Қант||Сахар</div><div class="d up" style="--d:.5s">Дезоксирибоза</div><div class="r up" style="--d:.5s">Рибоза</div>
+    <div class="k up L" style="--d:.8s">Негіздер||Основания</div><div class="d up" style="--d:.8s"><b class="A">А</b>, <b class="G">Г</b>, <b class="C">Ц</b>, <b class="T">Т</b></div><div class="r up" style="--d:.8s"><b class="A">А</b>, <b class="G">Г</b>, <b class="C">Ц</b>, <b class="U">У</b></div>
+    <div class="k up L" style="--d:1.1s">Тізбек||Цепи</div><div class="d up L" style="--d:1.1s">2 (қос спираль)||2 (двойная спираль)</div><div class="r up" style="--d:1.1s">1</div>
+    <div class="k up L" style="--d:1.4s">Қызметі||Функция</div><div class="d up L" style="--d:1.4s">Ақпаратты сақтайды||Хранит информацию</div><div class="r up L" style="--d:1.4s">Ақпаратты жеткізеді, нәруыз жинайды||Передаёт информацию, собирает белок</div>
+    <div class="k up L" style="--d:1.7s">Мономері||Мономер</div><div class="sp up L" style="--d:1.7s">нуклеотид = фосфат + қант + азотты негіз||нуклеотид = фосфат + сахар + азотистое основание</div>
+  </div>
+</section>
+
+<!-- 31 · Quiz -->
+<section class="s" data-name="quiz">
+  <div class="pill up"><svg class="ic"><use href="#i-q"/></svg><span class="L">Квиз||Квиз</span></div>
+  <h2 class="up L" style="--d:.1s">Өзіңді тексер!||Проверь себя!</h2>
+  <div id="quiz"></div>
+</section>
+
+<!-- 32 · Game -->
+<section class="s" data-name="game">
+  <div class="pill up"><svg class="ic"><use href="#i-star"/></svg><span class="L">Ойын||Игра</span></div>
+  <h2 class="up L" style="--d:.1s">Жұбын тап: екінші тізбекті құрастыр!||Найди пару: собери вторую цепь!</h2>
+  <div id="game"></div>
+</section>
+
+<!-- 33 · End -->
+<section class="s">
+  <h1 class="up L" style="--d:.1s;margin-top:60px">Рақмет!||Спасибо!</h1>
+  <p class="lead up L mut" style="--d:.3s">Сұрақтарың бар ма?||Есть вопросы?</p>
+  <div class="ft" style="left:1170px;top:90px;transform:rotate(-8deg)"><div class="pop" style="--d:.5s"><div class="tile tA float" style="--z:120px">А</div></div></div>
+  <div class="ft" style="left:1340px;top:150px;transform:rotate(9deg)"><div class="pop" style="--d:.7s"><div class="tile tU float" style="--z:120px;--d:.6s">У</div></div></div>
+  <div class="ft" style="left:1230px;top:280px;transform:rotate(6deg)"><div class="pop" style="--d:.9s"><div class="tile tG float" style="--z:120px;--d:1.1s">Г</div></div></div>
+  <div class="ft" style="left:1400px;top:325px;transform:rotate(-10deg)"><div class="pop" style="--d:1.1s"><div class="tile tC float" style="--z:120px;--d:.3s">Ц</div></div></div>
+  <p class="small up L" style="--d:.6s;margin-top:30px;font-size:34px"><b class="A">ДНҚ</b> — сақтайды, <b class="U">РНҚ</b> — орындайды.||<b class="A">ДНК</b> хранит, <b class="U">РНК</b> исполняет.</p>
+  <svg class="abs hx" style="left:0;top:520px" width="1600" height="360" viewBox="0 0 1600 360" data-hx='{"a":120,"n":31,"tw":0.48,"sp":0.8,"w":14,"r":10,"pad":-30,"seed":5}'></svg>
+</section>
+
+</div>
+
+<nav id="bar" aria-label="Навигация">
+  <button id="bp" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span id="num">1 / 33</span>
+  <button id="bn" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="lg"><button data-l="kk" aria-pressed="true">ҚАЗ</button><button data-l="ru" aria-pressed="false">РУС</button></div>
+  <button id="fs" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<div id="prog"><i></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gP" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8ff0ff"/><stop offset="1" stop-color="#1397b0"/></radialGradient>
+    <radialGradient id="gNuc" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#efeaff"/><stop offset="1" stop-color="#c7bcff"/></radialGradient>
+    <radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7c2"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1f"/></radialGradient>
+    <radialGradient id="gEarth" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7cd3ff"/><stop offset="1" stop-color="#1b54c9"/></radialGradient>
+    <radialGradient id="gBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f6ff8f"/><stop offset=".6" stop-color="#cde22a"/><stop offset="1" stop-color="#97ac0e"/></radialGradient>
+    <radialGradient id="gPh" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#4a4a52"/><stop offset=".7" stop-color="#18181c"/><stop offset="1" stop-color="#050506"/></radialGradient>
+    <linearGradient id="gLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#5aa8ee"/></linearGradient>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12s10 3 10 6M8.5 7h7M8.5 17h7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 4M12 17.6v.1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  </defs>
+</svg>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=(q,r=document)=>r.querySelector(q);
+const $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const r1=v=>Math.round(v*10)/10;
+const poly=(cx,cy,R,n,st)=>Array.from({length:n},(_,k)=>{const a=(st+k*360/n)*Math.PI/180;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+const pts=a=>a.map(p=>r1(p[0])+','+r1(p[1])).join(' ');
+const BC={'А':'A','Т':'T','Г':'G','Ц':'C','У':'U'};
+const DARK={A:'#1b5fc4',T:'#b86400',G:'#13804f',C:'#c42b50',U:'#6d3fc0'};
+const pur=(cx,cy,r)=>{const px=cx-r*.866-r*.688;return {h:poly(cx,cy,r,6,-90),p:poly(px,cy,r*.8507,5,-36),px}};
+const atom=(x,y,t,o={})=>{const r=o.r||22,fs=o.fs||Math.round(r*1.05),fill=o.fill||'#13203a',col=o.col||'#fff';
+  const inner=`<circle r="${r}" fill="${fill}"${o.stroke?` stroke="${o.stroke}" stroke-width="3"`:''}/><text y="${r1(fs*.36)}" text-anchor="middle" font-size="${fs}" fill="${col}">${t}</text>`;
+  return `<g transform="translate(${r1(x)} ${r1(y)})">${o.cls?`<g class="${o.cls}" style="--d:${o.d||0}s">${inner}</g>`:inner}</g>`};
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const line=(a,b,cls='bd',st='')=>`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" class="${cls}"${st?` style="${st}"`:''}/>`;
+
+const G={};
+G.zoom=el=>{const cy=210;let s='';
+  [[175,158,262,525],[560,218,282,875],[901,121,169,1225]].forEach((z,i)=>{s+=`<g class="fd" style="--d:${.75+i*.5}s"><line x1="${z[0]}" y1="${z[1]}" x2="${z[3]}" y2="${cy-150}" class="zl"/><line x1="${z[0]}" y1="${z[2]}" x2="${z[3]}" y2="${cy+150}" class="zl"/></g>`});
+  s+=`<g class="pop" style="--d:.3s"><circle cx="175" cy="${cy}" r="150" fill="#fff1e4" stroke="#ffb27a" stroke-width="6"/>`;
+  [[95,150,-30],[262,282,20],[105,288,40],[258,132,-50]].forEach(([x,y,a])=>s+=`<ellipse cx="${x}" cy="${y}" rx="30" ry="14" transform="rotate(${a} ${x} ${y})" fill="#ffd2a6" stroke="#f08a3c" stroke-width="4"/>`);
+  s+=`<path d="M205 262 q15 -18 30 0 t30 0 M90 215 q12 -14 24 0 t24 0" fill="none" stroke="#f7b98a" stroke-width="5" stroke-linecap="round"/>`;
+  for(let k=0;k<12;k++){const a=rnd()*6.28,d=75+rnd()*55;s+=`<circle cx="${r1(175+d*Math.cos(a))}" cy="${r1(cy+d*Math.sin(a))}" r="4" fill="#f0a060"/>`}
+  s+=`<circle cx="175" cy="${cy}" r="52" fill="url(#gNuc)" stroke="#7c6cf0" stroke-width="5"/><circle cx="188" cy="198" r="14" fill="#a99cf5"/><circle cx="175" cy="${cy}" r="64" fill="none" stroke="#7c6cf0" stroke-width="3" stroke-dasharray="6 9" class="spin"/></g>`;
+  s+=`<g class="pop" style="--d:.8s"><circle cx="525" cy="${cy}" r="150" fill="#f1edff" stroke="#7c6cf0" stroke-width="10" stroke-dasharray="70 12"/>`;
+  for(let k=0;k<8;k++){const a=rnd()*6.28,d=rnd()*85;let p=`M${r1(525+d*Math.cos(a))} ${r1(cy+d*Math.sin(a))}`;for(let j=0;j<3;j++)p+=` q${r1(rnd()*80-40)} ${r1(rnd()*80-40)} ${r1(rnd()*60-30)} ${r1(rnd()*60-30)}`;s+=`<path d="${p}" fill="none" stroke="#b9adf8" stroke-width="5" stroke-linecap="round"/>`}
+  s+=`<g transform="translate(560 250)"><rect x="-8" y="-34" width="16" height="68" rx="8" fill="#5b3fd6" transform="rotate(22)"/><rect x="-8" y="-34" width="16" height="68" rx="8" fill="#5b3fd6" transform="rotate(-22)"/></g><circle cx="560" cy="250" r="44" fill="none" stroke="#5b3fd6" stroke-width="3" stroke-dasharray="6 9" class="spin"/></g>`;
+  s+=`<g class="pop" style="--d:1.3s"><circle cx="875" cy="${cy}" r="150" fill="#f5f2ff" stroke="#cfc6fb" stroke-width="5"/><g transform="translate(875 ${cy})">`+[22,-22].map(a=>`<g transform="rotate(${a})"><rect x="-30" y="-122" width="60" height="244" rx="30" fill="#6b4de6"/>${[-92,-58,58,92].map(y=>`<rect x="-30" y="${y-5}" width="60" height="10" fill="#fff" opacity=".28"/>`).join('')}<rect x="-20" y="-104" width="8" height="80" rx="4" fill="#fff" opacity=".35"/></g>`).join('')+`<circle r="18" fill="#4a33b8"/></g><circle cx="901" cy="145" r="26" fill="none" stroke="#5b3fd6" stroke-width="3" stroke-dasharray="6 9" class="spin"/></g>`;
+  s+=`<g class="pop" style="--d:1.8s"><circle cx="1225" cy="${cy}" r="150" fill="#eef4ff" stroke="#9cc0ff" stroke-width="5"/><clipPath id="cz"><circle cx="1225" cy="${cy}" r="145"/></clipPath><g clip-path="url(#cz)"><svg class="hx" x="1075" y="60" width="300" height="300" viewBox="0 0 300 300" data-hx='{"o":"v","a":64,"n":12,"tw":0.6,"sp":1.3,"w":11,"r":8,"pad":-10}'></svg></g></g>`;
+  ['Жасуша||Клетка','Ядро||Ядро','Хромосома||Хромосома','ДНҚ||ДНК'].forEach((t,i)=>s+=`<text class="L lbl fd" style="--d:${.5+i*.5}s" x="${175+i*350}" y="436" text-anchor="middle">${t}</text>`);
+  el.innerHTML=s};
+
+G.ball=el=>{let s='',p='M330 200';
+  for(let x=330;x<=1560;x+=10){const y=200+Math.sin(x/38)*36*Math.sin(x/170)+Math.sin(x/13)*6;p+=` L${x} ${r1(y)}`}
+  s+=`<path d="${p}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="dr" style="--d:.9s;animation-duration:3.2s"/>`;
+  s+=`<g class="fd" style="--d:1s"><line x1="330" y1="330" x2="1560" y2="330" stroke="rgba(255,255,255,.5)" stroke-width="3"/>`;
+  for(let k=0;k<=10;k++){const x=330+k*123;s+=`<line x1="${x}" y1="${k%5?322:312}" x2="${x}" y2="338" stroke="rgba(255,255,255,.7)" stroke-width="3"/>`}
+  s+=`<text x="330" y="378" text-anchor="middle" font-size="26" fill="#fff">0</text><text x="945" y="378" text-anchor="middle" font-size="26" fill="#fff">1 м</text><text x="1560" y="378" text-anchor="middle" font-size="26" fill="#fff">2 м</text></g>`;
+  s+=`<g class="pop" style="--d:.3s"><circle cx="210" cy="200" r="125" fill="url(#gBall)"/><path d="M110 120 C165 165 165 235 110 280" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M310 120 C255 165 255 235 310 280" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M150 125 A90 90 0 0 1 240 100" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="8" stroke-linecap="round"/>`;
+  let tg='M185 200';for(let k=0;k<26;k++)tg+=` q${r1(rnd()*60-30)} ${r1(rnd()*60-30)} ${r1(rnd()*50-25)} ${r1(rnd()*50-25)}`;
+  s+=`<path d="${tg}" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7" transform="translate(25 0)"/><text x="210" y="50" text-anchor="middle" font-size="28" fill="#fff" class="L">ядро ≈ теннис добы||ядро ≈ теннисный мяч</text></g>`;
+  el.innerHTML=s};
+
+G.sun=el=>{let s='';
+  for(let k=0;k<70;k++){const x=r1(rnd()*1600),y=r1(rnd()*430);s+=`<circle cx="${x}" cy="${y}" r="${r1(1+rnd()*2)}" fill="#fff" opacity="${r1(.3+rnd()*.6)}"/>`}
+  s+=`<g class="pop" style="--d:.3s"><g class="spin">`;for(let k=0;k<16;k++){const a=k*22.5*Math.PI/180;s+=`<line x1="${r1(1430+240*Math.cos(a))}" y1="${r1(215+240*Math.sin(a))}" x2="${r1(1430+300*Math.cos(a))}" y2="${r1(215+300*Math.sin(a))}" stroke="#ffd23f" stroke-width="10" stroke-linecap="round" opacity=".6"/>`}
+  s+=`</g><circle cx="1430" cy="215" r="215" fill="url(#gSun)"/></g>`;
+  s+=`<g class="pop" style="--d:.5s"><circle cx="170" cy="215" r="62" fill="url(#gEarth)"/><path d="M135 185 q20 -14 36 4 q-6 18 -30 14z M180 225 q24 -6 30 14 q-14 20 -34 6z" fill="#46c37b"/><text x="170" y="320" text-anchor="middle" font-size="28" fill="#fff" class="L">Жер||Земля</text></g>`;
+  const loops=[90,150,40,120,180];let path='';
+  loops.forEach((h,i)=>{const d=`M232 215 Q725 ${215-h-30} 1218 215 Q725 ${215+h+30} 232 215`;path+=d+' ';s+=`<path d="${d}" fill="none" stroke="${i%2?'#7ee0ff':'#ffd166'}" stroke-width="4" opacity=".85" class="dr" style="--d:${.8+i*.45}s"/>`});
+  s+=`<circle r="9" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="${path}"/></circle>`;
+  el.innerHTML=s};
+
+G.flask=el=>{const body='M205 40 V250 L62 560 Q48 620 110 620 H390 Q452 620 438 560 L295 250 V40 Z';let s=`<defs><clipPath id="cfl"><path d="${body}"/></clipPath></defs>`;
+  s+=`<g class="pop" style="--d:.2s"><path d="${body}" fill="#eef6ff"/><g clip-path="url(#cfl)"><g class="wv"><path d="M-40 430 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V700 H-40Z" fill="url(#gLiq)"/></g>`;
+  for(let k=0;k<12;k++){s+=`<circle class="bub" style="--d:${r1(rnd()*3)}s" cx="${r1(120+rnd()*260)}" cy="${r1(570+rnd()*40)}" r="${r1(5+rnd()*7)}" fill="#fff" opacity=".8"/>`}
+  for(let k=0;k<5;k++){const x=150+k*45,y=470+rnd()*60;s+=`<path class="float" style="--d:${r1(rnd())}s" d="M${r1(x)} ${r1(y)} q10 -18 22 0 t22 0 t20 -6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`}
+  s+=`</g><path d="${body}" fill="none" stroke="#4a5a7a" stroke-width="8" stroke-linejoin="round"/><rect x="186" y="26" width="128" height="22" rx="11" fill="#4a5a7a"/><path d="M190 290 L100 520" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/>`;
+  s+=`<g transform="translate(250 395) rotate(-5)"><rect x="-86" y="-34" width="172" height="68" rx="12" fill="#fff" stroke="#4a5a7a" stroke-width="4"/><text y="11" text-anchor="middle" font-size="30" fill="#13203a" class="L">нуклеин||нуклеин</text></g></g>`;
+  el.innerHTML=s};
+
+G.chain=el=>{const sp=pts(poly(110,64,36,5,-90));let s='';
+  'АТГЦАГТЦ'.split('').forEach((b,i)=>{s+=`<g transform="translate(${40+i*165} 100)"><g class="fr" style="--d:${r1(.4+i*.2)}s"><line x1="48" y1="62" x2="76" y2="54" class="bd"/><line x1="144" y1="53" x2="${i<7?168:160}" y2="${i<7?62:58}" class="bd"/><line x1="131" y1="93" x2="131" y2="120" class="bd"/><circle cx="26" cy="62" r="24" fill="url(#gP)"/><text x="26" y="71" text-anchor="middle" font-size="24" fill="#fff">P</text><polygon points="${sp}" fill="var(--S)" stroke="var(--Sd)" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="28" r="7" fill="#ff6b6b"/><rect x="101" y="118" width="60" height="76" rx="14" fill="var(--${BC[b]})"/><text x="131" y="169" text-anchor="middle" font-size="38" fill="#fff" class="un">${b}</text></g></g>`});
+  s+=`<path d="M40 86 V72 H200 V86" class="bkt dr" style="--d:2.2s"/><text x="40" y="54" font-size="30" fill="#1f4fd1" class="L fd" style="--d:2.4s">1 буын = нуклеотид (мономер)||1 звено = нуклеотид (мономер)</text>`;
+  s+=`<path d="M40 312 V326 H1350 V312" class="bkt dr" style="--d:2.6s"/><text x="695" y="374" text-anchor="middle" font-size="34" fill="#1f4fd1" class="L fd" style="--d:2.9s">Бүкіл тізбек = полимер||Вся цепь = полимер</text><text x="1372" y="176" font-size="48" fill="#56627a">…</text>`;
+  el.innerHTML=s};
+
+const nucleotide=(o)=>{const sg=poly(o.sx,o.sy,o.sr,5,-90),pu=pur(o.bx,o.by,o.br);let s='';
+  s+=line([o.px+o.pr,o.py],sg[4],'bd dr',`--d:${o.db}s;stroke-width:${o.bw}px`)+line(sg[1],pu.p[2],'bd dr',`--d:${o.db}s;stroke-width:${o.bw}px`);
+  s+=`<g class="fl" style="--d:${o.d1}s"><circle cx="${o.px}" cy="${o.py}" r="${o.pr}" fill="url(#gP)"/><path d="M${o.px-o.pr*.62} ${o.py-o.pr*.55} A${o.pr*.85} ${o.pr*.85} 0 0 1 ${o.px+o.pr*.35} ${o.py-o.pr*.76}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="7" stroke-linecap="round"/><text x="${o.px}" y="${r1(o.py+o.pr*.3)}" text-anchor="middle" font-size="${r1(o.pr*.86)}" fill="#fff" class="un">P</text>${o.ox?atom(o.px,o.py-o.pr-28,'O',{fill:'#ff6b6b',r:24})+atom(o.px-o.pr-28,o.py,'O',{fill:'#ff6b6b',r:24})+atom(o.px,o.py+o.pr+28,'O',{fill:'#ff6b6b',r:24}):''}</g>`;
+  s+=`<g class="fu" style="--d:${o.d2}s"><polygon points="${pts(sg)}" fill="var(--S)" stroke="var(--Sd)" stroke-width="6" stroke-linejoin="round"/>${atom(sg[0][0],sg[0][1],'O',{fill:'#ff6b6b',r:o.sr*.2})}</g>`;
+  const c=o.base;s+=`<g class="fr" style="--d:${o.d3}s"><polygon points="${pts(pu.p)}" fill="var(--${c})" stroke="${DARK[c]}" stroke-width="6" stroke-linejoin="round"/><polygon points="${pts(pu.h)}" fill="var(--${c})" stroke="${DARK[c]}" stroke-width="6" stroke-linejoin="round"/><text x="${o.bx}" y="${r1(o.by+o.br*.32)}" text-anchor="middle" font-size="${r1(o.br*.9)}" fill="#fff" class="un">${o.bl}</text>`+[pu.h[1],pu.h[3],pu.p[2],pu.p[4]].map(p=>atom(p[0],p[1],'N',{r:o.br*.2,fill:'#fff',col:DARK[c]})).join('')+`</g>`;
+  return s};
+G.nucleo=el=>{el.innerHTML=nucleotide({px:220,py:190,pr:78,ox:1,sx:600,sy:215,sr:112,bx:1010,by:180,br:84,base:'A',bl:'А',d1:.3,d2:.6,d3:.9,db:1.5,bw:6})+`<rect x="70" y="40" width="1110" height="360" rx="44" fill="none" stroke="#1f4fd1" stroke-width="4" class="dr" style="--d:2s"/>`};
+G.nuc2=el=>{el.innerHTML=nucleotide({px:150,py:170,pr:60,sx:420,sy:185,sr:88,bx:760,by:160,br:70,base:'G',bl:'Г',d1:.2,d2:.3,d3:.4,db:.5,bw:5})+
+  `<path d="M330 296 V314 H850 V296" class="bkt dr" style="--d:.9s;stroke:#168a57"/><text x="590" y="364" text-anchor="middle" font-size="38" fill="#168a57" class="L fd un" style="--d:1.1s">Нуклеозид||Нуклеозид</text>`+
+  `<path d="M90 392 V410 H850 V392" class="bkt dr" style="--d:1.7s"/><text x="470" y="462" text-anchor="middle" font-size="38" fill="#1f4fd1" class="L fd un" style="--d:1.9s">Нуклеотид||Нуклеотид</text>`};
+
+G.pent=el=>{const v=poly(360,350,170,5,-90);let s='';
+  s+=`<polygon points="${pts(v)}" fill="#fff3e0" class="fd" style="--d:.3s"/><polygon points="${pts(v)}" fill="none" stroke="var(--Sd)" stroke-width="10" stroke-linejoin="round" class="dr" style="--d:.3s"/>`;
+  s+=line(v[3],v[2],'fd',`--d:1.2s;stroke:var(--Sd);stroke-width:24px;stroke-linecap:round`)+line(v[4],[120,170],'bd dr',`--d:2.2s;stroke-width:8px`);
+  s+=atom(v[0][0],v[0][1],'O',{fill:'#ff6b6b',r:32,cls:'pop',d:.9});
+  const lab=[[v[1][0]+52,v[1][1]-14],[v[2][0]+44,v[2][1]+56],[v[3][0]-44,v[3][1]+56],[v[4][0]-48,v[4][1]+62]];
+  [1,2,3,4].forEach((k,i)=>{s+=atom(v[k][0],v[k][1],'C',{r:30,cls:'pop',d:1.2+i*.3})+`<text x="${r1(lab[i][0])}" y="${r1(lab[i][1])}" text-anchor="middle" font-size="36" fill="#1f4fd1" class="pop" style="--d:${r1(1.3+i*.3)}s">${k}′</text>`});
+  s+=atom(120,170,'C',{r:30,cls:'pop',d:2.6})+`<text x="120" y="110" text-anchor="middle" font-size="36" fill="#1f4fd1" class="pop" style="--d:2.7s">5′</text>`;
+  el.innerHTML=s};
+
+G.sugars=el=>{let s='';
+  const ring=(cx,fill,stroke,deoxy,d)=>{const cy=215,v=poly(cx,cy,125,5,-90);let g=`<g class="pop" style="--d:${d}s">`;
+    g+=line(v[4],[cx-200,120])+line(v[1],[cx+205,150])+line(v[3],[v[3][0],400])+line(v[2],[v[2][0],386]);
+    g+=`<polygon points="${pts(v)}" fill="${fill}" stroke="${stroke}" stroke-width="7" stroke-linejoin="round"/>`+atom(v[0][0],v[0][1],'O',{fill:'#ff6b6b',r:26});
+    [1,2,3,4].forEach(k=>{g+=`<text x="${r1(cx+.6*(v[k][0]-cx))}" y="${r1(cy+.6*(v[k][1]-cy)+9)}" text-anchor="middle" font-size="26" fill="#fff">${k}′</text>`});
+    g+=`<text x="${cx-206}" y="130" text-anchor="end" font-size="32" fill="#13203a">HOCH₂</text><text x="${cx+214}" y="162" font-size="32" fill="#13203a">OH</text><text x="${r1(v[3][0])}" y="440" text-anchor="middle" font-size="32" fill="#13203a">OH</text>`;
+    g+=`<circle cx="${r1(v[2][0])}" cy="425" r="40" fill="#fff3b0" stroke="#ffb020" stroke-width="4" class="pulse"/>`;
+    g+=deoxy?`<text x="${r1(v[2][0]+11)}" y="437" text-anchor="middle" font-size="34" fill="#13203a">H</text><text x="${r1(v[2][0]-12)}" y="437" text-anchor="middle" font-size="34" fill="#e0463d" class="oaway">O</text>`:`<text x="${r1(v[2][0])}" y="437" text-anchor="middle" font-size="34" fill="#13203a">OH</text>`;
+    return g+'</g>'};
+  s+=`<g class="fd" style="--d:1s"><line x1="650" y1="282" x2="447" y2="410" class="zl" style="stroke:#13203a;stroke-dasharray:3 10;stroke-width:4"/><line x1="750" y1="282" x2="1103" y2="410" class="zl" style="stroke:#13203a;stroke-dasharray:3 10;stroke-width:4"/></g>`;
+  s+=ring(330,'#3d9cff','#1d6fd1',1,.3)+ring(1070,'#2fcf85','#149e5e',0,.5);
+  s+=`<g class="pop" style="--d:.8s"><circle cx="700" cy="235" r="62" fill="#13203a"/><text x="700" y="254" text-anchor="middle" font-size="50" fill="#fff" class="un">2′</text></g>`;
+  el.innerHTML=s};
+
+const ringSvg=(hex,pent,fill,stroke,ns)=>{let s='';[pent,hex].forEach(p=>{if(!p)return;s+=`<polygon points="${pts(p)}" fill="${fill}" class="fd" style="--d:.6s"/><polygon points="${pts(p)}" fill="none" stroke="${stroke}" stroke-width="9" stroke-linejoin="round" class="dr" style="--d:.5s"/>`});
+  ns.forEach((p,i)=>s+=atom(p[0],p[1],'N',{r:24,fill:stroke,cls:'pop',d:1.3+i*.15}));return s};
+G.pur=el=>{const p=pur(370,150,92);el.innerHTML=ringSvg(p.h,p.p,'#d9e7ff','#2f80ed',[p.h[1],p.h[3],p.p[2],p.p[4]])};
+G.pyr=el=>{const h=poly(300,150,100,6,-90);el.innerHTML=ringSvg(h,null,'#ffe8c7','#f48c06',[h[1],h[3]])};
+
+G.tu=el=>{let s='';
+  const ring=(cx,thy)=>{const cy=200,v=poly(cx,cy,100,6,-90);let g='';
+    g+=`<line x1="${cx-7}" y1="${v[0][1]}" x2="${cx-7}" y2="${v[0][1]-46}" class="bd"/><line x1="${cx+7}" y1="${v[0][1]}" x2="${cx+7}" y2="${v[0][1]-46}" class="bd"/>`;
+    g+=line([v[2][0]-3.5,v[2][1]+6],[v[2][0]+38,v[2][1]+30])+line([v[2][0]+3.5,v[2][1]-6],[v[2][0]+45,v[2][1]+18]);
+    g+=line(v[1],[v[1][0]+34,v[1][1]-20])+line(v[4],[v[4][0]-34,v[4][1]+20])+line(v[5],[v[5][0]-(thy?44:34),v[5][1]-(thy?26:20)],'bd'+(thy?' fd':''),thy?'--d:2.4s':'');
+    g+=`<polygon points="${pts(v)}" fill="${thy?'var(--U)':'var(--U)'}" stroke="#6d3fc0" stroke-width="7" stroke-linejoin="round" class="${thy?'recolor':''}"/>`;
+    g+=atom(cx,v[0][1]-66,'O',{fill:'#ff6b6b',r:24})+atom(v[2][0]+60,v[2][1]+36,'O',{fill:'#ff6b6b',r:24});
+    g+=atom(v[1][0],v[1][1],'N',{r:22,fill:'#fff',col:'#13203a'})+atom(v[3][0],v[3][1],'N',{r:22,fill:'#fff',col:'#13203a'});
+    g+=`<text x="${r1(v[1][0]+50)}" y="${r1(v[1][1]-18)}" font-size="30" fill="#13203a">H</text><text x="${r1(v[4][0]-58)}" y="${r1(v[4][1]+40)}" font-size="30" fill="#13203a">H</text>`;
+    if(!thy)g+=`<text x="${r1(v[5][0]-58)}" y="${r1(v[5][1]-14)}" font-size="30" fill="#13203a">H</text>`;
+    return g};
+  s+=`<g class="pop" style="--d:.2s">${ring(280,0)}</g><g class="pop" style="--d:.4s">${ring(1120,1)}</g>`;
+  s+=`<text x="560" y="230" text-anchor="middle" font-size="90" fill="#13203a" class="pop un" style="--d:.6s">+</text>`;
+  s+=`<g transform="translate(935 105)"><g class="dock"><rect x="-58" y="-30" width="116" height="60" rx="30" fill="#13203a"/><text y="11" text-anchor="middle" font-size="32" fill="#fff">CH₃</text></g></g>`;
+  el.innerHTML=s};
+
+G.puz=el=>{let s='';const d=34,xA=420,wA=250,xB=670,wB=170;
+  const tab=(x,y,w,h,k)=>{const n=2*k+1,th=h/n;let p=`M${x} ${y} H${x+w}`;for(let i=0;i<n;i++){const y2=r1(y+(i+1)*th);p+=i%2?` H${x+w+d} V${y2} H${x+w}`:` V${y2}`}return p+` H${x} Z`};
+  const slot=(x,y,w,h,k)=>{const n=2*k+1,th=h/n;let p=`M${x} ${y} H${x+w} V${y+h} H${x}`;for(let i=n-1;i>=0;i--){const y1=r1(y+i*th);p+=i%2?` H${x+d} V${y1} H${x}`:` V${y1}`}return p+' Z'};
+  [{y:30,h:150,k:2,a:'А',b:'Т',ca:'A',cb:'T',na:'Аденин',nb:'Тимин',dl:.4},{y:250,h:154,k:3,a:'Г',b:'Ц',ca:'G',cb:'C',na:'Гуанин',nb:'Цитозин',dl:1.3}].forEach(r=>{const my=r.y+r.h/2;
+    s+=`<g class="inL" style="--d:${r.dl}s"><path d="${tab(xA,r.y,wA,r.h,r.k)}" fill="var(--${r.ca})" stroke="${DARK[r.ca]}" stroke-width="5" stroke-linejoin="round"/><text x="${xA+wA/2}" y="${my+26}" text-anchor="middle" font-size="74" fill="#fff" class="un">${r.a}</text><text x="${xA-26}" y="${my+12}" text-anchor="end" font-size="34" fill="#13203a">${r.na}</text></g>`;
+    s+=`<g class="inR" style="--d:${r.dl}s"><path d="${slot(xB,r.y,wB,r.h,r.k)}" fill="var(--${r.cb})" stroke="${DARK[r.cb]}" stroke-width="5" stroke-linejoin="round"/><text x="${xB+wB/2+d/2}" y="${my+26}" text-anchor="middle" font-size="74" fill="#fff" class="un">${r.b}</text><text x="${xB+wB+26}" y="${my+12}" font-size="34" fill="#13203a">${r.nb}</text></g>`;
+    s+=`<rect x="${xA-16}" y="${r.y-16}" width="${wA+wB+32}" height="${r.h+32}" rx="26" fill="none" stroke="#ffb020" stroke-width="7" class="flash" style="--d:${r1(r.dl+.9)}s"/>`;
+    s+=`<g class="pop" style="--d:${r1(r.dl+1)}s"><circle cx="1170" cy="${my-8}" r="52" fill="var(--${r.ca})"/><text x="1170" y="${my+12}" text-anchor="middle" font-size="56" fill="#fff" class="un">${r.k}</text><text x="1170" y="${my+82}" text-anchor="middle" font-size="28" fill="#13203a" class="L">«ілгек» = байланыс||«крючка» = связи</text></g>`});
+  el.innerHTML=s};
+
+G.hb=el=>{let s='';
+  [{cy:150,a:'А',b:'Т',ca:'A',cb:'T',n:2,d:.3},{cy:460,a:'Г',b:'Ц',ca:'G',cb:'C',n:3,d:.9}].forEach(r=>{const pu=pur(220,r.cy,68),py=poly(470,r.cy,68,6,-90);
+    s+=`<g class="pop" style="--d:${r.d}s"><polygon points="${pts(pu.p)}" fill="var(--${r.ca})" stroke="${DARK[r.ca]}" stroke-width="5" stroke-linejoin="round"/><polygon points="${pts(pu.h)}" fill="var(--${r.ca})" stroke="${DARK[r.ca]}" stroke-width="5" stroke-linejoin="round"/><text x="220" y="${r.cy+20}" text-anchor="middle" font-size="56" fill="#fff" class="un">${r.a}</text><polygon points="${pts(py)}" fill="var(--${r.cb})" stroke="${DARK[r.cb]}" stroke-width="5" stroke-linejoin="round"/><text x="470" y="${r.cy+20}" text-anchor="middle" font-size="56" fill="#fff" class="un">${r.b}</text></g>`;
+    (r.n===2?[-24,24]:[-38,0,38]).forEach((o,j)=>{s+=`<g class="fd" style="--d:${r1(r.d+.7+j*.2)}s"><line x1="286" y1="${r.cy+o}" x2="404" y2="${r.cy+o}" class="hbl"/>${atom(322,r.cy+o,'H',{r:14,fs:17,fill:'#fff',col:'#13203a',stroke:'#13203a'})}</g>`});
+    s+=`<g class="pop" style="--d:${r1(r.d+1.3)}s"><circle cx="660" cy="${r.cy}" r="54" fill="#13203a"/><text x="660" y="${r.cy+20}" text-anchor="middle" font-size="56" fill="#fff" class="un">${r.n}</text></g>`});
+  el.innerHTML=s};
+
+G.zip=el=>{let s='';const seq='АТГЦАТТГЦАГТАЦГА',cmp={'А':'Т','Т':'А','Г':'Ц','Ц':'Г'};
+  seq.split('').forEach((b,i)=>{const x=60+i*85,c=cmp[b];
+    s+=`<g class="zt" style="--d:${r1(i*.1)}s"><line x1="${x-43}" y1="110" x2="${x+43}" y2="110" class="bb"/><line x1="${x}" y1="124" x2="${x}" y2="205" stroke="var(--${BC[b]})" stroke-width="20" stroke-linecap="round"/><circle cx="${x}" cy="110" r="13" fill="url(#gP)"/></g>`;
+    s+=`<g class="zb" style="--d:${r1(i*.1)}s"><line x1="${x-43}" y1="330" x2="${x+43}" y2="330" class="bb"/><line x1="${x}" y1="235" x2="${x}" y2="316" stroke="var(--${BC[c]})" stroke-width="20" stroke-linecap="round"/><circle cx="${x}" cy="330" r="13" fill="url(#gP)"/></g>`});
+  s+=`<g class="hel"><ellipse cx="60" cy="220" rx="44" ry="72" fill="#ffd166" stroke="#d99a00" stroke-width="5"/><path d="M60 196 l26 24 -26 24" fill="#fff" stroke="#d99a00" stroke-width="4" stroke-linejoin="round"/><circle cx="44" cy="196" r="7" fill="#13203a"/></g>`;
+  el.innerHTML=s};
+
+G.therm=el=>{let s=`<rect x="115" y="40" width="70" height="500" rx="35" fill="#fff"/><circle cx="150" cy="590" r="68" fill="#fff"/><circle cx="150" cy="590" r="48" fill="#c81d3a"/><rect x="133" y="70" width="34" height="525" rx="17" fill="#c81d3a" class="rise"/>`;
+  for(let k=0;k<9;k++){const y=530-k*56;s+=`<line x1="194" y1="${y}" x2="${k%2?208:220}" y2="${y}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`}
+  s+=`<text x="232" y="540" font-size="30" fill="#fff">37°</text><text x="232" y="92" font-size="30" fill="#fff">95°</text><path d="M130 90 V500" stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-linecap="round"/>`;
+  el.innerHTML=s};
+G.heat=el=>{const seq='АТГЦААТГТА',cmp={'А':'Т','Т':'А','Г':'Ц','Ц':'Г'};let top='',bot='',bonds='';
+  seq.split('').forEach((b,i)=>{const x=60+i*92,c=cmp[b],gc=b==='Г'||b==='Ц';
+    top+=`<line x1="${x}" y1="84" x2="${x}" y2="154" stroke="var(--${BC[b]})" stroke-width="20" stroke-linecap="round"/><circle cx="${x}" cy="70" r="13" fill="url(#gP)"/>`;
+    bot+=`<line x1="${x}" y1="176" x2="${x}" y2="246" stroke="var(--${BC[c]})" stroke-width="20" stroke-linecap="round"/><circle cx="${x}" cy="260" r="13" fill="url(#gP)"/>`;
+    bonds+=`<g class="brk" style="--d:${gc?2.4:1.4}s">${(gc?[-9,0,9]:[-6,6]).map(o=>`<line x1="${x+o}" y1="156" x2="${x+o}" y2="174" stroke="#13203a" stroke-width="3.5" stroke-linecap="round"/>`).join('')}</g>`});
+  el.innerHTML=`<g class="sepT"><line x1="30" y1="70" x2="930" y2="70" class="bb"/>${top}</g><g class="sepB"><line x1="30" y1="260" x2="930" y2="260" class="bb"/>${bot}</g>${bonds}`};
+
+G.ex=el=>{const top='АГЦАА',cmp={'А':'Т','Г':'Ц','Ц':'Г'};
+  el.innerHTML=`<div class="exl"><span class="L">1-тізбек||1-я цепь</span><span class="L">2-тізбек||2-я цепь</span></div>`+top.split('').map((b,i)=>{const n=b==='А'?2:3,c=cmp[b];
+    return `<div class="exc"><div class="pop" style="--d:${r1(.4+i*.12)}s"><div class="tile t${BC[b]}" style="--z:120px">${b}</div></div>
+    <div class="hb" data-s="1" style="--i:${i}">${'<i></i>'.repeat(n)}</div>
+    <div class="stack"><div class="slot0" data-h="1">?</div><div data-s="1" style="--i:${i}"><div class="tile t${BC[c]}" style="--z:120px">${c}</div></div></div>
+    <div class="nb" data-s="2" style="--i:${i}">${n}</div></div>`}).join('')};
+
+G.ph51=el=>{let s=`<rect width="560" height="560" rx="22" fill="url(#gPh)"/><circle cx="280" cy="280" r="210" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="30"/><circle cx="280" cy="280" r="120" fill="rgba(255,255,255,.05)"/>`;
+  for(let k=1;k<=9;k++){if(k===4)continue;const op=r1(.95-k*.07);[-1,1].forEach(sy=>[-1,1].forEach(sx=>{const x=280+sx*(k*17+6),y=280+sy*k*24;
+    s+=`<g class="fd" style="--d:${r1(.3+k*.14)}s"><ellipse cx="${x}" cy="${y}" rx="${r1(15-k*.6)}" ry="6" fill="#fff" opacity="${op}"/><ellipse cx="${x+sx*16}" cy="${y}" rx="${r1(8-k*.4)}" ry="4" fill="#fff" opacity="${r1(op*.6)}"/></g>`}))}
+  s+=`<g class="fd" style="--d:1.8s"><path d="M150 54 Q280 22 410 54" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".85"/><path d="M150 506 Q280 538 410 506" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".85"/></g>`;
+  el.innerHTML=s};
+
+G.grid=el=>{let h='';const odd=523;for(let i=0;i<1000;i++){const x=i%40,y=Math.floor(i/40);h+=`<i${i===odd?' class="odd"':''} style="--i:${x+y}"></i>`}el.innerHTML=h};
+G.tick=el=>{const L='АТГЦ';let h='';for(let i=0;i<46;i++){const b=L[Math.floor(rnd()*4)];h+=`<div class="tile t${BC[b]}" style="--z:84px">${b}</div>`}el.innerHTML=`<div>${h}${h}</div>`};
+G.tube=el=>{el.innerHTML=`<path d="M70 30 H170 V340 a50 50 0 0 1 -100 0 Z" fill="#eef6ff" stroke="#4a5a7a" stroke-width="7" stroke-linejoin="round"/><path d="M77 300 H163 V340 a43 43 0 0 1 -86 0 Z" fill="url(#gLiq)"/><path d="M100 330 q10 -14 20 0 t20 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="58" y="18" width="124" height="22" rx="11" fill="#4a5a7a"/><path d="M90 70 V280" stroke="#fff" stroke-width="10" stroke-linecap="round"/><text x="120" y="432" text-anchor="middle" font-size="46" fill="#13203a" class="un L">1 г ДНҚ||1 г ДНК</text>`};
+G.racks=el=>{let s='';for(let i=0;i<4;i++)for(let j=0;j<6;j++){const x=j*126+4,y=i*108+4;
+  s+=`<g class="pop" style="--d:${r1(.5+(i*6+j)*.06)}s"><rect x="${x}" y="${y}" width="114" height="96" rx="14" fill="#24306e"/>`;
+  for(let k=0;k<3;k++)s+=`<rect x="${x+12}" y="${y+14+k*25}" width="70" height="15" rx="5" fill="#3a4a8c"/><circle cx="${x+97}" cy="${y+21.5+k*25}" r="5" fill="#2ee6a0" class="blink" style="--d:${r1(rnd()*1.1)}s"/>`;
+  s+=`</g>`}el.innerHTML=s};
+G.shelf=el=>{let s=`<rect x="40" y="10" width="440" height="232" rx="16" fill="#fff" stroke="#1f4fd1" stroke-width="5"/>`;const C=['A','T','G','C'];
+  [88,164,236].forEach((y,r)=>{s+=`<line x1="44" y1="${y}" x2="476" y2="${y}" stroke="#1f4fd1" stroke-width="5"/>`;let x=58,k=0;while(x<450){const w=18+Math.floor(rnd()*16),h=46+Math.floor(rnd()*20);s+=`<g class="up" style="--d:${r1(.6+r*.25+k*.04)}s"><rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="4" fill="var(--${C[Math.floor(rnd()*4)]})"/><rect x="${x+4}" y="${y-h+8}" width="${w-8}" height="5" rx="2" fill="#fff" opacity=".6"/></g>`;x+=w+5;k++}});
+  el.innerHTML=s};
+G.mail=el=>{let g='';for(let k=0;k<12;k++){const a1=k*30,R=(a,r)=>{const t=a*Math.PI/180;return [r1(420+r*Math.cos(t)),r1(125+r*Math.sin(t))]};g+=[R(a1-11,48),R(a1-6,64),R(a1+6,64),R(a1+11,48)].map(p=>p.join(',')).join(' ')+' '}
+  el.innerHTML=`<rect x="30" y="50" width="120" height="150" rx="14" fill="#fff" stroke="#1f4fd1" stroke-width="5"/><text x="90" y="138" text-anchor="middle" font-size="34" fill="#1f4fd1" class="un L">ДНҚ||ДНК</text>
+  <g class="spin" style="animation-duration:6s"><polygon points="${g}" fill="#8f7bf0" stroke="#6b4de6" stroke-width="4" stroke-linejoin="round"/><circle cx="420" cy="125" r="18" fill="#f4efff"/></g>
+  <g class="fly"><line x1="150" y1="104" x2="180" y2="104" stroke="#9b5de5" stroke-width="5" stroke-linecap="round"/><line x1="140" y1="128" x2="176" y2="128" stroke="#9b5de5" stroke-width="5" stroke-linecap="round"/><rect x="186" y="92" width="94" height="66" rx="10" fill="#9b5de5"/><path d="M188 96 L233 128 L278 96" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g>`};
+const clover=(fill='#f1e8ff')=>`<line x1="0" y1="14" x2="0" y2="112" stroke="#9b5de5" stroke-width="13" stroke-linecap="round"/><line x1="-52" y1="90" x2="52" y2="90" stroke="#9b5de5" stroke-width="13" stroke-linecap="round"/><circle cx="-72" cy="90" r="22" fill="${fill}" stroke="#9b5de5" stroke-width="10"/><circle cx="72" cy="90" r="22" fill="${fill}" stroke="#9b5de5" stroke-width="10"/><circle cx="0" cy="138" r="26" fill="${fill}" stroke="#9b5de5" stroke-width="10"/><rect x="-21" y="164" width="12" height="16" rx="3" fill="var(--A)"/><rect x="-6" y="164" width="12" height="16" rx="3" fill="var(--G)"/><rect x="9" y="164" width="12" height="16" rx="3" fill="var(--C)"/>`;
+G.trna=el=>{el.innerHTML=`<g transform="translate(190 36)"><g class="bob">${clover()}<circle r="20" fill="#ffd166" stroke="#d99a00" stroke-width="4"/></g></g>`};
+G.ribo=el=>{const P=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#f78c6b','#a0c4ff'];let b='';[[205,74],[180,60],[153,52],[126,49],[99,50],[72,56]].forEach((p,i)=>b+=`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${P[i]}" class="pop" style="--d:${r1(1+i*.25)}s"/>`);
+  el.innerHTML=`<ellipse cx="190" cy="206" rx="100" ry="30" fill="#c9bdfb" stroke="#7c6cf0" stroke-width="4"/><line x1="10" y1="186" x2="370" y2="186" stroke="#9b5de5" stroke-width="9" stroke-linecap="round"/><ellipse cx="190" cy="138" rx="120" ry="52" fill="#8f7bf0" stroke="#6b4de6" stroke-width="4"/><path d="M110 112 A90 40 0 0 1 220 92" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="8" stroke-linecap="round"/>${b}`};
+
+G.fac=el=>{const P=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#f78c6b','#a0c4ff'];let s='';
+  s+=`<ellipse cx="250" cy="330" rx="225" ry="215" fill="#f3f0ff" stroke="#8f7bf0" stroke-width="8" stroke-dasharray="90 14"/><text x="250" y="178" text-anchor="middle" font-size="32" fill="#6b4de6" class="L">Ядро||Ядро</text>`;
+  s+=`<svg class="hx" x="60" y="220" width="380" height="150" viewBox="0 0 380 150" data-hx='{"a":42,"n":12,"tw":0.6,"sp":1.1,"w":9,"r":7,"pad":10}'></svg>`;
+  s+=`<ellipse cx="930" cy="468" rx="125" ry="40" fill="#c9bdfb" stroke="#7c6cf0" stroke-width="4"/>`;
+  s+=`<clipPath id="cfac"><rect x="300" y="380" width="1160" height="60"/></clipPath><g clip-path="url(#cfac)"><line x1="300" y1="430" x2="1460" y2="430" stroke="#9b5de5" stroke-width="10" stroke-linecap="round"/><g id="facT">`;
+  const C=['A','U','G','C'];const pat=Array.from({length:12},()=>C[Math.floor(rnd()*4)]);for(let x=60,k=0;x<1700;x+=20,k++)s+=`<rect x="${x}" y="402" width="13" height="22" rx="4" fill="var(--${pat[k%12]})"/>`;
+  s+=`</g></g>`;
+  s+=`<text x="600" y="482" font-size="30" fill="#9b5de5" class="L">м-РНҚ||м-РНК</text>`;
+  s+=`<ellipse cx="930" cy="345" rx="155" ry="80" fill="#8f7bf0" stroke="#6b4de6" stroke-width="4"/><path d="M820 320 A120 60 0 0 1 960 272" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="9" stroke-linecap="round"/><text x="930" y="565" text-anchor="middle" font-size="30" fill="#6b4de6" class="L">Рибосома||Рибосома</text>`;
+  s+=`<path id="facL" fill="none" stroke="#e85d2c" stroke-width="5" stroke-linecap="round"/>`;
+  for(let k=0;k<10;k++)s+=`<circle id="facB${k}" r="17" opacity="0" stroke="#fff" stroke-width="3"/>`;
+  s+=`<text x="545" y="80" text-anchor="middle" font-size="32" fill="#e85d2c" class="L">Нәруыз тізбегі||Цепь белка</text>`;
+  s+=`<g id="facR">${clover('#fff')}<circle id="facRb" r="18" stroke="#fff" stroke-width="3"/></g>`;
+  s+=`<text x="1240" y="530" text-anchor="middle" font-size="28" fill="#13203a" class="L">т-РНҚ аминқышқылын әкеледі||т-РНК приносит аминокислоту</text>`;
+  el.innerHTML=s;
+  const T=$('#facT',el),R=$('#facR',el),Rb=$('#facRb',el),Ln=$('#facL',el),B=Array.from({length:10},(_,k)=>$('#facB'+k,el));
+  const slot=k=>[905-k*40,258-k*14-14*Math.sin(k*1.1)];
+  const lerp=(a,b,q)=>[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q],ease=q=>q<.5?2*q*q:1-((-2*q+2)**2)/2;
+  const st=[1330,-200],hold=[1010,256],ex=[1300,-220];
+  reg(el,(t,tl)=>{const cyc=1.4,p=(tl%cyc)/cyc,ci=Math.floor(tl/cyc),tot=Math.floor(tl/cyc+.5)%11;
+    T.setAttribute('transform',`translate(${r1((tl*60/cyc)%240)} 0)`);
+    let d='';for(let k=0;k<10;k++){const idx=tot-1-k,b=B[k];if(idx>=0){const [x,y]=slot(k);b.setAttribute('cx',r1(x));b.setAttribute('cy',r1(y));b.setAttribute('fill',P[idx%6]);b.setAttribute('opacity',1);d+=(d?' L':'M')+r1(x)+' '+r1(y)}else b.setAttribute('opacity',0)}
+    Ln.setAttribute('d',d);
+    let pos,op;if(p<.45){const q=ease(p/.45);pos=lerp(st,hold,q);op=Math.min(1,q*3)}else if(p<.6){pos=hold;op=1}else{const q=ease((p-.6)/.4);pos=lerp(hold,ex,q);op=1-q}
+    R.setAttribute('transform',`translate(${r1(pos[0])} ${r1(pos[1])})`);R.setAttribute('opacity',r1(op));
+    Rb.setAttribute('fill',P[ci%6]);Rb.setAttribute('opacity',p<.5&&tot<10?1:0)})};
+
+/* ---------- registry of live animations ---------- */
+const S=$$('.s');const A=[];
+function reg(el,f){A.push({s:S.indexOf(el.closest('.s')),f})}
+
+$$('[data-gen]').forEach(el=>G[el.dataset.gen](el));
+
+/* bilingual text: "kk||ru" */
+$$('.L').forEach(el=>{const h=el.innerHTML;if(!h.includes('||'))return;const [a,b]=h.split('||');
+  el.innerHTML=el instanceof SVGElement?`<tspan class="kk">${a}</tspan><tspan class="ru">${b}</tspan>`:`<span class="kk">${a}</span><span class="ru">${b}</span>`});
+
+$$('.dr').forEach(el=>{try{el.style.setProperty('--len',Math.ceil(el.getTotalLength())+2)}catch(e){}});
+
+/* helix engine */
+function helix(svg){const o=Object.assign({o:'h',a:100,n:24,tw:.5,sp:.9,w:12,r:9,pad:30,seed:7},JSON.parse(svg.dataset.hx||'{}'));
+  const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,V=o.o==='v',L0=o.pad,L1=(V?H:W)-o.pad,C=(V?W:H)/2;
+  const mk=(tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e};
+  let sd=o.seed;const rr=()=>(sd=sd*16807%2147483647)/2147483647;const PR=['AT','TA','GC','CG'];
+  const n=o.n,m=(n-1)*3,R=[],S1=[],S2=[],N1=[],N2=[];
+  for(let i=0;i<n;i++){const p=PR[Math.floor(rr()*4)];R.push([mk('line',{stroke:`var(--${p[0]})`,'stroke-width':o.w,'stroke-linecap':'round'}),mk('line',{stroke:`var(--${p[1]})`,'stroke-width':o.w,'stroke-linecap':'round'})])}
+  for(let j=0;j<m;j++){S1.push(mk('line',{stroke:'#24306e','stroke-linecap':'round'}));S2.push(mk('line',{stroke:'#24306e','stroke-linecap':'round'}))}
+  for(let i=0;i<n;i++){N1.push(mk('circle',{fill:'url(#gP)'}));N2.push(mk('circle',{fill:'url(#gP)'}))}
+  const P=(u,sg,t)=>{const ph=u*(n-1)*o.tw+t*o.sp,off=sg*o.a*Math.sin(ph),z=sg*Math.cos(ph),al=L0+u*(L1-L0);return V?[C+off,al,z]:[al,C+off,z]};
+  const set=(e,a)=>{for(const k in a)e.setAttribute(k,a[k])};
+  return t=>{for(let i=0;i<n;i++){const u=i/(n-1),p=P(u,1,t),q=P(u,-1,t),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;
+      set(R[i][0],{x1:r1(p[0]),y1:r1(p[1]),x2:r1(mx),y2:r1(my)});set(R[i][1],{x1:r1(mx),y1:r1(my),x2:r1(q[0]),y2:r1(q[1])});
+      set(N1[i],{cx:r1(p[0]),cy:r1(p[1]),r:r1(o.r*(.8+.3*p[2])),opacity:r1(.55+.45*(p[2]+1)/2)});set(N2[i],{cx:r1(q[0]),cy:r1(q[1]),r:r1(o.r*(.8+.3*q[2])),opacity:r1(.55+.45*(q[2]+1)/2)})}
+    for(let j=0;j<m;j++){const u0=j/m,u1=(j+1)/m;[[S1,1],[S2,-1]].forEach(([arr,sg])=>{const a=P(u0,sg,t),b=P(u1,sg,t),z=(a[2]+b[2])/2;
+      set(arr[j],{x1:r1(a[0]),y1:r1(a[1]),x2:r1(b[0]),y2:r1(b[1]),'stroke-width':r1(o.w*.95*(.6+.4*(z+1)/2)),opacity:r1(.45+.55*(z+1)/2)})})}}}
+$$('svg[data-hx]').forEach(sv=>reg(sv,helix(sv)));
+
+/* RNA wave engine */
+function wave(svg){const o=Object.assign({o:'h',a:30,k:.02,sp:1.6,seq:'АУГЦ',z:48,pad:30},JSON.parse(svg.dataset.wave));
+  const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,V=o.o==='v',len=V?H:W,C=(V?W:H)/2,n=o.seq.length;
+  svg.innerHTML=`<path fill="none" stroke="#c9b3f5" stroke-width="12" stroke-linecap="round"/>`+o.seq.split('').map(b=>`<g><rect x="${-o.z/2}" y="${-o.z*.45}" width="${o.z}" height="${r1(o.z*.9)}" rx="${r1(o.z*.22)}" fill="var(--${BC[b]})" stroke="#fff" stroke-width="3"/><text y="${r1(o.z*.18)}" text-anchor="middle" font-size="${r1(o.z*.5)}" fill="#fff" class="un">${b}</text></g>`).join('');
+  const path=svg.firstChild,gs=[...svg.querySelectorAll('g')],step=(len-2*o.pad)/n;
+  return t=>{const f=s=>o.a*Math.sin(o.k*s-t*o.sp);let d='';for(let s=0;s<=len;s+=8){const v=f(s);d+=(s?' L':'M')+(V?`${r1(C+v)} ${s}`:`${s} ${r1(C+v)}`)}path.setAttribute('d',d);
+    gs.forEach((g,i)=>{const s=o.pad+(i+.5)*step,v=f(s),dv=o.a*o.k*Math.cos(o.k*s-t*o.sp),ang=Math.atan(dv)*180/Math.PI;
+      g.setAttribute('transform',V?`translate(${r1(C+v)} ${r1(s)}) rotate(${r1(-ang)})`:`translate(${r1(s)} ${r1(C+v)}) rotate(${r1(ang)})`)})}}
+$$('svg[data-wave]').forEach(sv=>reg(sv,wave(sv)));
+
+/* ---------- quiz ---------- */
+let lang='kk';const tr=x=>(typeof x==='string'?x:x[lang]).replace(/(ДНҚ|РНҚ|ДНК|РНК)-([а-яёәғқңөұүһі]+)/gi,'<span style="white-space:nowrap">$1-$2</span>');
+const QZ=[
+ {q:{kk:'Нуклеин қышқылдарының мономері — ...',ru:'Мономер нуклеиновых кислот — ...'},o:[{kk:'Аминқышқыл',ru:'Аминокислота'},'Нуклеотид','Глюкоза','Нуклеозид'],a:1,h:{kk:'Нуклеотид = фосфат + қант + азотты негіз',ru:'Нуклеотид = фосфат + сахар + азотистое основание'}},
+ {q:{kk:'ДНҚ құрамына қандай қант кіреді?',ru:'Какой сахар входит в состав ДНК?'},o:['Рибоза','Глюкоза','Дезоксирибоза','Сахароза'],a:2,h:{kk:'Дезоксирибоза → ДНҚ, рибоза → РНҚ',ru:'Дезоксирибоза → ДНК, рибоза → РНК'}},
+ {q:{kk:'Қай негіз тек РНҚ-да кездеседі?',ru:'Какое основание встречается только в РНК?'},o:['Тимин','Урацил','Аденин','Цитозин'],a:1,h:{kk:'ДНҚ-да тимин, РНҚ-да урацил',ru:'В ДНК — тимин, в РНК — урацил'}},
+ {q:{kk:'Г мен Ц арасында неше сутектік байланыс бар?',ru:'Сколько водородных связей между Г и Ц?'},o:['1','2','3','4'],a:2,h:{kk:'А = Т: 2 байланыс, Г ≡ Ц: 3 байланыс',ru:'А = Т: 2 связи, Г ≡ Ц: 3 связи'}},
+ {q:{kk:'Пуриндік негіздерді тап',ru:'Найди пуриновые основания'},o:[{kk:'Цитозин мен тимин',ru:'Цитозин и тимин'},{kk:'Аденин мен гуанин',ru:'Аденин и гуанин'},{kk:'Урацил мен тимин',ru:'Урацил и тимин'},{kk:'Аденин мен урацил',ru:'Аденин и урацил'}],a:1,h:{kk:'«АГ» — пуриндер (2 сақина)',ru:'«АГ» — пурины (2 кольца)'}},
+ {q:{kk:'ДНҚ-да аденин 20%. Гуанин неше пайыз?',ru:'В ДНК 20% аденина. Сколько процентов гуанина?'},o:['20%','30%','40%','60%'],a:1,h:{kk:'А = Т = 20% → Г + Ц = 60% → Г = 30%',ru:'А = Т = 20% → Г + Ц = 60% → Г = 30%'}},
+ {q:{kk:'Аминқышқылдарын рибосомаға не жеткізеді?',ru:'Что доставляет аминокислоты к рибосоме?'},o:[{kk:'м-РНҚ',ru:'м-РНК'},{kk:'т-РНҚ',ru:'т-РНК'},{kk:'р-РНҚ',ru:'р-РНК'},{kk:'ДНҚ',ru:'ДНК'}],a:1,h:{kk:'т-РНҚ — «тасушы»',ru:'т-РНК — «носильщик»'}},
+ {q:{kk:'А–Г–Ц–А–А тізбегі мен оның жұбы арасында неше сутектік байланыс бар?',ru:'Сколько водородных связей между цепью А–Г–Ц–А–А и её парой?'},o:['10','11','12','13'],a:2,h:{kk:'2 + 3 + 3 + 2 + 2 = 12',ru:'2 + 3 + 3 + 2 + 2 = 12'}}];
+const QT={kk:{q:'Сұрақ',of:'/',next:'Келесі сұрақ',fin:'Нәтиже',ok:'Дұрыс!',no:'Қате. Дұрыс жауап:',res:'Дұрыс жауап',again:'Қайтадан',m3:'Керемет! Сен нағыз генетиксің!',m2:'Жақсы! Тағы аздап қайтала.',m1:'Қайталап көрейік — сен міндетті түрде үйренесің!'},
+ ru:{q:'Вопрос',of:'/',next:'Следующий вопрос',fin:'Результат',ok:'Верно!',no:'Неверно. Правильный ответ:',res:'Правильных ответов',again:'Ещё раз',m3:'Отлично! Ты настоящий генетик!',m2:'Хорошо! Повтори ещё немного.',m1:'Давай повторим — у тебя обязательно получится!'}};
+let qi=0,score=0,ans=null;const qres=[];
+function renderQuiz(){const box=$('#quiz'),L=QT[lang];
+  if(qi>=QZ.length){const pct=score/QZ.length,C=2*Math.PI*150,msg=score>=7?L.m3:score>=5?L.m2:L.m1;
+    box.innerHTML=`<div class="qend"><svg class="ring" viewBox="0 0 360 360"><circle cx="180" cy="180" r="150" fill="none" stroke="#eef3ff" stroke-width="34"/><circle cx="180" cy="180" r="150" fill="none" stroke="var(--G)" stroke-width="34" stroke-linecap="round" stroke-dasharray="${r1(C)}" stroke-dashoffset="${r1(C)}" transform="rotate(-90 180 180)" id="qring" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/><text x="180" y="200" text-anchor="middle" font-size="76" class="un" fill="#13203a">${score}/${QZ.length}</text></svg>
+    <div><div class="small mut">${L.res}</div><div class="disp" style="font-size:54px;font-weight:800;margin:10px 0 30px;line-height:1.15">${msg}</div><button class="btn" id="qagain">${L.again}</button></div></div>`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$('#qring');if(r)r.style.strokeDashoffset=r1(C*(1-pct))}));
+    $('#qagain').onclick=()=>{qi=0;score=0;ans=null;qres.length=0;renderQuiz()};return}
+  const Q=QZ[qi];
+  box.innerHTML=`<div class="qhead"><span>${L.q} ${qi+1} ${L.of} ${QZ.length}</span><div class="dots">${QZ.map((_,i)=>`<i class="${i<qi?(qres[i]?'ok':'no'):i===qi?'cur':''}"></i>`).join('')}</div></div>
+  <div class="qq">${tr(Q.q)}</div>
+  <div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${tr(o)}</span></button>`).join('')}</div>
+  <div class="qfb" id="qfb"></div>`;
+  $$('.opt',box).forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  if(ans!==null)showAns(false)}
+function confetti(btn){const C=['#2f80ed','#f48c06','#1fae6c','#ef476f','#9b5de5','#ffd166'];for(let k=0;k<26;k++){const c=document.createElement('i');c.className='cf';const a=rnd()*6.28,d=90+rnd()*160;c.style.cssText=`background:${C[k%6]};--dx:${r1(Math.cos(a)*d)}px;--dy:${r1(Math.sin(a)*d-40)}px`;btn.appendChild(c);setTimeout(()=>c.remove(),1100)}}
+function showAns(fx){const Q=QZ[qi],L=QT[lang],box=$('#quiz');$$('.opt',box).forEach((b,i)=>{b.disabled=true;if(i===Q.a)b.classList.add('ok');else if(i===ans)b.classList.add('no')});
+  const good=ans===Q.a;if(fx&&good)confetti($$('.opt',box)[Q.a]);
+  $('#qfb').innerHTML=`<div><b style="color:${good?'var(--G)':'var(--C)'}">${good?L.ok:L.no+' '+tr(Q.o[Q.a])}</b><br><span class="mut" style="font-size:28px">${tr(Q.h)}</span></div><button class="btn" id="qnext">${qi===QZ.length-1?L.fin:L.next} →</button>`;
+  $('#qnext').onclick=()=>{qi++;ans=null;renderQuiz()}}
+function answer(i){if(ans!==null)return;ans=i;const ok=i===QZ[qi].a;qres[qi]=ok;if(ok)score++;showAns(true)}
+
+/* ---------- game ---------- */
+const GT={kk:{dd:'ДНҚ + ДНҚ',dr:'ДНҚ → РНҚ',b:'Байланыс',e:'Қате',top:'ДНҚ',botD:'ДНҚ',botR:'РНҚ',hint:'Төменгі тізбектің келесі әрпін таңда (немесе пернетақтадан А, Т, Г, Ц, У)',wrongD:'Жоқ! Есте сақта: А — Т, Г — Ц',wrongR:'Жоқ! РНҚ-да: А — У, Т — А, Г — Ц',done:n=>`Тамаша! Барлығы <b class="bl">${n}</b> сутектік байланыс`,neu:'Жаңа тізбек'},
+ ru:{dd:'ДНК + ДНК',dr:'ДНК → РНК',b:'Связи',e:'Ошибки',top:'ДНК',botD:'ДНК',botR:'РНК',hint:'Выбери следующую букву нижней цепи (или нажми А, Т, Г, Ц, У на клавиатуре)',wrongD:'Нет! Запомни: А — Т, Г — Ц',wrongR:'Нет! В РНК: А — У, Т — А, Г — Ц',done:n=>`Отлично! Всего <b class="bl">${n}</b> водородных связей`,neu:'Новая цепь'}};
+const PD={'А':'Т','Т':'А','Г':'Ц','Ц':'Г'},PRn={'А':'У','Т':'А','Г':'Ц','Ц':'Г'};
+let gm='dna',gt=[],gb=[],gbonds=0,gerr=0,gmsg='',justAdded=-1,shakeNow=false;
+function newGame(){gt='АТГЦАТГЦ'.split('');for(let i=7;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gt[i],gt[j]]=[gt[j],gt[i]]}gb=[];gbonds=0;gerr=0;gmsg='';justAdded=-1;renderGame()}
+function renderGame(){const L=GT[lang],box=$('#game'),done=gb.length===8;
+  const cells=(arr,f)=>arr.map(f).join('');
+  box.innerHTML=`<div class="gtop"><div class="mode"><button data-m="dna" class="${gm==='dna'?'on':''}">${L.dd}</button><button data-m="rna" class="${gm==='rna'?'on':''}">${L.dr}</button></div>
+  <div class="stats"><div class="stat">${L.b}: <b>${gbonds}</b></div><div class="stat">${L.e}: <b style="color:var(--C)">${gerr}</b></div></div></div>
+  <div class="board"><div class="end">5′</div>${cells(gt,b=>`<div class="tile t${BC[b]}" style="--z:112px">${b}</div>`)}<div class="end">3′</div>
+  <div class="end" style="font-size:20px">${L.top}</div>${cells(gt,(b,i)=>`<div class="gb">${i<gb.length?'<i></i>'.repeat(b==='Г'||b==='Ц'?3:2):''}</div>`)}<div></div>
+  <div class="end">3′</div>${cells(gt,(b,i)=>i<gb.length?`<div class="tile t${BC[gb[i]]}${i===justAdded?' drop':''}" style="--z:112px">${gb[i]}</div>`:`<div class="slot${i===gb.length?' cur'+(shakeNow?' shake':''):''}">${i===gb.length?'?':''}</div>`)}<div class="end">5′</div></div>
+  ${done?`<div class="gmsg" style="margin-top:34px;font-size:40px;font-weight:900">${L.done(gbonds)}</div><div style="text-align:center;margin-top:18px"><button class="btn" id="gnew">${L.neu}</button></div>`:
+  `<div class="keys">${['А','Т','Г','Ц','У'].map(b=>`<button class="key tile t${BC[b]}" data-b="${b}" aria-label="${b}">${b}</button>`).join('')}</div><div class="gmsg ${gmsg?'':'mut'}" style="${gmsg?'color:var(--C)':''}">${gmsg||L.hint}</div>`}`;
+  shakeNow=false;
+  $$('.mode button',box).forEach(b=>b.onclick=()=>{gm=b.dataset.m;newGame()});
+  $$('.key',box).forEach(b=>b.onclick=()=>pick(b.dataset.b));
+  const nb=$('#gnew',box);if(nb)nb.onclick=newGame}
+function pick(b){if(gb.length>=8)return;const i=gb.length,need=(gm==='dna'?PD:PRn)[gt[i]];
+  if(b===need){gb.push(b);gbonds+=(gt[i]==='Г'||gt[i]==='Ц')?3:2;justAdded=i;gmsg=''}else{gerr++;shakeNow=true;justAdded=-1;gmsg=GT[lang][gm==='dna'?'wrongD':'wrongR']}
+  renderGame()}
+
+/* ---------- language ---------- */
+function setLang(l){lang=l;document.documentElement.className=l;document.documentElement.lang=l;$$('#lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('nk-lang',l)}catch(e){}renderQuiz();renderGame()}
+$$('#lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---------- deck ---------- */
+const stage=$('#stage');let cur=0,step=0,enterT=0;
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${r1((innerWidth-1600*k)/2)}px,${r1((innerHeight-900*k)/2)}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function runCounts(sec){$$('[data-count]',sec).forEach(el=>{const to=+el.dataset.count,from=+(el.dataset.from||0),dec=+(el.dataset.dec||0),raw='raw' in el.dataset,dl=+(el.dataset.delay||0)*1000,dur=1700;
+  const fmt=v=>raw?v.toFixed(dec):v.toLocaleString('ru-RU',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  if(reduce){el.textContent=fmt(to);return}el.textContent=fmt(from);const t0=performance.now()+dl;
+  const tick=now=>{if(S[cur]!==sec)return;let p=Math.min(1,Math.max(0,(now-t0)/dur));p=1-(1-p)**3;el.textContent=fmt(from+(to-from)*p);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+function go(n,st){n=Math.max(0,Math.min(S.length-1,n));const sec=S[n];
+  S.forEach((s,i)=>{s.classList.toggle('past',i<n);if(i!==n)s.classList.remove('on')});
+  sec.classList.remove('on');void sec.offsetWidth;sec.classList.add('on');
+  cur=n;step=st||0;sec.dataset.k=step;enterT=performance.now()/1000;
+  $('#num').textContent=`${n+1} / ${S.length}`;$('#prog i').style.width=(100*(n+1)/S.length)+'%';
+  document.body.style.background=getComputedStyle(sec).backgroundColor;
+  try{history.replaceState(null,'','#slide-'+(n+1))}catch(e){}
+  runCounts(sec);if(reduce)A.forEach(a=>{if(a.s===n)a.f(0,0)})}
+function next(){const max=+(S[cur].dataset.steps||0);if(step<max){step++;S[cur].dataset.k=step}else if(cur<S.length-1)go(cur+1)}
+function prev(){if(step>0){step--;S[cur].dataset.k=step}else if(cur>0)go(cur-1,+(S[cur-1].dataset.steps||0))}
+$('#bn').onclick=next;$('#bp').onclick=prev;
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTimeout(()=>b.blur(),0)});
+const KM={'a':'А','а':'А','t':'Т','т':'Т','g':'Г','г':'Г','c':'Ц','ц':'Ц','u':'У','у':'У'};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,nm=S[cur].dataset.name;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+  else if(k==='f'||k==='F')$('#fs').click();
+  else if(k==='l'||k==='L')setLang(lang==='kk'?'ru':'kk');
+  else if(nm==='game'&&KM[k.toLowerCase()])pick(KM[k.toLowerCase()]);
+  else if(nm==='quiz'&&/^[1-4]$/.test(k)&&qi<QZ.length)answer(+k-1)});
+let tx0=null;stage.addEventListener('touchstart',e=>{tx0=e.target.closest('button')?null:e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>60)(dx<0?next:prev)();tx0=null});
+const bar=$('#bar');let tm;const wake=()=>{bar.classList.remove('hide');clearTimeout(tm);tm=setTimeout(()=>{if(!bar.matches(':hover'))bar.classList.add('hide')},2800)};
+addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+
+/* boot */
+let l0='kk';try{l0=localStorage.getItem('nk-lang')||'kk'}catch(e){}
+qi=0;newGame();setLang(l0==='ru'?'ru':'kk');
+A.forEach(a=>a.f(0,0));
+const hm=/^#slide-(\d+)$/.exec(location.hash);go(hm?+hm[1]-1:0);
+addEventListener('hashchange',()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1)});
+if(!reduce){const loop=ts=>{const t=ts/1000,tl=t-enterT;for(const a of A)if(a.s===cur)a.f(t,tl);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
