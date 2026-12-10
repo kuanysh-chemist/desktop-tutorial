@@ -1,0 +1,92 @@
+/* main.css — бүкіл сайтқа ортақ: түстер, қаріп, формулалар, басты бет пен тақырып беті.
+   Түстер assets/js/chem.js ішіндегі Chem.C-мен бірдей болуы керек. */
+:root {
+  --ink: #14202E; --ink-2: #475569; --mute: #94A3B8; --line: #D6DEE8;
+  --bg: #F8FAFC; --bg-out: #E9EEF4; --panel: #FFFFFF;
+  --salt: #B45309; --salt-fill: #F59E0B; --salt-soft: #FDECC8;
+  --water: #1D4ED8; --water-fill: #3B82F6; --water-soft: #DBE8FE;
+  --unk: #7C3AED; --unk-fill: #A78BFA; --unk-soft: #EDE5FF;
+  --ans: #15803D; --ans-soft: #DCFCE7;
+  --err: #DC2626; --err-soft: #FEE2E2;
+  --step: #0F766E; --step-soft: #D5F5EF;
+  --lv1: #16A34A; --lv2: #2563EB; --lv3: #EA580C; --lv4: #DC2626;
+  --font: 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; }
+
+/* ---------- Мағыналы түстер ---------- */
+.c-salt { color: var(--salt); }
+.c-water { color: var(--water); }
+.c-unk { color: var(--unk); }
+.c-ans { color: var(--ans); }
+.c-err { color: var(--err); }
+.c-mute { color: var(--ink-2); }
+.c-step { color: var(--step); font-weight: 700; }
+.b { font-weight: 700; }
+.big { font-size: 1.15em; }
+.nw { white-space: nowrap; }
+.strike { text-decoration: line-through; text-decoration-color: var(--err); text-decoration-thickness: .1em; }
+
+/* ---------- Формулалар: төменгі/жоғарғы индекс жол биіктігін бұзбайды ---------- */
+sub, sup { font-size: .68em; line-height: 0; position: relative; vertical-align: baseline; }
+sub { top: .32em; }
+sup { top: -.55em; }
+
+/* ---------- Қиындық белгісі ---------- */
+.level { display: inline-flex; align-items: center; gap: .08em; white-space: nowrap; color: var(--lv); font-weight: 700; }
+.level .flask { width: .82em; height: .95em; flex: none; }
+.level-name { margin-left: .35em; font-size: .78em; letter-spacing: .01em; }
+
+/* ---------- Басты бет және тақырып беті ---------- */
+.site-page { background: var(--bg); min-height: 100vh; }
+.site { max-width: 1180px; margin: 0 auto; padding: 22px 24px 60px; }
+.site-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-weight: 800; font-size: 20px; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+.brand span { color: var(--step); }
+.lang-sw { display: inline-flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.lang-sw button { border: 0; background: transparent; padding: .28em .8em; font-weight: 700; cursor: pointer; color: var(--ink-2); }
+.lang-sw button.is-on { background: var(--ink); color: #fff; }
+.hero { margin: 34px 0 26px; }
+.hero h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.12; margin: 0 0 10px; letter-spacing: -.02em; }
+.hero p { margin: 0; font-size: clamp(16px, 2vw, 20px); color: var(--ink-2); }
+.crumbs { margin: 22px 0 0; font-size: 16px; }
+.crumbs a { color: var(--step); font-weight: 700; text-decoration: none; }
+.sec-title { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin: 34px 0 12px; font-weight: 800; }
+.tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.tcard { display: block; text-decoration: none; color: inherit; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 20px 22px; transition: border-color .2s, transform .2s; }
+.tcard:hover { border-color: var(--step); transform: translateY(-2px); }
+.tcard h3 { margin: 0 0 6px; font-size: 24px; }
+.tcard p { margin: 0 0 10px; color: var(--ink-2); font-size: 16px; }
+.tcard .meta { font-size: 15px; font-weight: 700; color: var(--step); }
+.elist { display: grid; gap: 14px; }
+.ecard { display: grid; grid-template-columns: 74px 1fr auto; gap: 16px; align-items: center; background: #fff; border: 2px solid var(--line); border-left: 10px solid var(--lv); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: inherit; }
+a.ecard:hover { border-color: var(--lv); }
+.ecard .num { font-size: 30px; font-weight: 800; color: var(--lv); text-align: center; line-height: 1; }
+.ecard .num small { display: block; font-size: 13px; color: var(--ink-2); font-weight: 700; margin-top: 4px; }
+.ecard h3 { margin: 0 0 6px; font-size: 21px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.ecard h3 .level { font-size: 17px; }
+.ecard .task { margin: 0; font-size: 17px; line-height: 1.45; color: #1E293B; }
+.ecard .go { font-weight: 800; color: #fff; background: var(--step); padding: 10px 16px; border-radius: 12px; white-space: nowrap; }
+.ecard.is-off { opacity: .78; }
+.ecard.is-off .go { background: #E2E8F0; color: var(--ink-2); font-weight: 700; }
+.legend { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.7fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .legend { grid-template-columns: 1fr 1fr; } .legend .lbox:last-child { grid-column: 1 / -1; } }
+@media (max-width: 620px) { .legend { grid-template-columns: 1fr; } }
+.lbox { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.lbox h4 { margin: 0 0 10px; font-size: 17px; }
+.lrow { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 16px; }
+.sw { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.sw-salt { background: var(--salt-fill); } .sw-water { background: var(--water-fill); } .sw-unk { background: var(--unk-fill); }
+.sw-ans { background: var(--ans); } .sw-err { background: var(--err); }
+.lbox kbd, .help-overlay kbd { font-family: inherit; font-weight: 700; background: #F1F5F9; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.lbox table { border-collapse: collapse; font-size: 15px; }
+.lbox td { padding: 4px 8px 4px 0; vertical-align: top; }
+.foot-note { margin-top: 34px; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 640px) {
+  .ecard { grid-template-columns: 52px 1fr; }
+  .ecard .go { grid-column: 1 / -1; text-align: center; }
+  .ecard .num { font-size: 24px; }
+}

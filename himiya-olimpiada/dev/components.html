@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG компоненттер галереясы</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  body { margin: 0; padding: 28px; background: var(--bg, #F8FAFC); color: #14202E; font-family: 'Noto Sans', sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 30px; }
+  p.lead { margin: 0 0 22px; color: #475569; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .item { background: #fff; border: 2px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; }
+  .item.wide { grid-column: 1 / -1; }
+  .item svg { display: block; width: 100%; height: auto; }
+  .item code { display: block; font-size: 14px; color: #0F766E; font-weight: 700; margin-top: 6px; }
+  .item span { display: block; font-size: 14px; color: #475569; }
+</style>
+</head>
+<body>
+<h1>SVG компоненттер галереясы</h1>
+<p class="lead">assets/js/svg-components.js — барлық сурет өзіміз салған SVG. Тірек нүктесі (0,0) әр компоненттің түсіндірмесінде көрсетілген. Бұл бет тек әзірлеушіге арналған.</p>
+<div class="grid" id="grid"></div>
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../assets/js/chem.js"></script>
+<script src="../assets/js/svg-components.js"></script>
+<script>
+(function () {
+  var V = Chem.svg, C = Chem.C, grid = document.getElementById('grid');
+  /** Бір карточка: w×h viewBox, fn(svg) салады */
+  function item(name, note, w, h, fn, wide) {
+    var box = document.createElement('div');
+    box.className = 'item' + (wide ? ' wide' : '');
+    var svg = V.mk('svg', { viewBox: '0 0 ' + w + ' ' + h });
+    box.appendChild(svg);
+    box.insertAdjacentHTML('beforeend', '<code>' + name + '</code><span>' + note + '</span>');
+    grid.appendChild(box);
+    fn(svg);
+  }
+
+  item('V.beaker({w, h, level, liquid})', 'Стақан. Тірек — түбінің ортасы. levelAttr(f) / surfaceAttr(f) — деңгейді анимациялау.', 340, 280, function (s) {
+    var b = V.beaker({ w: 150, h: 200, level: 0.55 });
+    V.at(b.g, 100, 250, s);
+    var b2 = V.beaker({ w: 110, h: 160, level: 0.35, liquid: C.waterLight });
+    V.at(b2.g, 255, 250, s);
+    gsap.to(b2.liquid, { attr: b2.levelAttr(0.8), duration: 1.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    gsap.to(b2.surface, { attr: b2.surfaceAttr(0.8), duration: 1.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  });
+  item('V.spiritLamp() + V.flicker(flame)', 'Спирт шамы. Тірек — табанының ортасы. flicker — фондағы «діріл» (S.ambient арқылы қосылады).', 340, 280, function (s) {
+    var l = V.spiritLamp();
+    V.at(l.g, 170, 260, s);
+    V.flicker(l.flame);
+  });
+  item('V.balance({w, value})', 'Электронды таразы. Тірек — табанының ортасы; panTop — табақша үсті. display — S.count үшін.', 340, 200, function (s) {
+    var b = V.balance({ w: 280, value: '12,5 г' });
+    V.at(b.g, 170, 180, s);
+    var p = V.powder({ w: 120 });
+    V.at(p.g, 170, 180 + b.panTop, s);
+  });
+  item('V.water({r, label}) · V.saltTile({w, h, label})', 'Су молекуласы және тұз бөлшегі (лупа ішінде). Тірек — ортасы.', 340, 200, function (s) {
+    var t = V.saltTile({ w: 140, h: 70, size: 32, label: 'CuSO4' });
+    V.at(t.g, 110, 100, s);
+    [[250, 60], [300, 120], [235, 150]].forEach(function (p) { V.at(V.water({ r: 22 }).g, p[0], p[1], s); });
+  });
+  item('V.dish({w}) · V.powder({w}) · V.crystal({size})', 'Ыдыс, ақ ұнтақ, көк кристалл. Тірек — ортасы.', 340, 200, function (s) {
+    var d = V.dish({ w: 150 });
+    V.at(d.g, 95, 120, s);
+    V.at(V.powder({ w: 100 }).g, 95, 120, s);
+    V.at(V.crystal({ size: 56 }).g, 255, 110, s);
+  });
+  item('V.arrow({x1, y1, x2, y2, color, dash})', 'Тілсызық (мысалы, химиялық теңдеудегі →).', 340, 160, function (s) {
+    V.arrow({ x1: 30, y1: 60, x2: 300, y2: 60 }, s);
+    V.arrow({ x1: 30, y1: 120, x2: 300, y2: 120, color: C.water, dash: '8 8' }, s);
+  });
+  item('V.bar({x, y, w, h, total, segs}) · V.brace({x1, x2, y, dir, label})', 'Үлес жолағы: ұзындық массаға пропорционал. segs[k] = {rect, val, sym, x, w}. Жақша — бүтінді белгілейді.', 1000, 190, function (s) {
+    V.bar({ x: 30, y: 50, w: 940, h: 62, total: 250, segs: [
+      { k: 'cu', v: 64, fill: C.saltFill1, sym: 'Cu', symColor: C.salt },
+      { k: 's', v: 32, fill: C.saltFill, sym: 'S', symColor: C.salt },
+      { k: 'o', v: 64, fill: C.saltFill3, sym: 'O4', symColor: C.salt },
+      { k: 'w', v: 90, fill: C.waterFill, text: '#fff', sym: '5H2O', symColor: C.water }
+    ] }, s);
+    V.brace({ x1: 30, x2: 970, y: 120, dir: 1, depth: 12, label: '250 г/моль' }, s);
+  }, true);
+  item('V.cell({sym, z, ar, w, h}) · V.element(sym)', 'Периодтық кесте ұяшығы. Тірек — ортасы. ar — ұшатын мән (S.fly).', 340, 180, function (s) {
+    ['Cu', 'S', 'Ba'].forEach(function (sym, i) {
+      var e = V.element(sym);
+      V.at(V.cell({ sym: sym, z: e.z, ar: e.ar, w: 96, h: 120 }).g, 60 + i * 110, 90, s);
+    });
+  });
+  item('V.text(str, {x, y, size, weight, fill})', 'Формула: цифр латын әрпінен немесе «)» кейін — төменгі индекс; ^2- — заряд.', 340, 180, function (s) {
+    V.text('CuSO4·5H2O', { x: 170, y: 50, size: 34, weight: 800, fill: C.salt }, s);
+    V.text('Ca(OH)2', { x: 170, y: 100, size: 34, weight: 800 }, s);
+    V.text('SO4^2-', { x: 170, y: 150, size: 34, weight: 800, fill: C.water }, s);
+  });
+  item('V.periodicTable({periods, cw, ch, gap})', 'Периодтық кесте үзіндісі (ұзын пішін, 1–4 период). Тірек — сол жақ жоғарғы бұрыш. cells[sym] — ұяшықтар.', 1000, 270, function (s) {
+    var pt = V.periodicTable({ periods: 4, cw: 50, ch: 60, gap: 4 });
+    V.at(pt.g, 14, 8, s);
+    gsap.set(pt.cells.Cu.rect, { attr: { fill: C.saltSoft, stroke: C.salt } });
+  }, true);
+})();
+</script>
+</body>
+</html>
