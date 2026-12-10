@@ -9,7 +9,7 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   function top(homeHref) {
-    return '<div class="site-top"><a class="brand" href="' + homeHref + '">Химия<span> · олимпиада</span></a>' +
+    return '<div class="site-top"><a class="brand" href="' + homeHref + '">kuanysh<span>.chemist</span></a>' +
       '<div class="lang-sw"><button type="button" data-lang="kk" class="' + (lang === 'kk' ? 'is-on' : '') + '">ҚАЗ</button>' +
       '<button type="button" data-lang="ru" class="' + (lang === 'ru' ? 'is-on' : '') + '">РУС</button></div></div>';
   }

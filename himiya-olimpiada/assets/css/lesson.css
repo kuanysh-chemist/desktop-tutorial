@@ -82,7 +82,8 @@ body.lesson-page { overflow: hidden; background: var(--bg-out); touch-action: ma
 .slot { display: inline-grid; vertical-align: baseline; }
 .slot > .val, .slot > .ph { grid-area: 1 / 1; }
 .slot > .val { justify-self: start; }
-.slot > .ph { align-self: center; justify-self: start; font-size: .56em; font-weight: 700; color: var(--mute); border: 3px dashed #A8B4C4; border-radius: 9px; padding: .05em .35em; line-height: 1.3; min-width: 1.9em; text-align: center; }
+/* Бос ұя ені мәннің еніне тең: ұя ені өзіне жұмсалмайды (width: 0), бірақ ұяшықты толық алады (min-width: 100%) — мән түскеннен кейін артық бос орын қалмайды */
+.slot > .ph { align-self: center; justify-self: stretch; box-sizing: border-box; width: 0; min-width: 100%; font-size: .56em; font-weight: 700; color: var(--mute); border: 3px dashed #A8B4C4; border-radius: 9px; padding: .05em 0; line-height: 1.3; text-align: center; white-space: nowrap; }
 .slot.c-salt > .ph { border-color: #E7B676; color: #B98446; }
 .slot.c-water > .ph { border-color: #9DB8EE; color: #6487CF; }
 
