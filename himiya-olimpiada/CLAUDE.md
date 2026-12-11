@@ -56,6 +56,8 @@ assets/js/engine.js              Lesson: сахна, қадамдар, перн�
 assets/js/site.js                басты бет пен тақырып беті
 dev/components.html              SVG компоненттер галереясы (әзірлеуге арналған)
 tools/check.js                   Playwright арқылы автоматты тексеру
+tools/pack.py                    интернетсіз бума: dist/himiya-olimpiada.zip (тек сайт файлдары + README.txt)
+dist/himiya-olimpiada.zip        мұғалім жүктейтін дайын бума (әр өзгерістен кейін қайта жинау керек)
 vendor/gsap/                     GSAP 3 (өзгертілмеген, лицензиясы ішінде)
 ```
 
@@ -104,7 +106,9 @@ Rich белгілеу: `{salt|..} {water|..} {unk|..} {ans|..} {err|..} {mute|..
 2. `topics/_template/example-0.html` және `example-0.js` файлдарын `topics/<тақырып>/example-N.*` деп көшір. `<title>`, `<script src>`, `topic`, `n` мәндерін өзгерт.
 3. Модель мен қадамдарды жаз. Жаңа сурет керек болса, `svg-components.js` ішіне қосып, `dev/components.html` галереясына да енгіз.
 4. Тексер: `node tools/check.js --only <тақырып>/N`. Скриншоттар керек болса, `--shots ПАПКА` қос. Барлық қадамды көзбен де қара.
-5. Есептеулерді қайта тексер. CLAUDE.md файлындағы «Күй» бөлімін жаңарт.
+5. Есептеулерді қайта тексер.
+6. Интернетсіз буманы қайта жина: `python3 tools/pack.py` → `dist/himiya-olimpiada.zip`. Оны commit жасап, push ет: мұғалім осы файлды сілтеме арқылы жүктейді.
+7. CLAUDE.md файлындағы «Күй» бөлімін жаңарт.
 
 ## Тексеру
 
@@ -142,5 +146,6 @@ node tools/check.js --only kristallogidrattar/1 --views land --shots /tmp/shots
   - Мұғалімнен күтілетін жауаптар:
     - 1-мысалдың «Өзің шешіп көр» есебін (гипс CaSO₄·2H₂O, жауабы 20,9%) мақұлдау;
     - 2–8-шарттардың қазақша аудармасын тексеру.
+- Интернетсіз бума: `dist/himiya-olimpiada.zip`. Ол тұрақты сілтеме арқылы жүктеледі (GitHub-тағы raw сілтеме, тармақ `claude/fervent-shannon-8hf283`). ZIP ашылмай тұрып `index.html` басылса, бетте ескерту шығады.
 - Қаңқа дайын: басты бет, тақырып беті, қозғалтқыш, SVG компоненттер, шаблон (`topics/_template`), галерея (`dev/components.html`), `tools/check.js`.
 - Түбірдегі `eslint.config.mjs` ішінде `himiya-olimpiada/**` еленбейді (ignore), өйткені бұл папка Next.js жобасына жатпайды.

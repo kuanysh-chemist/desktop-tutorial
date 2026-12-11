@@ -14,5 +14,13 @@
 <script src="assets/js/chem.js"></script>
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/site.js"></script>
+<script>
+/* Сайт файлдары жүктелмесе (мысалы, index.html ZIP ішінен ашылса) — түсінікті ескерту */
+if (!window.Chem || !document.querySelector('#app *')) {
+  document.body.innerHTML = '<div style="font:20px/1.5 sans-serif;max-width:720px;margin:60px auto;padding:24px 28px;border:3px solid #DC2626;border-radius:14px;color:#14202E">' +
+    '<b>Сайт файлдары табылмады.</b><br>ZIP архивті алдымен толық ашыңыз: тышқанның оң жақ батырмасы → «Барлығын шығару» (Extract All). Содан кейін шыққан папкадағы <b>index.html</b> файлын ашыңыз.' +
+    '<hr style="border:0;border-top:1px solid #CBD5E1;margin:16px 0"><b>Файлы сайта не найдены.</b><br>Сначала полностью распакуйте ZIP-архив: правая кнопка мыши → «Извлечь все». Затем откройте <b>index.html</b> в распакованной папке.</div>';
+}
+</script>
 </body>
 </html>
