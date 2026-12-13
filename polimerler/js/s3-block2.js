@@ -1,4 +1,4 @@
-/* 2-блок. Полимерлену реакциясы: 12–24-слайдтар */
+/* 2-блок. Полимерлену реакциясы: 12–25-слайдтар */
 (function () {
   var P = window.P;
   var B = '2-блок · Полимерлену';
@@ -359,7 +359,7 @@
   function tri(n, lat, kz, w) {
     return '<svg viewBox="0 0 120 150" width="' + w + '" height="' + Math.round(w * 1.25) + '" style="flex:none">' +
       '<path d="M60 10 L108 92 L12 92 Z" fill="none" stroke="' + K + '" stroke-width="8" stroke-linejoin="round" stroke-dasharray="74 22" stroke-dashoffset="-10"/>' +
-      '<text x="60" y="78" text-anchor="middle" font-size="44" font-weight="900" fill="' + K + '">' + n + '</text>' +
+      '<text x="60" y="' + (n.length > 1 ? 76 : 78) + '" text-anchor="middle" font-size="' + (n.length > 1 ? 32 : 44) + '" font-weight="900" fill="' + K + '">' + n + '</text>' +
       '<text x="60" y="120" text-anchor="middle" font-size="20" font-weight="900" fill="' + K + '">' + lat + '</text>' +
       '<text x="60" y="144" text-anchor="middle" font-size="20" font-weight="800" fill="#2f6fed">' + kz + '</text></svg>';
   }
@@ -398,7 +398,43 @@
     }])
   });
 
-  /* ---------- 23. 📝 2-тапсырма ---------- */
+  /* ---------- 23. Білесің бе? Үшбұрыштағы басқа сандар (қосымша) ---------- */
+  var others = [
+    ['20', 'PAP', 'Қағаз, картон', '20–22', 'қорап, газет, дәптер'],
+    ['41', 'ALU', 'Металл', '40 — болат,<br>41 — алюминий', 'консерві, сусын банкасы'],
+    ['50', 'FOR', 'Ағаш', '50 — ағаш,<br>51 — тығын (пробка)', 'жәшік, бөтелке тығыны'],
+    ['70', 'GL', 'Шыны', '70–79, түсіне қарай', 'бөтелке, банка'],
+    ['84', 'C/PAP', 'Құрама', '80–99', '84: қағаз + пластмасса + алюминий — сүт, шырын қорабы']
+  ];
+  P.add({
+    id: 'codes-more', name: 'Білесің бе? Басқа сандар', block: B, time: 40, type: 'fact', optional: true,
+    title: 'Үшбұрыштағы басқа сандар',
+    notes: 'Таңбалау сандары тек пластмассаға емес (ЕО-ның 97/129/EC шешімі, 1997): 1–7 пластмасса, 20–22 қағаз мен картон (20 — гофрокартон, 21 — картон, 22 — қағаз), 40 болат, 41 алюминий, 50 ағаш, 51 тығын (пробка), 60–61 мата (мақта, джут), 70–79 шыны (70 түссіз, 71 жасыл, 72 қоңыр), 80–99 құрама материалдар. ' +
+      '84 (C/PAP) — қағаз + пластмасса + алюминий қабаттары: сүт пен шырын қорабы; қабаттарын ажырату қиын. Код материалды көрсетеді, бірақ заттың міндетті түрде қайта өңделетінін білдірмейді. <b>0:40</b>',
+    html: function () {
+      var h = '<div class="abs t" style="left:70px;top:140px;width:1460px">1–7 — пластмасса. Басқа материалдардың да өз <b class="c-blue">нөмірі</b> бар:</div>';
+      others.forEach(function (o, j) {
+        var x = 70 + (j % 3) * 495, y = j < 3 ? 225 : 525;
+        h += '<div class="abs card oc" style="left:' + x + 'px;top:' + y + 'px;width:470px;height:280px;padding:18px 22px;opacity:0">' +
+          '<div style="display:flex;align-items:center;gap:16px">' + tri(o[0], o[1], '', 92) +
+          '<div><div class="t" style="font-weight:900">' + o[2] + '</div><div class="t-sm c-blue" style="line-height:1.2">' + o[3] + '</div></div></div>' +
+          '<div class="t-sm muted" style="margin-top:6px;line-height:1.25">' + o[4] + '</div></div>';
+      });
+      return h + '<div class="abs card oc" style="left:1060px;top:525px;width:470px;height:280px;padding:22px 26px;opacity:0;background:#e3f2ec;display:flex;flex-direction:column;justify-content:center;gap:12px">' +
+        '<span style="font-size:64px;line-height:1">♻️</span>' +
+        '<span class="t-sm">Код материалды көрсетеді: қоқысты <b class="c-green">сұрыптауға</b> көмектеседі.</span></div>';
+    },
+    steps: [[0, 1, 2], [3, 4], [5]].map(function (group) {
+      return function (tl, root) {
+        var cards = P.$$(root, '.oc');
+        group.forEach(function (j, k) {
+          tl.fromTo(cards[j], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(1.6)' }, k * 0.15);
+        });
+      };
+    })
+  });
+
+  /* ---------- 24. 📝 2-тапсырма ---------- */
   P.worksheetSlide({
     task: 2, block: B, time: 90, seconds: 90, page: 1,
     title: 'Мономер, полимер, қолданылуы',
@@ -406,7 +442,7 @@
     notes: 'Сәйкестендіру жауабы «1 – В – б» түрінде жазылады. <b>1:30</b>'
   });
 
-  /* ---------- 24. 2-тапсырманы тексеру ---------- */
+  /* ---------- 25. 2-тапсырманы тексеру ---------- */
   P.add({
     id: 'chk2', name: '2-тапсырманы тексеру', block: B, time: 30, type: 'check', task: 2,
     title: 'Жауаптарыңды тексер',
