@@ -1,4 +1,4 @@
-/* 2-блок. Полимерлену реакциясы: 12–23-слайдтар */
+/* 2-блок. Полимерлену реакциясы: 12–24-слайдтар */
 (function () {
   var P = window.P;
   var B = '2-блок · Полимерлену';
@@ -313,45 +313,92 @@
     }]
   });
 
-  /* ---------- 21. Пластмассалар және таңбалау кодтары ---------- */
-  var codes = [['1', 'PET', 'ПЭТ'], ['2', 'HDPE', 'ПЭ'], ['3', 'PVC', 'ПВХ'], ['4', 'LDPE', 'ПЭ'], ['5', 'PP', 'ПП'], ['6', 'PS', 'ПС'], ['7', 'OTHER', 'басқа']];
-  function tri(n, lat, kz) {
-    return '<svg viewBox="0 0 120 150" width="150" height="188">' +
+  /* ---------- 21. Пластмасса = полимер + қоспалар ---------- */
+  var adds = [
+    ['powder', 'Толықтырғыш', 'Арзандатады, беріктік қосады.', 'Мысалы: бор, тальк, шыны талшық.'],
+    ['hose', 'Пластификатор', 'Жұмсақ, иілгіш етеді.', 'Мысалы: линолеум, шланг.'],
+    ['palette', 'Бояғыш', 'Түс береді.', 'Мысалы: ' + P.c('TiO2') + ' — ақ, күйе — қара.'],
+    ['shield', 'Тұрақтандырғыш', 'Күн мен қызудан бұзылуын баяулатады.', 'Мысалы: терезе рамасы сарғаймайды.']
+  ];
+  P.add({
+    id: 'plastics', name: 'Пластмасса және қоспалар', block: B, time: 45, type: 'content',
+    title: 'Пластмассалар',
+    notes: '<b>Пластмасса</b> — полимер негізіндегі материал: қыздырғанда пішін алады, суығанда сол пішінді сақтайды. Әр басу бір қоспаны ашады.<br>' +
+      '• <b>Толықтырғыш</b> (бор, тальк, шыны талшық, ағаш ұнтағы) — материалды арзандатып, беріктігін арттырады.<br>' +
+      '• <b>Пластификатор</b> тізбектердің арасына еніп, олардың бір-біріне тартылуын әлсіретеді — пластмасса жұмсарады. Сұрақ: «ПВХ құбыр қатты, ал ПВХ шланг неге жұмсақ?» → пластификатор.<br>' +
+      '• <b>Бояғыш</b> — пигмент: TiO₂ ақ, күйе қара түс береді.<br>' +
+      '• <b>Тұрақтандырғыш</b> — күн сәулесі (УК), қызу мен оттек әсерінен ескіруді баяулатады. <b>0:45</b>',
+    html: function () {
+      var h = '<div class="abs t" style="left:70px;top:140px;width:1460px">Пластмасса = <b class="c-blue">полимер</b> + қоспалар</div>' +
+        '<div class="abs t-sm muted" style="left:70px;top:192px;width:1460px">Қыздырғанда пішін алып, суығанда сол пішінді сақтайтын материал.</div>';
+      adds.forEach(function (a, j) {
+        var x = j % 2 ? 820 : 70, y = j < 2 ? 252 : 537;
+        h += '<div class="abs card ad" style="left:' + x + 'px;top:' + y + 'px;width:710px;height:265px;padding:22px 28px;display:flex;gap:26px;align-items:center;opacity:0">' +
+          P.iconSvg(a[0], 120, 'style="flex:none"') + '<div><div class="t" style="font-weight:900">' + a[1] + '</div>' +
+          '<div class="t-sm">' + a[2] + '</div><div class="t-sm muted">' + a[3] + '</div></div></div>';
+      });
+      return h;
+    },
+    steps: [0, 1, 2, 3].map(function (j) {
+      return function (tl, root) {
+        tl.fromTo(P.$$(root, '.ad')[j], { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' });
+      };
+    })
+  });
+
+  /* ---------- 22. Таңбалау кодтары: бөтелкенің түбіне қара ---------- */
+  var codes = [
+    ['1', 'PET', 'ПЭТ', 'bottle', 'полиэтилентерефталат', 'су, сусын бөтелкесі'],
+    ['2', 'HDPE', 'ПЭ', 'jug', 'жоғары тығыздықты полиэтилен', 'сүт, шампунь құтысы'],
+    ['3', 'PVC', 'ПВХ', 'window', 'поливинилхлорид', 'құбыр, терезе рамасы'],
+    ['4', 'LDPE', 'ПЭ', 'bag', 'төмен тығыздықты полиэтилен', 'пакет, пленка'],
+    ['5', 'PP', 'ПП', 'container', 'полипропилен', 'тамақ контейнері, қақпақ'],
+    ['6', 'PS', 'ПС', 'foam', 'полистирол', 'бір реттік ыдыс, пенопласт'],
+    ['7', 'OTHER', 'басқа', 'lego', 'басқа пластмассалар', 'ABS (LEGO), поликарбонат']
+  ];
+  function tri(n, lat, kz, w) {
+    return '<svg viewBox="0 0 120 150" width="' + w + '" height="' + Math.round(w * 1.25) + '" style="flex:none">' +
       '<path d="M60 10 L108 92 L12 92 Z" fill="none" stroke="' + K + '" stroke-width="8" stroke-linejoin="round" stroke-dasharray="74 22" stroke-dashoffset="-10"/>' +
       '<text x="60" y="78" text-anchor="middle" font-size="44" font-weight="900" fill="' + K + '">' + n + '</text>' +
       '<text x="60" y="120" text-anchor="middle" font-size="20" font-weight="900" fill="' + K + '">' + lat + '</text>' +
       '<text x="60" y="144" text-anchor="middle" font-size="20" font-weight="800" fill="#2f6fed">' + kz + '</text></svg>';
   }
   P.add({
-    id: 'plastics', name: 'Пластмассалар және таңбалау коды', block: B, time: 60, type: 'content',
-    title: 'Пластмассалар',
-    notes: 'Пластмасса — полимер негізіндегі материал: қыздырғанда пішін алып, суығанда сақтайды. Құрамы: полимер + қоспалар. Сосын: «Бөтелкеңнің түбіне қара!» — оқушылар өз бөтелкесіндегі/қорабындағы санды тауып айтады (бөтелкеде көбіне 1 — ПЭТ). <b>1:00</b>',
+    id: 'codes', name: 'Таңбалау кодтары', block: B, time: 60, type: 'content',
+    title: 'Таңбалау коды',
+    notes: 'Алдымен оқушылар өз бөтелкесінің не қорабының түбінен үшбұрыштағы санды тапсын. Әр басу бір кодтың анықтамасын ашады.<br>' +
+      '• 2 мен 4 — екеуі де полиэтилен: <b>HDPE</b> (жоғары тығыздықты) қаттырақ, <b>LDPE</b> (төмен тығыздықты) жұмсақ.<br>' +
+      '• 7 — қалғандарының бәрі (ABS, поликарбонат, аралас пластмассалар); оны қайта өңдеу қиын.<br>' +
+      '• Ең жиі қайта өңделетіндері — 1 (ПЭТ) және 2 (HDPE). <b>1:00</b>',
     answer: 'Су бөтелкесінде көбіне ♳ 1 — PET (ПЭТ).',
     html: function () {
-      var chips = ['толықтырғыш', 'пластификатор', 'бояғыш', 'тұрақтандырғыш'];
-      var h = '<div class="abs t" style="left:70px;top:160px;width:1460px">Пластмасса = <b class="c-blue">полимер</b> + қоспалар:</div>' +
-        '<div class="abs t-sm" style="left:70px;top:222px;width:1460px">' +
-        chips.map(function (c) { return '<span class="pill chip" style="background:#fff1e0;margin-right:14px;opacity:0">' + c + '</span>'; }).join('') + '</div>' +
-        '<div class="abs t-lg c-purple look" style="left:70px;top:310px;opacity:0">Бөтелкеңнің түбіне қара! 🔍</div>' +
-        '<div class="abs" style="left:50px;right:50px;top:395px;display:flex;justify-content:space-between">';
-      codes.forEach(function (c, j) { h += '<div class="code cd' + j + '" style="opacity:0;border-radius:24px;padding:10px 12px">' + tri(c[0], c[1], c[2]) + '</div>'; });
-      return h + '</div><div class="abs t pet" style="left:70px;top:670px;width:1460px;opacity:0;display:flex;align-items:center;gap:24px">' + P.iconSvg('bottle', 150) +
-        '<span>Су бөтелкесі — көбіне <b class="c-red">1 · ПЭТ</b>: оны жинап, қайта өңдеуге болады.</span></div>';
+      var h = '<div class="abs t-lg c-purple" style="left:70px;top:135px">Бөтелкеңнің түбіне қара! 🔍</div>';
+      codes.forEach(function (c, j) {
+        var x = j < 4 ? 50 : 820, y = 225 + (j % 4) * 150;
+        h += '<div class="abs crow" style="left:' + x + 'px;top:' + y + 'px;width:730px;height:140px;display:flex;align-items:center;gap:14px;border-radius:22px;padding:0 12px">' +
+          tri(c[0], c[1], c[2], 100) +
+          '<div class="cdef" style="display:flex;align-items:center;gap:16px;opacity:0">' + P.iconSvg(c[3], 84, 'style="flex:none"') +
+          '<div><div style="font-size:32px;font-weight:900;line-height:1.15">' + c[4] + '</div>' +
+          '<div class="t-sm muted" style="line-height:1.25">' + c[5] + '</div></div></div></div>';
+      });
+      return h + '<div class="abs card pet" style="left:820px;top:678px;width:730px;height:124px;padding:12px 22px;display:flex;align-items:center;gap:18px;background:#ffe5e8;opacity:0">' +
+        '<span style="font-size:64px;line-height:1">♻️</span>' +
+        '<span class="t-sm">Су бөтелкесі — көбіне <b class="c-red">1 · ПЭТ</b>. Жинап, қайта өңдеуге болады.</span></div>';
     },
-    steps: [
-      function (tl, root) { tl.fromTo(P.$$(root, '.chip'), { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.15 }); },
-      function (tl, root) {
-        fade(tl, P.$(root, '.look'), 0);
-        tl.fromTo(P.$$(root, '.code'), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: 'back.out(2)' }, 0.3);
-      },
-      function (tl, root) {
-        tl.to(P.$(root, '.cd0'), { backgroundColor: '#ffe5e8', scale: 1.08, duration: 0.4 });
-        fade(tl, P.$(root, '.pet'), 0.2);
-      }
-    ]
+    steps: codes.map(function (c, j) {
+      return function (tl, root) {
+        var row = P.$$(root, '.crow')[j];
+        tl.fromTo(row, { backgroundColor: 'rgba(255,241,224,0)' }, { backgroundColor: 'rgba(255,241,224,1)', duration: 0.3 });
+        tl.fromTo(P.$(row, '.cdef'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 }, 0.05);
+      };
+    }).concat([function (tl, root) {
+      P.$$(root, '.crow').forEach(function (r, j) { if (j) tl.to(r, { backgroundColor: 'rgba(255,241,224,0)', duration: 0.3 }, 0); });
+      tl.to(P.$$(root, '.crow')[0], { backgroundColor: '#ffe5e8', duration: 0.4 }, 0);
+      fade(tl, P.$(root, '.pet'), 0.2);
+    }])
   });
 
-  /* ---------- 22. 📝 2-тапсырма ---------- */
+  /* ---------- 23. 📝 2-тапсырма ---------- */
   P.worksheetSlide({
     task: 2, block: B, time: 90, seconds: 90, page: 1,
     title: 'Мономер, полимер, қолданылуы',
@@ -359,7 +406,7 @@
     notes: 'Сәйкестендіру жауабы «1 – В – б» түрінде жазылады. <b>1:30</b>'
   });
 
-  /* ---------- 23. 2-тапсырманы тексеру ---------- */
+  /* ---------- 24. 2-тапсырманы тексеру ---------- */
   P.add({
     id: 'chk2', name: '2-тапсырманы тексеру', block: B, time: 30, type: 'check', task: 2,
     title: 'Жауаптарыңды тексер',

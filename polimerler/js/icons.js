@@ -152,6 +152,23 @@
     '<g fill="#adb5bd" stroke="' + K + '" stroke-width="3">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<rect x="44" y="6" width="12" height="16" rx="2" transform="rotate(' + a + ' 50 50)"/>'; }).join('') + '</g>';
 
   P.ICONS = I;
+  /* Пластмасса қоспалары мен таңбалау кодтарына */
+  I.powder = '<path d="M8 90 Q22 52 40 44 Q50 36 60 44 Q78 52 92 90 Z" fill="#f1f3f5" stroke="#868e96" stroke-width="3.5" stroke-linejoin="round"/>' +
+    '<circle cx="36" cy="70" r="3.5" fill="#adb5bd"/><circle cx="52" cy="60" r="3.5" fill="#adb5bd"/><circle cx="64" cy="76" r="3.5" fill="#adb5bd"/>' +
+    '<circle cx="46" cy="82" r="3" fill="#adb5bd"/><circle cx="74" cy="64" r="3" fill="#ced4da"/><circle cx="26" cy="84" r="3" fill="#ced4da"/>' +
+    '<path d="M64 8 L86 30 L74 42 L52 20 Z" fill="#fff" stroke="#868e96" stroke-width="3" stroke-linejoin="round"/>';
+  I.hose = '<path d="M12 84 C12 34 50 30 50 56 C50 82 88 78 88 22" fill="none" stroke="#1b7f3a" stroke-width="17" stroke-linecap="round"/>' +
+    '<path d="M12 84 C12 34 50 30 50 56 C50 82 88 78 88 22" fill="none" stroke="#5cc27a" stroke-width="9" stroke-linecap="round"/>' +
+    '<rect x="78" y="6" width="20" height="16" rx="3" fill="#fb8500" stroke="' + K + '" stroke-width="2.5"/>';
+  I.palette = '<path d="M50 8 C78 8 94 26 94 46 C94 60 84 64 74 60 C64 56 56 64 60 74 C64 86 56 94 44 92 C20 88 6 72 6 50 C6 26 24 8 50 8 Z" fill="#fff3d6" stroke="' + K + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+    '<circle cx="30" cy="32" r="8" fill="#e63946"/><circle cx="54" cy="24" r="8" fill="#2f6fed"/><circle cx="74" cy="36" r="8" fill="#ffb703"/>' +
+    '<circle cx="22" cy="56" r="8" fill="#22a34a"/><circle cx="38" cy="76" r="7" fill="#fff" stroke="#adb5bd" stroke-width="2.5"/>';
+  I.jug = '<rect x="26" y="4" width="22" height="10" rx="3" fill="#2f6fed"/>' +
+    '<path d="M28 14 L46 14 L46 22 L76 22 Q88 22 88 34 L88 88 Q88 95 81 95 L19 95 Q12 95 12 88 L12 40 Q12 30 22 26 L28 22 Z" fill="#fff" stroke="#7a8699" stroke-width="3.5" stroke-linejoin="round"/>' +
+    '<rect x="56" y="30" width="22" height="16" rx="7" fill="#e9ecef" stroke="#7a8699" stroke-width="3"/>' +
+    '<rect x="20" y="56" width="60" height="22" rx="3" fill="#cfe8ff"/>' +
+    '<path d="M20 50 L20 88" stroke="#e9ecef" stroke-width="4" stroke-linecap="round"/>';
+
   P.icon = function (name) { return I[name] || ''; };
   P.iconG = function (name, x, y, size, attrs) {
     var s = (size || 100) / 100;
