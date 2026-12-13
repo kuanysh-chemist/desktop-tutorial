@@ -176,7 +176,7 @@
     this.go = el.querySelector('.go');
     P.$$(el, 'button').forEach(function (b) {
       b.addEventListener('click', function (ev) {
-        ev.stopPropagation();
+        ev.stopPropagation(); b.blur();
         var a = b.getAttribute('data-a');
         if (a === 'go') self.toggle(); else self.add(a === '+' ? 15 : -15);
       });

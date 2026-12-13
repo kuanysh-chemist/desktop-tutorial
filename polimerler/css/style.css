@@ -14,7 +14,7 @@
 }
 
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0b1020;overflow:hidden}
+html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;touch-action:manipulation}
 body{font-family:"Nunito","Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 
 #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;
@@ -122,9 +122,17 @@ svg text{font-family:"Nunito","Segoe UI",Arial,sans-serif}
 #jump.on{display:block}
 
 /* Навигация батырмалары (тінтуірге арналған, көзге көп түспейді) */
-#nav{position:absolute;right:18px;bottom:20px;display:flex;gap:8px;z-index:30;opacity:.25;transition:opacity .2s}
-#nav:hover{opacity:1}
-#nav button{width:52px;height:52px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px rgba(20,33,61,.2);font-size:26px;cursor:pointer;color:var(--ink)}
+#nav{position:absolute;right:18px;bottom:20px;display:flex;gap:8px;z-index:30}
+#nav button{width:52px;height:52px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px rgba(20,33,61,.2);font-size:26px;cursor:pointer;color:var(--ink);
+  opacity:.25;transition:opacity .2s}
+#nav:hover button,html:not(.fs) #nav #bFull{opacity:1}
+#bFull{display:flex;align-items:center;justify-content:center;padding:0}
+#bFull svg{width:28px;height:28px}
+#bFull .i-out,html.fs #bFull .i-in{display:none}
+html.fs #bFull .i-out{display:block}
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:70;background:#14213d;color:#fff;font-size:28px;font-weight:800;
+  padding:14px 30px;border-radius:18px;display:none;white-space:nowrap}
+#toast.on{display:block}
 
 /* Сызбалар (жіктелу ағашы) */
 .node{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:20px;font-weight:900;

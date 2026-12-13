@@ -188,14 +188,41 @@
     j.textContent = '→ ' + jumpBuf;
     j.classList.toggle('on', !!jumpBuf);
   }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 3500);
+  }
+
+  /* ---------- Толық экран ---------- */
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   function toggleFull() {
-    if (!document.fullscreenElement) {
-      try {
-        var r = (document.documentElement.requestFullscreen || function () {}).call(document.documentElement);
-        if (r && r.catch) r.catch(function () {});
-      } catch (er) {}
+    var de = document.documentElement;
+    if (!isFull()) {
+      var fail = function () { toast('Толық экран мұнда ашылмады: F11 пернесін басыңыз'); };
+      var fn = de.requestFullscreen || de.webkitRequestFullscreen;
+      if (!fn) { fail(); return; }
+      try { var r = fn.call(de); if (r && r.catch) r.catch(fail); } catch (er) { fail(); }
+    } else {
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      try { var r2 = ex && ex.call(document); if (r2 && r2.catch) r2.catch(function () {}); } catch (er) {}
     }
-    else if (document.exitFullscreen) document.exitFullscreen();
+  }
+  function onFsChange() { document.documentElement.classList.toggle('fs', isFull()); }
+
+  /* ---------- Тінтуір: слайдты басу = келесі қадам ---------- */
+  function onClick(e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('button, a, input, select, textarea, label, #notes')) return;
+    var help = document.getElementById('help');
+    if (help.classList.contains('on')) { help.classList.remove('on'); return; }
+    var black = document.getElementById('black');
+    if (black.classList.contains('on')) { black.classList.remove('on'); return; }
+    var sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    D.next();
   }
 
   function onKey(e) {
@@ -264,8 +291,13 @@
     fit();
     window.addEventListener('resize', fit);
     document.addEventListener('keydown', onKey);
-    document.getElementById('bNext').addEventListener('click', function (e) { e.stopPropagation(); D.next(); });
-    document.getElementById('bPrev').addEventListener('click', function (e) { e.stopPropagation(); D.prev(); });
+    document.addEventListener('click', onClick);
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    /* Батырманы басқан соң фокусты алып тастаймыз: әйтпесе Space оны қайта басады */
+    document.getElementById('bNext').addEventListener('click', function (e) { e.stopPropagation(); this.blur(); D.next(); });
+    document.getElementById('bPrev').addEventListener('click', function (e) { e.stopPropagation(); this.blur(); D.prev(); });
+    document.getElementById('bFull').addEventListener('click', function (e) { e.stopPropagation(); this.blur(); toggleFull(); });
     setInterval(function () { updateHud(); updateNotes(); }, 1000);
     var h = parseInt((location.hash || '').replace('#', ''), 10);
     build(h > 0 && h <= P.slides.length ? h - 1 : 0, 0, false);
