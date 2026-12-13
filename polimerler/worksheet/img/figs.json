@@ -1,0 +1,30 @@
+{
+  "struct-linear": {
+    "w": 198,
+    "h": 110
+  },
+  "struct-branched": {
+    "w": 198,
+    "h": 110
+  },
+  "struct-network": {
+    "w": 198,
+    "h": 110
+  },
+  "styrene": {
+    "w": 109,
+    "h": 26
+  },
+  "styrene-5": {
+    "w": 126,
+    "h": 26
+  },
+  "lavsan-react": {
+    "w": 338,
+    "h": 26
+  },
+  "lavsan-prod": {
+    "w": 309,
+    "h": 26
+  }
+}

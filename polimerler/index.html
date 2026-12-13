@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Синтетикалық полимерлер — 11-сынып</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <main id="slides"></main>
+
+  <div id="hud"><span class="dot"></span><span class="blk"></span><span>·</span><span class="clk">⏱ 0:00</span><span class="mute">🔇</span></div>
+  <div id="prog"><div class="bar"></div></div>
+  <div id="nav"><button id="bPrev" title="Алдыңғы (←)">‹</button><button id="bNext" title="Келесі (→)">›</button></div>
+
+  <aside id="notes" aria-live="polite"></aside>
+
+  <div id="help"><div class="in">
+    <h2>Басқару пернелері</h2>
+    <div><kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> келесі қадам</div>
+    <div><kbd>←</kbd><kbd>PgUp</kbd> алдыңғы қадам</div>
+    <div><kbd>F</kbd> толық экран (кликердегі F5 те)</div>
+    <div><kbd>N</kbd> мұғалім жазбалары</div>
+    <div><kbd>T</kbd> таймерді бастау / тоқтату</div>
+    <div><kbd>↑</kbd><kbd>↓</kbd> таймерге ±15 секунд</div>
+    <div><kbd>M</kbd> дыбысты өшіру / қосу</div>
+    <div><kbd>B</kbd> қара экран (кликердегі «.» те)</div>
+    <div><kbd>S</kbd> «қосымша» слайдтарды өткізу</div>
+    <div><kbd>12</kbd><kbd>Enter</kbd> 12-слайдқа өту</div>
+    <div><kbd>Home</kbd><kbd>End</kbd> бірінші / соңғы слайд</div>
+    <div><kbd>Shift+R</kbd> сабақ сағатын нөлдеу</div>
+    <div><kbd>H</kbd> осы анықтама</div>
+  </div></div>
+  <div id="jump"></div>
+  <div id="black"></div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/s1-intro.js"></script>
+<script src="js/s2-block1.js"></script>
+<script src="js/s3-block2.js"></script>
+<script src="js/s4-block3.js"></script>
+<script src="js/s5-block4.js"></script>
+<script src="js/s6-final.js"></script>
+<script>
+  gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { P.deck.init(); });
+</script>
+</body>
+</html>
