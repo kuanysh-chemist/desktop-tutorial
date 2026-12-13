@@ -189,7 +189,12 @@
     j.classList.toggle('on', !!jumpBuf);
   }
   function toggleFull() {
-    if (!document.fullscreenElement) { (document.documentElement.requestFullscreen || function () {}).call(document.documentElement); }
+    if (!document.fullscreenElement) {
+      try {
+        var r = (document.documentElement.requestFullscreen || function () {}).call(document.documentElement);
+        if (r && r.catch) r.catch(function () {});
+      } catch (er) {}
+    }
     else if (document.exitFullscreen) document.exitFullscreen();
   }
 
